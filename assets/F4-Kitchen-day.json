@@ -1,0 +1,22 @@
+{
+  "pack": "F4-Kitchen",
+  "group": "day",
+  "resolution": 2048,
+  "samples": 128,
+  "seconds": 125.5,
+  "max_linear_radiance": 2.4114367961883545,
+  "fingerprint": "0108729e3a7622461e19f1656f23ad25fe658b48b29115e3cc948d6f746441fe",
+  "encoding": "RGBM",
+  "rgbm_range": 32,
+  "mean_linear_irradiance": [
+    0.06994512677192688,
+    0.07051502168178558,
+    0.07026184350252151
+  ],
+  "denoised": "Blender compositor OpenImageDenoise HDR; no albedo/normal guide",
+  "denoise_seconds": 1.76,
+  "raw_rgbm_range": 32,
+  "max_denoised_linear_radiance": 1.8599191904067993,
+  "uv_hash": "bb8557e771b9a54908b0b3c4a488805da8b79e106f4eb51ac1425f5e9928ddae",
+  "uv_verification": "Exact original model and four original lightmaps restored together"
+}

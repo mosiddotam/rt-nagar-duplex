@@ -1,0 +1,22 @@
+{
+  "pack": "F4-Dining",
+  "group": "day",
+  "resolution": 2048,
+  "samples": 128,
+  "seconds": 170.44,
+  "max_linear_radiance": 4.195130348205566,
+  "fingerprint": "1d58f28ed7478096e6b3c1628b0e015e40f978a5161b60de3dbc2fa3c2987834",
+  "encoding": "RGBM",
+  "rgbm_range": 32,
+  "mean_linear_irradiance": [
+    0.10805393010377884,
+    0.10326164960861206,
+    0.10010302066802979
+  ],
+  "denoised": "Blender compositor OpenImageDenoise HDR; no albedo/normal guide",
+  "denoise_seconds": 2.41,
+  "raw_rgbm_range": 32,
+  "max_denoised_linear_radiance": 5.412206172943115,
+  "uv_hash": "bbb4bacd24c686685a8cdfdd5957316667b30f70c0a3bfb1f4d0e06431c12b5a",
+  "uv_verification": "Exact original model and four original lightmaps restored together"
+}

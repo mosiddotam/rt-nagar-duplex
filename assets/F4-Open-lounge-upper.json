@@ -1,0 +1,21 @@
+{
+  "pack": "F4-Open-lounge",
+  "group": "upper",
+  "resolution": 1024,
+  "samples": 128,
+  "seconds": 80.25,
+  "max_linear_radiance": 0.1205286756157875,
+  "fingerprint": "a51a0d1c2eeb391ea6608e0fb59696f1d8d9a6d0a4016146b3929d5c079a6c0f",
+  "encoding": "RGBM",
+  "rgbm_range": 32,
+  "mean_linear_irradiance": [
+    0.017884936183691025,
+    0.015873568132519722,
+    0.013527363538742065
+  ],
+  "uv_hash": "274d3582a62bc3dc67286df09062ff6551457c0346981b11cb721ff9fc4c0200",
+  "raw_rgbm_range": 32,
+  "max_denoised_linear_radiance": 0.2600899040699005,
+  "denoised": "Blender compositor OpenImageDenoise HDR; matching albedo/world-normal guides",
+  "denoise_seconds": 0.61
+}

@@ -1,0 +1,21 @@
+{
+  "pack": "F5-Arrival-landing",
+  "group": "day",
+  "resolution": 1024,
+  "samples": 128,
+  "seconds": 78.21,
+  "max_linear_radiance": 2.45463490486145,
+  "fingerprint": "2795bfa7b8c8bb9c5662c4c304474bdebc6e1a3ef0b9c6529e3ff8786d4e1c60",
+  "encoding": "RGBM",
+  "rgbm_range": 32,
+  "mean_linear_irradiance": [
+    0.21499480307102203,
+    0.21329191327095032,
+    0.20748914778232574
+  ],
+  "uv_hash": "da7436773905ecf48eb3b99b662c3185aae7883bbc4f16f5e556938f35b9ec90",
+  "raw_rgbm_range": 32,
+  "max_denoised_linear_radiance": 1.8935625553131104,
+  "denoised": "Blender compositor OpenImageDenoise HDR; matching albedo/world-normal guides",
+  "denoise_seconds": 0.64
+}

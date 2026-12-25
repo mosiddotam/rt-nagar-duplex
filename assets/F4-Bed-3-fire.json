@@ -1,0 +1,21 @@
+{
+  "pack": "F4-Bed-3",
+  "group": "fire",
+  "resolution": 1024,
+  "samples": 128,
+  "seconds": 31.03,
+  "max_linear_radiance": 0.0,
+  "fingerprint": "6a2bd6975f55a3a9c57b219ecafcaa5786365ee703591d863ab5e804400eee98",
+  "encoding": "RGBM",
+  "rgbm_range": 32,
+  "mean_linear_irradiance": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "uv_hash": "63edb6335db8fed0f905ceaa4c305635f4b5fe863910058eb65eaa004dfdd941",
+  "raw_rgbm_range": 32,
+  "max_denoised_linear_radiance": 0.0,
+  "denoised": "Blender compositor OpenImageDenoise HDR; matching albedo/world-normal guides",
+  "denoise_seconds": 0.64
+}

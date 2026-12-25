@@ -1,0 +1,22 @@
+{
+  "pack": "F4-Living",
+  "group": "day",
+  "resolution": 2048,
+  "samples": 128,
+  "seconds": 59.26,
+  "max_linear_radiance": 2.5860841274261475,
+  "fingerprint": "53a1f75042bc813b5035f2a15f63c30f540907708dd82268ffe8aa93ced466c0",
+  "encoding": "RGBM",
+  "rgbm_range": 32,
+  "mean_linear_irradiance": [
+    0.06121500954031944,
+    0.05866772308945656,
+    0.058333247900009155
+  ],
+  "raw_rgbm_range": 32,
+  "max_denoised_linear_radiance": 2.879303216934204,
+  "denoised": "Blender compositor OpenImageDenoise HDR; no albedo/normal guide",
+  "denoise_seconds": 1.65,
+  "uv_hash": "f026ac657dd74602c170fd8d0cbd0753ced3cfdffd080988d27b050abc476013",
+  "uv_verification": "Exact original model and four original lightmaps restored together"
+}

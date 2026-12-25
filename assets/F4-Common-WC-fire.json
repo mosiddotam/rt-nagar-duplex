@@ -1,0 +1,22 @@
+{
+  "pack": "F4-Common-WC",
+  "group": "fire",
+  "resolution": 1024,
+  "samples": 128,
+  "seconds": 32.97,
+  "max_linear_radiance": 0.0004209439503028989,
+  "fingerprint": "8fa71981cae82ad08e767e156f8c0a238718443538660443a2d105220b85764e",
+  "encoding": "RGBM",
+  "rgbm_range": 32,
+  "mean_linear_irradiance": [
+    3.2308162190020084e-05,
+    2.651385511853732e-05,
+    1.822957710828632e-05
+  ],
+  "raw_rgbm_range": 32,
+  "max_denoised_linear_radiance": 7.091138286341447e-06,
+  "denoised": "Blender compositor OpenImageDenoise HDR; no albedo/normal guide",
+  "denoise_seconds": 0.28,
+  "uv_hash": "640d0e279e4ac51f2b501da5a49f5bb74060e64dd9d11a857724d9742b030e02",
+  "uv_verification": "UVs verified against the saved scene used for the fresh bake"
+}

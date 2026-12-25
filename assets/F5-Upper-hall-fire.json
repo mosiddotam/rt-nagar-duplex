@@ -1,0 +1,21 @@
+{
+  "pack": "F5-Upper-hall",
+  "group": "fire",
+  "resolution": 512,
+  "samples": 128,
+  "seconds": 10.72,
+  "max_linear_radiance": 0.2582114040851593,
+  "fingerprint": "bfab246b9a787b7b59c2a4db651e7917b93da5b4273929985c9e7d37e933d94c",
+  "encoding": "RGBM",
+  "rgbm_range": 32,
+  "mean_linear_irradiance": [
+    0.00013842193584423512,
+    9.325586870545521e-05,
+    5.992962542222813e-05
+  ],
+  "uv_hash": "4494fd450d87f49c8f5f75cf41167ff73be62b2398a2918a67901bbdacde3c8d",
+  "raw_rgbm_range": 32,
+  "max_denoised_linear_radiance": 0.2649466097354889,
+  "denoised": "Blender compositor OpenImageDenoise HDR; no albedo/normal guide",
+  "denoise_seconds": 0.1
+}

@@ -1,0 +1,21 @@
+{
+  "pack": "F4-shell",
+  "group": "fire",
+  "resolution": 2048,
+  "samples": 128,
+  "seconds": 16.43,
+  "max_linear_radiance": 0.011674477718770504,
+  "fingerprint": "ac4cca87d29fcb09eaf4ce8b205a17abb2975c2ff0042ab0cf4bb3f578731145",
+  "encoding": "RGBM",
+  "rgbm_range": 32,
+  "mean_linear_irradiance": [
+    6.307564763119444e-05,
+    5.333795343176462e-05,
+    4.054779856232926e-05
+  ],
+  "uv_hash": "121bde35bdc811f149b7bc94034ee807bf65af30b190a886ed0c23d91ebbac56",
+  "raw_rgbm_range": 32,
+  "max_denoised_linear_radiance": 0.00545237073674798,
+  "denoised": "Blender compositor OpenImageDenoise HDR; no albedo/normal guide",
+  "denoise_seconds": 1.28
+}
