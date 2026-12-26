@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>RT Nagar | The duplex</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2315252c'/%3E%3Ctext x='8' y='24' fill='%23e7bf7f' font-size='24'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+  <canvas id="scene" aria-label="Interactive RT Nagar duplex"></canvas>
+  <section id="title">
+    <p class="eyebrow">RT NAGAR / REVISION H</p>
+    <h1>A home.<br>Two levels.<br>Your way through.</h1>
+    <p>Explore the duplex and its terrace. An everyday evening, a little colour, and room to wander.</p>
+    <progress id="loading" max="100" value="0" aria-label="Loading the duplex"></progress>
+    <p id="load-status" role="status">Preparing your visit...</p>
+    <button id="enter" disabled>Step inside <span>&rarr;</span></button>
+    <small>Interactive concept. Detailed furnishings and baked HDR lighting; professional design and fire review required.</small>
+  </section>
+  <header id="hud" hidden><span>RT NAGAR <b>THE DUPLEX</b></span><span id="place">Floor 4</span><button id="menu-button">Menu <kbd>Tab</kbd></button></header>
+  <div id="crosshair" hidden>+</div>
+  <div id="prompt" role="status"></div>
+  <div id="notice" role="status"></div>
+  <footer id="help" hidden><span>WASD <i>walk</i> &middot; Shift <i>run</i> &middot; arrows / drag <i>look</i> &middot; click <i>mouse look</i> &middot; Esc <i>release</i> &middot; Space <i>jump</i> &middot; E / Enter <i>use</i> &middot; F <i>sit</i> &middot; P <i>pause movie</i> &middot; V <i>camera</i></span><span id="fps"></span></footer>
+  <aside id="menu" hidden>
+    <div class="menu-heading"><p class="eyebrow">MAKE YOURSELF AT HOME</p><button id="close-menu" aria-label="Close menu">&times;</button></div>
+    <h2>Your visit</h2>
+    <p>WASD walks; Shift runs; Space jumps where headroom permits (not on stairs).
+      All four arrows or hold-and-drag turn and tilt the camera. Click the scene
+      for mouse look; Esc releases. E or Enter uses objects, F sits or stands, P pauses or resumes the theater movie,
+      V changes camera. Approach seats from the open side; F walks to a clear
+      front point before sitting. Pull dining chairs with E from outside their
+      moving sweep. Board the swing only when stopped; F stops it before standing.
+      On touch screens, drag left to walk and right to look.</p>
+    <label>Go to<select id="go-to"><option value="">Choose a room</option></select></label>
+    <fieldset><legend>Lights</legend><div class="choices" id="light-buttons"><button data-preset="evening">Evening</button><button data-preset="day">Daylight</button><button data-preset="night">Night</button></div><label class="inline">Gazebo fire <input type="checkbox" id="fire" checked></label></fieldset>
+    <label>Camera<select id="camera-mode"><option value="third">Third person</option><option value="first">First person</option></select></label>
+    <label>Mouse speed<input id="mouse-speed" type="range" min=".5" max="3" step=".1" value="1.2"></label>
+    <label class="inline">Sound <input id="sound" type="checkbox"></label>
+    <button id="photo">Save a photo</button>
+    <details><summary>About this preview &amp; credits</summary><p>The duplex only: floor 4, private stair, floor 5 and terrace. Shared core is closed. All duplex rooms and the terrace are furnished and lit. Fine furniture and reflections remain simpler than the reference; parity is not claimed.</p><p>Fire beneath the gazebo is a visual concept, not a safe-use proposal. Fire, smoke, canopy materials and cushion clearances require professional review.</p><p>    Character and recorded motion: Microsoft Rocketbox, Business Male 05, MIT (assets/ROCKETBOX-LICENSE.md). Original house, furnishings and procedural animation. Selected parquet, wood and tile maps: Poly Haven, CC0 (assets/surfaces/credits.json). Three.js, MIT. three-mesh-bvh, MIT (<a href="./vendor/three-mesh-bvh/LICENSE">licence</a>). Draco decoder, Apache-2.0 (vendor/draco/LICENSE.txt). No reference author's assets or code.</p><p>Six paintings: Cleveland Museum of Art Open Access, CC0. Teak and brass frames are original. <a href="./assets/wall-art-credits.json" target="_blank" rel="noopener">Painting titles, sources and modifications</a>.</p><p>Home theater movie: Big Buck Bunny, (c) copyright 2008, Blender Foundation / www.bigbuckbunny.org, Creative Commons Attribution 3.0 (creativecommons.org/licenses/by/3.0). Re-encoded to 720p; content unchanged.</p></details>
+  </aside>
+  <nav id="touch" aria-label="Touch movement" hidden><button data-key="KeyW" aria-label="Forward">&#8593;</button><div><button data-key="KeyA" aria-label="Left">&#8592;</button><button data-key="KeyS" aria-label="Back">&#8595;</button><button data-key="KeyD" aria-label="Right">&#8594;</button></div><div><button id="touch-e">E</button><button id="touch-f">F</button><button id="touch-p" aria-label="Pause or resume the movie">P</button></div></nav>
+  <script type="module" src="./app-next.mjs"></script>
+</body>
+</html>

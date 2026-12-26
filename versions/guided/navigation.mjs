@@ -1,0 +1,43 @@
+export const LOOK_LIMIT = 77 * Math.PI / 180;
+export const TURN_SPEED = 1.8;
+export const WALK_SPEED = 1.3;
+export const RUN_SPEED = 2.75;
+
+export function placeName(layout, position) {
+  if (!layout) return "Loading";
+  const inside = rect => position[0] >= rect[0] && position[0] <= rect[2] &&
+    position[1] >= rect[1] && position[1] <= rect[3];
+  const upper = position[2] >= 2, level = layout.levels.find(level => level.id === (upper ? "F5" : "F4"));
+  const room = level?.rooms.find(room => inside(room.rect) && !room.cutouts?.some(inside));
+  if (room) return room.name;
+  const stair = layout.terrace?.required_stair_opening_m;
+  if (stair && inside(stair)) return "Stairs";
+  if (upper) return "Terrace";
+  for (const rect of layout.terrace?.covered_outdoor_pockets_m || []) {
+    if (!inside(rect)) continue;
+    if (rect[0] === layout.plate[0]) return "West balcony";
+    if (rect[2] === layout.plate[2]) return "Utility";
+    return "North balcony";
+  }
+  return "Circulation";
+}
+
+export function lookDelta(yaw, pitch, horizontal, vertical) {
+  return { yaw: yaw + horizontal, pitch: Math.max(-LOOK_LIMIT, Math.min(LOOK_LIMIT, pitch + vertical)) };
+}
+
+export function heldLook(keys, yaw, pitch, dt) {
+  return lookDelta(yaw, pitch,
+    (Number(keys.has("ArrowRight")) - Number(keys.has("ArrowLeft"))) * TURN_SPEED * dt,
+    (Number(keys.has("ArrowDown")) - Number(keys.has("ArrowUp"))) * TURN_SPEED * dt);
+}
+
+export function jumpStep(jump, dt, maximumHeight) {
+  if (!jump.active) return jump;
+  const velocity = jump.velocity - 9.81 * dt;
+  let height = jump.height + (jump.velocity + velocity) * .5 * dt;
+  let nextVelocity = velocity;
+  if (height > maximumHeight) { height = maximumHeight; nextVelocity = Math.min(0, velocity); }
+  if (height <= 0 && nextVelocity <= 0) return { height: 0, velocity: 0, active: false };
+  return { height: Math.max(0, height), velocity: nextVelocity, active: true };
+}

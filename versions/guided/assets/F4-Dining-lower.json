@@ -1,0 +1,22 @@
+{
+  "pack": "F4-Dining",
+  "group": "lower",
+  "resolution": 2048,
+  "samples": 48,
+  "seconds": 491.91,
+  "max_linear_radiance": 48.25070571899414,
+  "fingerprint": "d43a466ab5de07e608c3069101b3484e9eaa6853ae95056bc4b1ad91878d491f",
+  "physical_fingerprint": "d43a466ab5de07e608c3069101b3484e9eaa6853ae95056bc4b1ad91878d491f",
+  "encoding": "RGBM",
+  "rgbm_range": 32,
+  "mean_linear_irradiance": [
+    0.8794781565666199,
+    0.7427669763565063,
+    0.5679651498794556
+  ],
+  "uv_hash": "e63434b2bc90ee33bc56b1558798e1aa6e60293122ab6169269ddaa912d8d553",
+  "raw_rgbm_range": 64,
+  "max_denoised_linear_radiance": 16.279306411743164,
+  "denoised": "Blender compositor OpenImageDenoise HDR; matching albedo/world-normal guides; six-texel coverage and original bake margins",
+  "denoise_seconds": 2.79
+}

@@ -1,0 +1,22 @@
+{
+  "pack": "F5-Bathroom",
+  "group": "lower",
+  "resolution": 1024,
+  "samples": 128,
+  "seconds": 31.45,
+  "max_linear_radiance": 0.01789100095629692,
+  "fingerprint": "119c2d4e27d27200baa0cf6f87c0b68511f9b4031d1e84e66694a56f45342f65",
+  "physical_fingerprint": "119c2d4e27d27200baa0cf6f87c0b68511f9b4031d1e84e66694a56f45342f65",
+  "encoding": "RGBM",
+  "rgbm_range": 32,
+  "mean_linear_irradiance": [
+    0.0004069057758897543,
+    0.0003419335698708892,
+    0.00024167625815607607
+  ],
+  "uv_hash": "8f407f7f3317e875ba3e91fbe8bb5e5fee44ae8368b81ddd58563dfda5226a73",
+  "raw_rgbm_range": 32,
+  "max_denoised_linear_radiance": 0.006738368887454271,
+  "denoised": "Blender compositor OpenImageDenoise HDR; matching albedo/world-normal guides",
+  "denoise_seconds": 0.66
+}

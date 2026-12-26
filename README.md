@@ -1,5 +1,9 @@
 # RT Nagar duplex
 
+Release-4a candidate, based on live revision H; publication requires final review.
+The reviewed Indian floor-four rooms, furnishings and interactions are integrated.
+Earlier releases and the public site remain unchanged until approval.
+
 [Explore the walkthrough](https://mosiddotam.github.io/rt-nagar-duplex/).
 
 A furnished interactive concept of a two-level duplex, its private stair and
@@ -7,7 +11,17 @@ terrace. This is not a surveyed or sanctioned design, construction instructions
 or safety instructions. Structural, accessibility, local-authority and fire
 review are required. The gazebo fire is visual only, not a safe-use proposal.
 
-## Revision H
+## Release 4a
+
+Floor four has fourteen native room/shell packs, matched furniture and moving
+parts, shared compressed daylight, and soft exterior moonlight. Balcony, utility
+and stair headers use their own layout names. Native teak rails replace the
+old generated glass guards; stair materials share the Landing reflection.
+The original floor layout, wardrobe/door safety stops, seated gaze and movie
+controls are retained. Fine stair-contact and bedroom-corner shadows are
+deferred to the next bake.
+
+## Retained revision H
 
 Floor 5 has an enlarged Home theater entered only from the terrace, one Arrival
 landing instead of the old upper hall and lobby, and retained indoor access to
@@ -16,11 +30,10 @@ east end against the theater wall. Its lid opens clear of the continuous railing
 Heat, smoke and equipment clearances beside the railing and glass require
 professional review; the BBQ remains unlit.
 
-The six paintings and complete movie are retained. Floor-4 geometry is unchanged.
-Seven lower-floor lighting packs deliberately retain the accepted lighting until
-the forthcoming interior redesign. Room-color antialiasing now avoids untinted
-corner streaks, and wine glasses use transparent normal blending rather than
-scene-wide transmission rendering.
+The paintings and complete movie are retained. Other floor-five rooms retain
+their accepted lighting; only its shell was selectively rebaked for the stair
+join. Wine glasses use transparent normal blending rather than scene-wide
+transmission rendering.
 
 ## Controls
 
@@ -53,24 +66,26 @@ Blender Foundation / www.bigbuckbunny.org,
 [Creative Commons Attribution 3.0](https://creativecommons.org/licenses/by/3.0/).
 Re-encoded to 720p; content unchanged, including the film's end credits.
 
-Six wall-mounted paintings use Cleveland Museum of Art Open Access scans, CC0:
-Green Parrot, Royal Elephant Ramkali, Prince on a Blue Horse, Brahminy Ducks,
-Falcon on a Perch, and Vase with Flowers. See
-[artwork sources and modifications](assets/wall-art-credits.json).
-The teak/brass frames, ivory mounts and placement are original project work.
-The pictures are separate from room meshes; their contact shadows are rebaked
-into the affected rooms. These paintings are retained from the previous release.
+Twelve Islamic-art textures use Cleveland Museum of Art Open Access scans,
+CC0 1.0, including manuscript illumination and Arabic/Persian calligraphy.
+See [titles and museum sources](versions/guided/indian-pack/textures/paintings.json) and
+[artwork sources and modifications](versions/guided/assets/wall-art-credits.json).
+The same files feed the native wall pictures and TV slideshow. The retained
+upper-bedroom frame uses a matching pixel-only atlas update. Teak/brass frames,
+ivory mounts, dimensions and placement are unchanged; no geometry or bake was
+changed for this picture swap.
 
 House, furnishings, quartz texture and interactive effects: original project
 work. Suited visitor and recorded human motion: Microsoft Rocketbox,
-**Business Male 05**, [MIT licence](assets/ROCKETBOX-LICENSE.md). The shirt is
+**Business Male 05**, [MIT licence](versions/guided/assets/ROCKETBOX-LICENSE.md). The shirt is
 recoloured pale blue; the entire character is uniformly scaled to approximately
 1.778 m. Recorded walk/run playback follows actual ground speed, with limited
 foot correction at stairs and thresholds. Selected wood, parquet and tile textures: Poly Haven, CC0;
-see [surface credits](assets/surfaces/credits.json).
+see [surface credits](versions/guided/assets/surfaces/credits.json).
 
-Three.js: MIT, [full licence](vendor/THREE-LICENSE.txt).
-Draco decoder: Apache-2.0, [licence](vendor/draco/LICENSE.txt).
+Three.js: MIT, [full licence](versions/guided/vendor/THREE-LICENSE.txt).
+three-mesh-bvh: MIT, [full licence](versions/guided/vendor/three-mesh-bvh/LICENSE).
+Draco decoder: Apache-2.0, [licence](versions/guided/vendor/draco/LICENSE.txt).
 Additional bundled library notices remain in their original files.
 No example author's assets or code are included.
 

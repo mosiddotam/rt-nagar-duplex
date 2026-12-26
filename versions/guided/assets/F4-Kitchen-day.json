@@ -1,0 +1,22 @@
+{
+  "pack": "F4-Kitchen",
+  "group": "day",
+  "resolution": 1024,
+  "samples": 48,
+  "seconds": 59.61,
+  "max_linear_radiance": 3.017946481704712,
+  "fingerprint": "3cae1e12b7b9b9a4d397d7c2ff2c0191d165bef4bd8c034d34d856a8ff23754b",
+  "physical_fingerprint": "3cae1e12b7b9b9a4d397d7c2ff2c0191d165bef4bd8c034d34d856a8ff23754b",
+  "encoding": "RGBM",
+  "rgbm_range": 32,
+  "mean_linear_irradiance": [
+    0.1573847532272339,
+    0.14537405967712402,
+    0.13049131631851196
+  ],
+  "uv_hash": "78ebaf0980bb2ee5a4e43e14fc1c91d3eef8a52e2ca9393cb3406ed56971e342",
+  "raw_rgbm_range": 32,
+  "max_denoised_linear_radiance": 3.0388972759246826,
+  "denoised": "Blender compositor OpenImageDenoise HDR; matching albedo/world-normal guides; six-texel coverage and original bake margins",
+  "denoise_seconds": 0.99
+}

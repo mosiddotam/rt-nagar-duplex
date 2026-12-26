@@ -1,0 +1,834 @@
+{
+  "CREDITS.md": {
+    "sha256": "8b831988f1c2b06bfc296f049158fe704853e5a66d619da273f844b59c17a56f",
+    "bytes": 5388
+  },
+  "indian-pack.mjs": {
+    "sha256": "52ad5533a0c708c3b07b20d18004294209a1c488bdea44777dedca409c9a9d9d",
+    "bytes": 3737
+  },
+  "models/armchair_carved.glb": {
+    "sha256": "6e210b063a70774a202a2aff727b751067f378a880c47ecbb951928435a1b122",
+    "bytes": 101992
+  },
+  "models/basin_60.glb": {
+    "sha256": "cc3b848449d92f10aeca4ddf1dd10f1b2d3dc961f2740a0e99c5cd4a00c44a47",
+    "bytes": 64708
+  },
+  "models/basin_65.glb": {
+    "sha256": "ec92ecbdbf60a07786ba0d06f0545d2b2e33a46081e258a0e8b4041a37399a73",
+    "bytes": 67532
+  },
+  "models/basin_double.glb": {
+    "sha256": "230229fb57e0aae78c3d192371654514bae34b771247f9e3abeb4c9b3551ff24",
+    "bytes": 106924
+  },
+  "models/bath_stool.glb": {
+    "sha256": "769f7a849514774c6ce14eb4803f9e594387ea72fdeb71c48fc360f1e4131b39",
+    "bytes": 44812
+  },
+  "models/bed_indigo.glb": {
+    "sha256": "34ba9a6c027b4d72b8e29c7717450d2a401475c56805df51e788458a8d029b95",
+    "bytes": 107940
+  },
+  "models/bed_master_madder.glb": {
+    "sha256": "a7a39d4d19f1f3dc59e6091631e2c4b0fee264034657b1c68c09af736dd86f21",
+    "bytes": 131764
+  },
+  "models/bed_sage.glb": {
+    "sha256": "bf2e8fc2e678faa5087778853e3393dc89b3f09da1b2162da2e0c49b37abdfda",
+    "bytes": 104884
+  },
+  "models/bedside.glb": {
+    "sha256": "dffff2320e6f800a3295f22a7cde43c8424a65787d36213805c5e615141adb77",
+    "bytes": 69420
+  },
+  "models/bedside_lamp.glb": {
+    "sha256": "e6f9bdb7a8f1c3db319c51ccef535cf212e93f2a5ab7fede2c7236086b723488",
+    "bytes": 15500
+  },
+  "models/bedside_pendant.glb": {
+    "sha256": "da12e9451ddf0945556034484afea8ee41bbf19c8998fd1557c60401637f3080",
+    "bytes": 20880
+  },
+  "models/bench_cane.glb": {
+    "sha256": "c4d3e06db9246bf6df94cc136933346b5f8ac86fc1bcd7b4c77e496b1478b2f6",
+    "bytes": 79544
+  },
+  "models/bench_velvet.glb": {
+    "sha256": "d3572ee78933a5c36a4837b5691a1f611379b5a8e7f5f5182d29fb9fbba033f0",
+    "bytes": 49408
+  },
+  "models/blind_dining.glb": {
+    "sha256": "b3a767c841b8537ae4c6eb9f2dbb7fd86ce702dce980e7ad1f6e06ef8497b6ce",
+    "bytes": 17924
+  },
+  "models/bucket_mug.glb": {
+    "sha256": "69f539087f2d4bb331c384472d37f85d17faadc3397c5b927d50b40cbd4eb790",
+    "bytes": 19392
+  },
+  "models/ceiling_fan.glb": {
+    "sha256": "c793296ce8f56b6061694bc1dd55deae83dce3785c042b9e8be2a7192bc4cd94",
+    "bytes": 31528
+  },
+  "models/chair_balcony.glb": {
+    "sha256": "008cf9319ce962cbcd1e9e9e0f03c5096067975c0940c9f2ffabeb56a968cc03",
+    "bytes": 64208
+  },
+  "models/chair_cane.glb": {
+    "sha256": "d7e372e4286863977386a8c19fc90c38efff1de22474a0e7533ddf10ca5050bd",
+    "bytes": 52860
+  },
+  "models/chakla_belan.glb": {
+    "sha256": "4e75027dc89d57d619e99572e8cd863f3b47d61eec47a6d27ab8d04a542605de",
+    "bytes": 29244
+  },
+  "models/closet_shelves.glb": {
+    "sha256": "713f8ed5255a77df92e205cec09b74d963799d014e3876cc0ef9dc03af0e2b38",
+    "bytes": 119748
+  },
+  "models/coffee_table_bone_inlay.glb": {
+    "sha256": "e4f0cc36598678f7e7ca56f6839bf934b81780bd0ee1ad315af72da9794d9555",
+    "bytes": 27916
+  },
+  "models/copper_rail.glb": {
+    "sha256": "f3bc2c42f2864e394625c18ec06b2fc54e7d670678b9f3793b4da5f473cab893",
+    "bytes": 36472
+  },
+  "models/curtain_110_indigo.glb": {
+    "sha256": "6b4a4a4a0d4d633289cb19482b93a9d55f884771e3e4dc1187afccbbda18bf2c",
+    "bytes": 31000
+  },
+  "models/curtain_170_sage.glb": {
+    "sha256": "6950b62b4c0ad16754bb3e4f8d89464fb09970a62a6fdac24db690d9afafd9ed",
+    "bytes": 59288
+  },
+  "models/curtain_180_madder.glb": {
+    "sha256": "9fee4a4201422826e0c1f46529ae137f34e06d77ce4c6d7d4e49e62101bd69c2",
+    "bytes": 59504
+  },
+  "models/curtain_75_indigo.glb": {
+    "sha256": "117e3be17014e13a258d3b626375cce384484f28ba590d386c47ee7eccb8cbfd",
+    "bytes": 30568
+  },
+  "models/curtain_80_sage.glb": {
+    "sha256": "890dee6d309c7c0731ed5ea10f39f9fef0a5221d10dcf96c8bef71541d68a2de",
+    "bytes": 30572
+  },
+  "models/curtain_85_madder.glb": {
+    "sha256": "5c67b20a8b1110b6635a8c5014b75cece6c9120b6c9f1a0d02b4a329ca9d7e89",
+    "bytes": 30812
+  },
+  "models/davara_set.glb": {
+    "sha256": "6dcdfdd3a2026864ba241df2732500ac4831e48e5279448d78363429834e1d13",
+    "bytes": 25796
+  },
+  "models/desk_cane.glb": {
+    "sha256": "97cf9588d78dd0dae67667d94f8e34980ba6a55608339047a2fcdbacc1ea15a1",
+    "bytes": 106856
+  },
+  "models/desk_sewing.glb": {
+    "sha256": "9c3b320db1790c04ea304e488f695ea0b6cf3e9fd5ef730e6ad905e4fcee3e7c",
+    "bytes": 106220
+  },
+  "models/dining_pendant.glb": {
+    "sha256": "6717f0220c3a56cb69d15553b99756af5f05609e12562d3da70c9ded2de27ded",
+    "bytes": 48224
+  },
+  "models/dining_table.glb": {
+    "sha256": "fe8dc61f3f21a5919b5eaae12d6720a72d5cd1f3d6981b87e1607167bb52a410",
+    "bytes": 64188
+  },
+  "models/dish_rack.glb": {
+    "sha256": "a7a23328483b4a37c0ca849dc8de493b2491cf9a28c68b3bcdb6c14551df1fa6",
+    "bytes": 27276
+  },
+  "models/diwan_indigo.glb": {
+    "sha256": "466b302e871ea3d53a3af1b48aa663cc2f82dee6e08959a021d08f87db92ea64",
+    "bytes": 67388
+  },
+  "models/door_80.glb": {
+    "sha256": "4c4a7cf6c473cf4760cfcef4d3bfe53903ff3990689cb6fe429cb0398a7caf56",
+    "bytes": 56588
+  },
+  "models/door_90.glb": {
+    "sha256": "19f7af5f2682c28d952b823db6c3cda057450b13443f5d6dade2539b6fa9d7f8",
+    "bytes": 60876
+  },
+  "models/door_90_thick.glb": {
+    "sha256": "b66ae66aa34ba43d8af5c0f2c46ff3bdecab59386a8febd00b740376ab9c5f04",
+    "bytes": 60560
+  },
+  "models/dressing_table.glb": {
+    "sha256": "340397c235790d614259d2da3eb47d7201bb0b91c75bda123821a6d11f89e438",
+    "bytes": 118728
+  },
+  "models/drying_rail.glb": {
+    "sha256": "8fb94cb5606d90d31b6cbff426427ea59c247afc3723c2346ba74455a74c21c2",
+    "bytes": 25096
+  },
+  "models/entrance_console.glb": {
+    "sha256": "4460a8448ee5a037f5f0a9ef8ad1bcaaa8805cdcd2ca99776bcc2aa15bfda085",
+    "bytes": 97716
+  },
+  "models/entrance_door.glb": {
+    "sha256": "457f991c0437bcc7d2e09fce787dd0325029ebb1a0c592b3b5ded1b4f4e41720",
+    "bytes": 106324
+  },
+  "models/filter_coffee_maker.glb": {
+    "sha256": "60839489d112e61416389db28b689df8f5ae728512813187e28982b41c8a78e6",
+    "bytes": 31996
+  },
+  "models/fridge.glb": {
+    "sha256": "1f5b76bbbc5c188ea1d1924e475d7d13420f642f8a74fa4d41ce4b4c86301c33",
+    "bytes": 104864
+  },
+  "models/fruit_basket.glb": {
+    "sha256": "c2f44691fc7a8a65561ed9874a0f3aa9cddf33cbf16b9c75a869bac425675755",
+    "bytes": 63044
+  },
+  "models/fruit_bowl.glb": {
+    "sha256": "f56c45674af341d097f6af09ef2f8c9533b3d587a23c4acedaef832e5245f030",
+    "bytes": 55128
+  },
+  "models/hall_console.glb": {
+    "sha256": "ebdcb0f1ccdc473b3d209c971e27ba55a88b21f5a27e5ad1f5c796c2c268aca0",
+    "bytes": 75828
+  },
+  "models/health_faucet.glb": {
+    "sha256": "21e4219e3a093928537fbc1329d32c8f21749aaa07ff9f27e8c21dbd87060ceb",
+    "bytes": 14700
+  },
+  "models/herb_shelf.glb": {
+    "sha256": "73d41982082c8afc60a3bb13a9cb6b7f7d30cfefce379f3d137645ac4e2bff32",
+    "bytes": 119852
+  },
+  "models/hood_brass.glb": {
+    "sha256": "cd0cf1994989c188070ec4bc1a0004c14f7bd2fb6932b5acfe98ac5f55654779",
+    "bytes": 28776
+  },
+  "models/idli_steamer.glb": {
+    "sha256": "087e573cd476493cbd8949e7727427aea9376afdce1243bda3100ae4b9faa50e",
+    "bytes": 45916
+  },
+  "models/jaali_gallery.glb": {
+    "sha256": "685131c5167e959363f390887bf965f494a1de1a3332df13856a35bd4f84e2e3",
+    "bytes": 114764
+  },
+  "models/jaali_window_180.glb": {
+    "sha256": "aacb18a95a2ac1eaf0f7321d894e4f84b76d845330c2b5ee3d61a88479337f67",
+    "bytes": 75404
+  },
+  "models/jaali_window_55.glb": {
+    "sha256": "344886c066bd1949a255f48b50ed928f9c9f31a007e521a780f5501c7b22f66c",
+    "bytes": 27832
+  },
+  "models/kitchen_counter_north.glb": {
+    "sha256": "798129a85a7aaad7a2440dd35441f92195349802b21becadeed3c158eea3bb08",
+    "bytes": 106180
+  },
+  "models/kitchen_counter_south.glb": {
+    "sha256": "237e66736b3f86d8b41ce6d6db450fe1be624bcda8506c65d432b6b2fd972733",
+    "bytes": 107224
+  },
+  "models/lantern_cluster.glb": {
+    "sha256": "fb5147351da133f50e8b5ab44c6445b7a6500f9497d5927bb6c1742f708d900e",
+    "bytes": 182436
+  },
+  "models/lantern_pierced.glb": {
+    "sha256": "668a17be76c0f2e028000be43c5398698c55ba808c1961246c4ad035b2298b88",
+    "bytes": 82028
+  },
+  "models/media_wall.glb": {
+    "sha256": "7660bb120427b161c274a8f52eacf18c5eeae07a64ee28bd7ea5248e1d2c2fb8",
+    "bytes": 136812
+  },
+  "models/mirror_arch.glb": {
+    "sha256": "0820687eb653b2eda84a1456e6800646862a02900ee63993cbaeba94b675eba0",
+    "bytes": 34496
+  },
+  "models/mirror_round.glb": {
+    "sha256": "da5264f9210303dc0681c6678390402c04d2491c0e09d687e25390d1def0969e",
+    "bytes": 47328
+  },
+  "models/mortar.glb": {
+    "sha256": "b3bc5ac079e71f0b168140aa4ed08197f6857bcc5bca8e2e8b68c583df71fdd7",
+    "bytes": 18264
+  },
+  "models/niche_bottles.glb": {
+    "sha256": "42ee8850d0cbc0f8a9763fff24afa8dfd54848207ebfb8f02c1770212618c3be",
+    "bytes": 23984
+  },
+  "models/open_shelf.glb": {
+    "sha256": "22d1d18c200fd6512d8aa58c51535d40cdd9f0251b6e31c72960f31ea0ab324a",
+    "bytes": 62432
+  },
+  "models/painting_bouquet.glb": {
+    "sha256": "bdd8231e419197b982cdc43a95b32f6d6686e938526f74179e2380c1a0b02714",
+    "bytes": 12952
+  },
+  "models/painting_ducks.glb": {
+    "sha256": "30ff1a26cf153b9632b1054da5e918298e4a0d42391253fd441b0a715f062849",
+    "bytes": 13116
+  },
+  "models/painting_elephant.glb": {
+    "sha256": "9538f2d75039eca8f599db6131e2cddbfb9440f964b6c2573ce4a2220aa981fe",
+    "bytes": 12568
+  },
+  "models/painting_elephant_drawing.glb": {
+    "sha256": "df8d718d7ada8ecbdee2ffbbc2e7e2d5f2cf542de1f162b1d5b656efb450ba93",
+    "bytes": 13120
+  },
+  "models/painting_hoopoe.glb": {
+    "sha256": "37e8ed5ce5396782ca3f54397ed3ddbca9cb38bd367c94eb861dec108c30c06c",
+    "bytes": 13152
+  },
+  "models/painting_parrot.glb": {
+    "sha256": "98022485268ae440f95cd021855d6a4ffbe0b48474d99a73639b78c1098ffde7",
+    "bytes": 12948
+  },
+  "models/painting_prince.glb": {
+    "sha256": "beb3ea314ada9b0090bd1418a089a81606087882488a7b194bfecfae355daefb",
+    "bytes": 12800
+  },
+  "models/painting_vase.glb": {
+    "sha256": "eeb552917fd7a200f21d1bd27c19aaec4e57131be5c3b0138e60066fad9e851b",
+    "bytes": 12940
+  },
+  "models/painting_vines.glb": {
+    "sha256": "9c70eecb79bcb3cd1d17488cffd1f7d9d7b085271707b4bda7589aaf6ea10c72",
+    "bytes": 13068
+  },
+  "models/picture_light.glb": {
+    "sha256": "c443f1abbd16c86c0b76f0e8e9c00e014d7c8b44c64c921cad179335f065adda",
+    "bytes": 8348
+  },
+  "models/picture_rail_1m.glb": {
+    "sha256": "7ad6818e27bd7be6f87ed955b64974ae6135fc82266378ebc422f843f40ea350",
+    "bytes": 2456
+  },
+  "models/plant_areca.glb": {
+    "sha256": "24e943d7d161df3c06c1e4cb23a4aaf6fdbafaef6742a892c907d91cae3c4773",
+    "bytes": 36728
+  },
+  "models/plant_bougainvillea.glb": {
+    "sha256": "c2740c767ddc4bf925db2c3f5aa383519959ee641ec9a539822cd6650f9fa199",
+    "bytes": 21888
+  },
+  "models/plant_croton.glb": {
+    "sha256": "feb1c8181ee35aed275c166eda166842c94107fdd1341a0e0840832bd1b555ba",
+    "bytes": 38628
+  },
+  "models/plant_pothos_hanging.glb": {
+    "sha256": "3921ad5c5ea9ffe944e5b5f44fa5c31c9ae352bf304b790f5438c49717d00126",
+    "bytes": 74464
+  },
+  "models/plant_rubber.glb": {
+    "sha256": "e52f41e70f072a3709b0545bfc187fe2e01f381a6213a91284063f6d1a8fa6a7",
+    "bytes": 39508
+  },
+  "models/plant_snake.glb": {
+    "sha256": "831db97e2e33828b733f16b067198dd5319449d1c21617a69ef60dfb615f95cb",
+    "bytes": 20560
+  },
+  "models/pressure_cooker.glb": {
+    "sha256": "226aabf11de0d141ca74426717a0f9f65c3d8bef05b361f32035b06ed152c480",
+    "bytes": 19656
+  },
+  "models/rug_bed2.glb": {
+    "sha256": "7590e7cbf1991b9e2f7940b054aa4f336cb13a514b8cba7c17ee08081694ba96",
+    "bytes": 28052
+  },
+  "models/rug_bed3.glb": {
+    "sha256": "c1ee488454ac874768055b30e5e36f7e08837c04cdf1297584929c9cceb6ea99",
+    "bytes": 29248
+  },
+  "models/rug_living.glb": {
+    "sha256": "7a084f43b1a7e8d9bb1dcec1ccfc3e7dfe7bcd97f06e14e96392eb928205d9ae",
+    "bytes": 33476
+  },
+  "models/rug_master.glb": {
+    "sha256": "b55b90ba7a94be27d9d51d37746a172608a949cb005d0aec6b422192cc18e050",
+    "bytes": 31416
+  },
+  "models/sconce_side.glb": {
+    "sha256": "a33df3f6d6da99f675fa3b7c11e2e21d3a5f8cf8c9fc15eda74c630f908fa1ae",
+    "bytes": 16724
+  },
+  "models/shower_drain.glb": {
+    "sha256": "d37aa3268ef06253babb846dfaddb29a785ad557cabcea4efaf1ba04e5534b6b",
+    "bytes": 7948
+  },
+  "models/shower_set.glb": {
+    "sha256": "36a24c7f670342571969c0e4e2ea1b386bfa7adaf7b3f512f08dee55e3143f3d",
+    "bytes": 34712
+  },
+  "models/shower_shelf.glb": {
+    "sha256": "9d218de2b85b0189da1fff59f9d7030572e286233f3df21e945334aa6a5db3ed",
+    "bytes": 16760
+  },
+  "models/sideboard.glb": {
+    "sha256": "1227d1ad843c9cb7b4b7b729aef1c80bd526e7be03e7e65da94ed6fc915f7b42",
+    "bytes": 133728
+  },
+  "models/skirting_teak_1m.glb": {
+    "sha256": "2ac4f7a181650dbfa1427b6842ff3291af6d55a54558f873d06332225f55084b",
+    "bytes": 2400
+  },
+  "models/socket_plate.glb": {
+    "sha256": "3459caa92b6f10f5ed77a0ed5688bc8a12462741c63b99dce90a4228d11bc613",
+    "bytes": 6912
+  },
+  "models/sofa_teak_cane.glb": {
+    "sha256": "8875d15c4e8b41711454804fd47d8ce4fe479f63a15d434fffe5237c1c571714",
+    "bytes": 121708
+  },
+  "models/spice_box.glb": {
+    "sha256": "0f1509fe3726a7a6b961812421f2a9b240af6192794f497b50f78083e8b4e3e9",
+    "bytes": 58356
+  },
+  "models/stair_balustrade_lower.glb": {
+    "sha256": "388fc3502c612ae67d473956249577d64e12bbfca2b9d4a6f45bec48ba099863",
+    "bytes": 32792
+  },
+  "models/stair_balustrade_upper.glb": {
+    "sha256": "decd1ad0307874e96912502331793767ec2a98b1f459302ad3094192128efbc1",
+    "bytes": 32764
+  },
+  "models/stair_step.glb": {
+    "sha256": "f87333ae8d4b59fda0c089e7c47c7f9b5259615ce2a0586f8af490fac4f1a347",
+    "bytes": 10764
+  },
+  "models/stair_step_tile.glb": {
+    "sha256": "65e0ef255e96242aade8c1dbac00ff477d0019c00850a9916e3d94e9d4326b03",
+    "bytes": 13064
+  },
+  "models/stool_velvet.glb": {
+    "sha256": "fbee242d5d892b0c7dc184630a1132bab674ce270457f76bc4a597cdb5a7bbb7",
+    "bytes": 43060
+  },
+  "models/switch_plate.glb": {
+    "sha256": "f44bbf632709491bb997d7537a126fd786ffd466f4bedfddb0c96cf80af9ed72",
+    "bytes": 8620
+  },
+  "models/tabla_pair.glb": {
+    "sha256": "13bde21931204b86263351a55cc8917ccc23389e122eecb2a3c609c08df60a7c",
+    "bytes": 41316
+  },
+  "models/table_tray.glb": {
+    "sha256": "55bac1da9d5e6edb94a055114af661039ac5f9741b56d91f07461fbd5d5c9a7d",
+    "bytes": 78032
+  },
+  "models/thali_setting.glb": {
+    "sha256": "53c45b4be6c6483258a0490a236425dc15514732b721a1106a1a27ccc04c15cf",
+    "bytes": 43652
+  },
+  "models/towel_ladder.glb": {
+    "sha256": "27293837bcff3520b01073d3f68f6183cef8d9084713f79db3198a2ff1d8009a",
+    "bytes": 23428
+  },
+  "models/towel_ring.glb": {
+    "sha256": "91198cfc158d45a445431c31ec115e4253031c4dad3e23db6b6eb1bfc9ff7843",
+    "bytes": 14324
+  },
+  "models/toy_shelf.glb": {
+    "sha256": "5c3a5903cbc9edd0f047e3009b043fac88ecc1fad94e37ea327ca589c5fa03e3",
+    "bytes": 55036
+  },
+  "models/urli_marigold_floor.glb": {
+    "sha256": "1491a08adb365b2b85026a47291326596600b3a23faeeb8321eb2ff30d0b3428",
+    "bytes": 58456
+  },
+  "models/urli_marigold_table.glb": {
+    "sha256": "270ca2857840c3cd47239c8f0e243b788e5e4bb70c2738d511b66ae96ca5d623",
+    "bytes": 58632
+  },
+  "models/utility_sink.glb": {
+    "sha256": "03199913b534949cfc81602e1ed6a111d3fd42f52210fd75c1b067a4cfca72da",
+    "bytes": 31564
+  },
+  "models/wall_ac.glb": {
+    "sha256": "469555f8949646bb43e1db6acde6f6b79e08137842234ef99404c2299ad374f1",
+    "bytes": 9800
+  },
+  "models/wall_units_north.glb": {
+    "sha256": "ea2fe187a488eb5382c92b845b2afedcb4f2ae71136bbbf4288874c8321d6c2f",
+    "bytes": 119940
+  },
+  "models/wall_wc.glb": {
+    "sha256": "9fd22a21a4d4e59fee32d95528afafdf89e086714ad746bc5ba1c55306eac969",
+    "bytes": 37084
+  },
+  "models/wardrobe_bed.glb": {
+    "sha256": "7fc8d02eab6e0d40df8a4c49ffc929d6cb581285deaa0a6d78909d596ed7f499",
+    "bytes": 97700
+  },
+  "models/wardrobe_master.glb": {
+    "sha256": "8eeb37e559e4e1d4a46b367d050db243c4f8a32a25bdc17f570abbadcf957bd8",
+    "bytes": 137044
+  },
+  "models/washing_machine.glb": {
+    "sha256": "cf45412793ff777ecca0ce1f2f5cc555e1665728621d4a16f058970d2e81dae5",
+    "bytes": 22632
+  },
+  "models/wet_grinder.glb": {
+    "sha256": "39ae499f6a284b46d9a3ae8c2a85c099e59479b49a79914d1ac2ae4b350dd0d0",
+    "bytes": 26364
+  },
+  "textures/athangudi_dining_col.jpg": {
+    "sha256": "6eab3916bb961d626cddf14bbee95e34895bc4407ba6bfdfd93e3e1647d39dec",
+    "bytes": 241407
+  },
+  "textures/athangudi_dining_nor.jpg": {
+    "sha256": "a3370fc27cc6ba15a2ac40ba311c19ae6754e95b6862628c11e94af55fc9d763",
+    "bytes": 34948
+  },
+  "textures/athangudi_dining_orm.jpg": {
+    "sha256": "bdabdba2f473a13671a6cbca887ed8467bfd2fa7db4d40f752aa8bc228718a2e",
+    "bytes": 19901
+  },
+  "textures/bark_col.jpg": {
+    "sha256": "51f6250d2dc14d62d2704a3f29b981eecff728b00be4fabda5e474c1f5a47c7e",
+    "bytes": 81280
+  },
+  "textures/bark_nor.jpg": {
+    "sha256": "f3084a4930cc3597332c1b87b3f94c358855c0b989d215249334001d3260334b",
+    "bytes": 193409
+  },
+  "textures/bark_orm.jpg": {
+    "sha256": "6100c3e2c93a15816718b6c898406f6e8148e51d28f10f2490e4a06d2e03716f",
+    "bytes": 7928
+  },
+  "textures/bidri_col.jpg": {
+    "sha256": "c033dc009b5bc99b1f106074bbf20ece1135dbf6224a94fb698c3aa211187b0b",
+    "bytes": 129859
+  },
+  "textures/bidri_orm.jpg": {
+    "sha256": "951eeaca9a7f178206d8186e03402c97c92cebf91d249370d4a86bf771decfc5",
+    "bytes": 20896
+  },
+  "textures/black_stone_col.jpg": {
+    "sha256": "4d7baec03f09be7a0ab6aeb85b8b1cfab294cbe59c790c3eadd998dc05135ee3",
+    "bytes": 230332
+  },
+  "textures/black_stone_orm.jpg": {
+    "sha256": "577a3d3e9e21be5755c71930a48dbc58bb2d065166d55f0631aa72ce285ed399",
+    "bytes": 35360
+  },
+  "textures/blockprint_borders_col.jpg": {
+    "sha256": "40b29660c30197b633226b10c83b413d83a93b314b17b007caeb900beb40bbda",
+    "bytes": 317886
+  },
+  "textures/blockprint_indigo_col.jpg": {
+    "sha256": "963a6088e8547ae220990b81ef5659803ec2cd2482279d55309c98a30f748bed",
+    "bytes": 125469
+  },
+  "textures/blockprint_madder_col.jpg": {
+    "sha256": "eee5ff08bfc83166b999c16075c02942a38022616f926c31ac96a28c241be3c5",
+    "bytes": 127362
+  },
+  "textures/blockprint_mustard_col.jpg": {
+    "sha256": "bc1b98af1bca15dcfcf1315036708e579137c1c63986f3dd7363f25ac949b59a",
+    "bytes": 171802
+  },
+  "textures/blockprint_sage_col.jpg": {
+    "sha256": "45703b32cf0a8f1dc80ce07d877f14ace27fce42deefc24da72006d43747dfbe",
+    "bytes": 151634
+  },
+  "textures/bone_inlay_col.jpg": {
+    "sha256": "4b8456ab59ba1728e43dacae9f6f47d4cd323c21e64a789cccf4700548205e5a",
+    "bytes": 532292
+  },
+  "textures/bone_inlay_orm.jpg": {
+    "sha256": "567c660812a72c4a2a9216acdd9a1a9dea300a439ecfccc1e1821b50b00ca5b0",
+    "bytes": 40784
+  },
+  "textures/books_col.jpg": {
+    "sha256": "0058bf7d0a025b7c3230ea730d571fe80e66ce77dbd0d4794cfec8a4faacb798",
+    "bytes": 57050
+  },
+  "textures/cane_col.png": {
+    "sha256": "89b4f7bb3992144092d08d2d58aeea51dd016e27c19a66df4fd3906efb18ab5b",
+    "bytes": 224650
+  },
+  "textures/cane_nor.jpg": {
+    "sha256": "5a984ab9d6d2d4b46910b7ee8eca9618e45c7b525ddf2f4d131a6454730ee016",
+    "bytes": 113826
+  },
+  "textures/carved_teak_col.jpg": {
+    "sha256": "00d54f53ab6486acc3208a46f0d08821276ed13b13624c03f6249161f9bd9bc3",
+    "bytes": 670523
+  },
+  "textures/carved_teak_nor.jpg": {
+    "sha256": "a08214a991a9b52be40cd0d72f24b9fe9296df0e8764d043ea313220f3b15a80",
+    "bytes": 999396
+  },
+  "textures/carved_teak_orm.jpg": {
+    "sha256": "dbe5dc01a72a4f076fdcb1ebc256b9d2dbec5a47c34fa94a37f8ca8f73b98502",
+    "bytes": 152920
+  },
+  "textures/cotton_nor.jpg": {
+    "sha256": "abe4eb9e8254251d26f1c07018500d434ef46d8d65264e6c4d15d5301af7e074",
+    "bytes": 96143
+  },
+  "textures/cotton_orm.jpg": {
+    "sha256": "ea2279dc643f382fada1fa84dbeaf895eea2bf0598e25c5b27fc5e2a54677dc3",
+    "bytes": 6861
+  },
+  "textures/foliage_col.png": {
+    "sha256": "d5550c59e73ebe9f1b4b9e3086422a97483e786f97ef396d175e71602b608909",
+    "bytes": 1155649
+  },
+  "textures/hammered_nor.jpg": {
+    "sha256": "43bc6a96ce649ef834f9f8e4b9e09249727a6e720252664c996d0ff2b26dff30",
+    "bytes": 30020
+  },
+  "textures/leaves_col.jpg": {
+    "sha256": "f3058aebc919e93d6400bcb37a8429dc19514f1c978eebaafed8408652957a95",
+    "bytes": 154082
+  },
+  "textures/leaves_nor.jpg": {
+    "sha256": "7fc1f0d418364d1cd89dfae0097417b44010fbb7613d32c198e92cd05044d815",
+    "bytes": 130310
+  },
+  "textures/leaves_orm.jpg": {
+    "sha256": "f9ecd98653b78c2ed85b1e5294bb17082168dd2b3c659331ed080cc3f6e39f00",
+    "bytes": 16579
+  },
+  "textures/linen_col.jpg": {
+    "sha256": "2f68baa501f99cf938585a34a83728bc91db10c838341faacf7c81a245a875c0",
+    "bytes": 45718
+  },
+  "textures/linen_nor.jpg": {
+    "sha256": "ecb962dd05fa7a8a1b962c93dc5db1352001bb3d28c6c70149698be5c846b8a4",
+    "bytes": 48512
+  },
+  "textures/linen_orm.jpg": {
+    "sha256": "297e0726635ca3c7a3d4a932582de904dc4305546a59250120cdb83fccc855c7",
+    "bytes": 4448
+  },
+  "textures/marble_gold_col.jpg": {
+    "sha256": "9b04a5fb5a21ecdfaec405b42c8ccd4156210be31f0b7ce6f00a90118d9eeb28",
+    "bytes": 111900
+  },
+  "textures/marble_gold_orm.jpg": {
+    "sha256": "22f5716d4acaaf0754e74c3f1a7a8ece67461f9c4678b160f182eb1ee34cb4f5",
+    "bytes": 8995
+  },
+  "textures/marble_ivory_col.jpg": {
+    "sha256": "a186f26bc94eac0465d11d1483f18b80e0da435c5879a492163935754d15f118",
+    "bytes": 409491
+  },
+  "textures/marble_ivory_nor.jpg": {
+    "sha256": "e5b1d7df8ec008f4ddf051d2be05c9e85a6a00788e5df4b7b67ef909eeb5fca8",
+    "bytes": 24085
+  },
+  "textures/marble_ivory_orm.jpg": {
+    "sha256": "bbc4fb6afabbb952c58137c0404cfa3476301b5190518dd5a2b3d7ee3c881836",
+    "bytes": 9853
+  },
+  "textures/marble_rose_col.jpg": {
+    "sha256": "22dde829c38908a010333c44fa434fd2918ef6755928e6ab9d33751e685f66bc",
+    "bytes": 114840
+  },
+  "textures/marble_rose_orm.jpg": {
+    "sha256": "cb579394448de61e1df6ecfd61ff61e2738dbac1f6f43dca7579e7fea9dab818",
+    "bytes": 9517
+  },
+  "textures/marble_white_col.jpg": {
+    "sha256": "e439a7570074ffe534e907c88978aa5a0f748610d69dc50cebb2fc7503eb1e94",
+    "bytes": 125746
+  },
+  "textures/marble_white_nor.jpg": {
+    "sha256": "008cd991726f3a8bae25a29f45c38ae0b14519693db3c444de030682d2fecd04",
+    "bytes": 22703
+  },
+  "textures/marble_white_orm.jpg": {
+    "sha256": "894ec21346719c8ab9020230256b3f1a520f31595cccafa294bebe4dc6717789",
+    "bytes": 9830
+  },
+  "textures/metal_patina_col.jpg": {
+    "sha256": "8ea4fbed5fda52c9781d11a313ed7b5948533b1429b8ace885cea9c14fd09ebb",
+    "bytes": 48458
+  },
+  "textures/metal_patina_orm.jpg": {
+    "sha256": "81701ce28163683d7d5688478d5fb520b2c0cf0fa2150b7dc80fb2704f3fa753",
+    "bytes": 37086
+  },
+  "textures/painting_bouquet.jpg": {
+    "sha256": "01e89a2a8c302a16faf46b6127562025632ee9fa4e45f76f856c1b02f206715f",
+    "bytes": 153916
+  },
+  "textures/painting_ducks.jpg": {
+    "sha256": "be1b969a3c48d88cc7fb8f3dcbc3ca66c6efa26c81b765c02873a55ede3bc694",
+    "bytes": 107064
+  },
+  "textures/painting_elephant.jpg": {
+    "sha256": "9d39bda4336fb6cca2a2c6af4e0698650fe6a98ab23a10f30d41baf567908540",
+    "bytes": 128013
+  },
+  "textures/painting_elephant_drawing.jpg": {
+    "sha256": "a7eb2752a78175bcc69a8d0251101d07a654f3f7fe6e4d9989df0a121d1f6591",
+    "bytes": 88683
+  },
+  "textures/painting_hoopoe.jpg": {
+    "sha256": "102fd6f5d5856fc735166825b7aa32f52533969789fe4c34750b525503ce769e",
+    "bytes": 88553
+  },
+  "textures/painting_parrot.jpg": {
+    "sha256": "16f8f5169bd9a5f6cb77d704b5e66f20d98128317d3440d7f1b10ef7cea2cf71",
+    "bytes": 86217
+  },
+  "textures/painting_prince.jpg": {
+    "sha256": "c52540e3fa44c63d64180b816528c581aeaed5f87f8ae17a43ad2ca41786acaf",
+    "bytes": 146804
+  },
+  "textures/painting_vase.jpg": {
+    "sha256": "86225f09a09386cb5eee442a5434434533a2b97f4ba61f8b8380fe71c5fb13a6",
+    "bytes": 140198
+  },
+  "textures/painting_vines.jpg": {
+    "sha256": "6dc3e904b536eb6bcb4304649ecc783fc10c0d810239ab87e94ca98cb8257e72",
+    "bytes": 128082
+  },
+  "textures/ph_bananas_col.jpg": {
+    "sha256": "7e5bc67a979cf1be51c8da0e93abdbc8c3e8e6c4f008320c6b9e5e89028c0109",
+    "bytes": 38305
+  },
+  "textures/ph_bananas_nor.jpg": {
+    "sha256": "ec4d6f4679a0fc8e13e73a560fcfa5196c87288ac3dc95ec29623a3eddfb48d8",
+    "bytes": 24810
+  },
+  "textures/ph_bananas_orm.jpg": {
+    "sha256": "d6c41afb71664b06f8e356308e42e18d911fe5d6105e18330b1edfdd6974f5ff",
+    "bytes": 16768
+  },
+  "textures/ph_food_lime_01_col.jpg": {
+    "sha256": "63a7cc84c5a9900711f4800fba951f64306ecc4ca0d78f3e112dd2f608b61c59",
+    "bytes": 11760
+  },
+  "textures/ph_food_lime_01_nor.jpg": {
+    "sha256": "77b426c43a1ab96a5b75b6ec318c372a8e17caea763cdf6a3777b436a1605263",
+    "bytes": 7486
+  },
+  "textures/ph_food_lime_01_orm.jpg": {
+    "sha256": "e4501affa3ff0c861ecfd032525803d7132e81231eb78bc0b5a1d81a2e235b6c",
+    "bytes": 4400
+  },
+  "textures/ph_food_pomegranate_01_col.jpg": {
+    "sha256": "99380f2db777f4001ce8b625a3aacd01414a2c1af0184ca948bcd591f171b58c",
+    "bytes": 14717
+  },
+  "textures/ph_food_pomegranate_01_nor.jpg": {
+    "sha256": "94dba84004082451df434872fc132ccf86eeb8a1f14db694bd5c9597d3e6813b",
+    "bytes": 4295
+  },
+  "textures/ph_food_pomegranate_01_orm.jpg": {
+    "sha256": "c726d96b2815988b5cca03991c0a7fdb7f4198e22e9df13324bc255f8939b4a7",
+    "bytes": 4572
+  },
+  "textures/ph_tea_set_01_col.jpg": {
+    "sha256": "3d431dff2f5de7c77c6cdf92e3d21726ecf5669ec89f2cf63f10877936a89ad5",
+    "bytes": 33995
+  },
+  "textures/ph_tea_set_01_nor.jpg": {
+    "sha256": "aa9989f4bf7853a87af1f82e10e94962c52c996be6b38c838df17214320cd153",
+    "bytes": 14966
+  },
+  "textures/ph_tea_set_01_orm.jpg": {
+    "sha256": "dd8eff640d382eb7dbf213125c548be3697cb2f058d308b122dad696abaf3b83",
+    "bytes": 19042
+  },
+  "textures/pile_nor.jpg": {
+    "sha256": "69d456305a0a78e2c6a713bf93421bf795420f3494a07b022ea7d98abf210580",
+    "bytes": 183561
+  },
+  "textures/pile_orm.jpg": {
+    "sha256": "2fc123eb6499e0cdbb42a6324c92d5fbb0df799206356d6a517abd9f96b8c55e",
+    "bytes": 6770
+  },
+  "textures/rug_bed2_col.jpg": {
+    "sha256": "6afdfe4f0cee4735f0da44e488d17d6f355ad6fec316bbd4c73457814b93fa99",
+    "bytes": 207344
+  },
+  "textures/rug_bed3_col.jpg": {
+    "sha256": "25c4101779dc6ec5bbdb51554148cfac29e67fed6ac837063e738b50ce43e5c0",
+    "bytes": 234760
+  },
+  "textures/rug_living_col.jpg": {
+    "sha256": "b810a87f96d287b9631b2793372829417bb696889691bb4c3438f73e3733cd6f",
+    "bytes": 378811
+  },
+  "textures/rug_master_col.jpg": {
+    "sha256": "2cf9e5610fce10a0d6593c0d6bc723d423514b0197eab448868d0f81b7625682",
+    "bytes": 330226
+  },
+  "textures/sandstone_col.jpg": {
+    "sha256": "270845f57801ceec82290d45daab84f8da416f39a391babb050350b18b9c7615",
+    "bytes": 76407
+  },
+  "textures/sandstone_nor.jpg": {
+    "sha256": "d4999a1e7b6ae85eb799b826695e3370280f987cb0573698db416ae6196599f7",
+    "bytes": 233860
+  },
+  "textures/sandstone_orm.jpg": {
+    "sha256": "f61cb65cb9bfa11107a0e75279b09e13a7e7bedb8c8ea786f8570e7420c1153a",
+    "bytes": 5697
+  },
+  "textures/silk_jacquard_col.jpg": {
+    "sha256": "953efbd3e579080df7af671d118ede318a8a66559765a4603b38e6ab1a909c86",
+    "bytes": 478251
+  },
+  "textures/silk_jacquard_nor.jpg": {
+    "sha256": "35325ddab96c4c2157aef84a10e4d9a1654d12db66ba74ac542d536e0fdad7dc",
+    "bytes": 76102
+  },
+  "textures/silk_jacquard_orm.jpg": {
+    "sha256": "d4ffe6188746f3f3dfdd996933985cd89fce3ed07458268d54e2e530c3da5d47",
+    "bytes": 48152
+  },
+  "textures/steel_orm.jpg": {
+    "sha256": "0d44eeb227d9a0387d2ac200aa4715eefd2695a5d6fcedcb88ec83bdf8df2d99",
+    "bytes": 25553
+  },
+  "textures/teak_dark_col.jpg": {
+    "sha256": "cbccc6a28042608c70d42920ba9fccb0b49403cae3d5033caf17f56e1259b39c",
+    "bytes": 117613
+  },
+  "textures/teak_honey_col.jpg": {
+    "sha256": "b49e4cbcea3b536f9a27ce9bf21abef65751c0062b2c13785c109e5091f3144a",
+    "bytes": 148989
+  },
+  "textures/teak_honey_nor.jpg": {
+    "sha256": "46ea0ae0729e9d18beb5c1870b57722266e651b7b272a6ee76eda3c5c76d2979",
+    "bytes": 92670
+  },
+  "textures/teak_honey_orm.jpg": {
+    "sha256": "450b50f71b73cf4900e3cd4e996a4296301106111dab99fb41f9725479091c2d",
+    "bytes": 18674
+  },
+  "textures/terracotta_clay_col.jpg": {
+    "sha256": "914824cedd0909451f7d4325b094f895aef26ef534a87d65dbf3d8aeddfb303d",
+    "bytes": 51180
+  },
+  "textures/terracotta_clay_nor.jpg": {
+    "sha256": "a4b71c2a343d7eeeb22c87ae8731a0b49ba21ac50da32ce7d1f07944a4e6dbad",
+    "bytes": 153943
+  },
+  "textures/terracotta_clay_orm.jpg": {
+    "sha256": "d02f2e26faeef9989c49b85928a9d4d781240d995675a9822879172a56f5f071",
+    "bytes": 7992
+  },
+  "textures/velvet_col.jpg": {
+    "sha256": "7554c6e59e9fa92a8f891438f533b186daf9b150a69b9de9106e7d7bd778b537",
+    "bytes": 85833
+  },
+  "textures/velvet_nor.jpg": {
+    "sha256": "458254b561ace9528b3b16361828fcb3826afd5e90513bb5cb20e83093dc6bf8",
+    "bytes": 56975
+  },
+  "textures/velvet_orm.jpg": {
+    "sha256": "5e7eb5b8c517395ef718cf34f442d9ca1425f4218b0ef401716f2988cad2e9ee",
+    "bytes": 10808
+  }
+}

@@ -1,0 +1,598 @@
+{
+ "IND teak wood": {
+  "col": "teak_honey_col.jpg",
+  "nor": "teak_honey_nor.jpg",
+  "orm": "teak_honey_orm.jpg",
+  "cat": "wood",
+  "uv_repeat_m": 1.0
+ },
+ "IND teak dark wood": {
+  "col": "teak_dark_col.jpg",
+  "nor": "teak_honey_nor.jpg",
+  "orm": "teak_honey_orm.jpg",
+  "rough": 0.92,
+  "cat": "wood",
+  "uv_repeat_m": 1.0
+ },
+ "IND carved teak wood": {
+  "col": "carved_teak_col.jpg",
+  "nor": "carved_teak_nor.jpg",
+  "orm": "carved_teak_orm.jpg",
+  "cat": "wood",
+  "ns": 1.0,
+  "uv_repeat_m": 1.6
+ },
+ "IND cane wood": {
+  "col": "cane_col.png",
+  "nor": "cane_nor.jpg",
+  "mode": "MASK",
+  "double": true,
+  "rough": 0.62,
+  "cat": "wood",
+  "uv_repeat_m": 0.0762
+ },
+ "IND bone inlay wood": {
+  "col": "bone_inlay_col.jpg",
+  "orm": "bone_inlay_orm.jpg",
+  "cat": "wood",
+  "rough": 1.0,
+  "uv_repeat_m": 1.12
+ },
+ "IND metal": {
+  "col": "metal_patina_col.jpg",
+  "orm": "metal_patina_orm.jpg",
+  "metal": 1,
+  "rough": 1.0,
+  "cat": "metal",
+  "uv_repeat_m": 0.4
+ },
+ "IND hammered metal": {
+  "nor": "hammered_nor.jpg",
+  "metal": 1,
+  "rough": 0.26,
+  "ns": 0.8,
+  "cat": "metal",
+  "uv_repeat_m": 0.18
+ },
+ "IND bidri metal": {
+  "col": "bidri_col.jpg",
+  "orm": "bidri_orm.jpg",
+  "metal": 1,
+  "cat": "metal",
+  "uv_repeat_m": 0.3
+ },
+ "IND blockprint madder fabric": {
+  "col": "blockprint_madder_col.jpg",
+  "nor": "cotton_nor.jpg",
+  "orm": "cotton_orm.jpg",
+  "dscale": [
+   8.0,
+   8.0
+  ],
+  "cat": "fabric",
+  "ns": 0.7,
+  "uv_repeat_m": 0.48
+ },
+ "IND blockprint indigo fabric": {
+  "col": "blockprint_indigo_col.jpg",
+  "nor": "cotton_nor.jpg",
+  "orm": "cotton_orm.jpg",
+  "dscale": [
+   8.0,
+   8.0
+  ],
+  "cat": "fabric",
+  "ns": 0.7,
+  "uv_repeat_m": 0.48
+ },
+ "IND blockprint sage fabric": {
+  "col": "blockprint_sage_col.jpg",
+  "nor": "cotton_nor.jpg",
+  "orm": "cotton_orm.jpg",
+  "dscale": [
+   8.0,
+   8.0
+  ],
+  "cat": "fabric",
+  "ns": 0.7,
+  "uv_repeat_m": 0.48
+ },
+ "IND blockprint mustard fabric": {
+  "col": "blockprint_mustard_col.jpg",
+  "nor": "cotton_nor.jpg",
+  "orm": "cotton_orm.jpg",
+  "dscale": [
+   8.0,
+   8.0
+  ],
+  "cat": "fabric",
+  "ns": 0.7,
+  "uv_repeat_m": 0.48
+ },
+ "IND blockprint border fabric": {
+  "col": "blockprint_borders_col.jpg",
+  "nor": "cotton_nor.jpg",
+  "orm": "cotton_orm.jpg",
+  "dscale": [
+   12.0,
+   12.0
+  ],
+  "cat": "fabric",
+  "ns": 0.7,
+  "uv_repeat_m": 0.72
+ },
+ "IND linen fabric": {
+  "col": "linen_col.jpg",
+  "nor": "linen_nor.jpg",
+  "orm": "linen_orm.jpg",
+  "cat": "fabric",
+  "ns": 0.8,
+  "uv_repeat_m": 0.27
+ },
+ "IND sheer fabric": {
+  "col": "linen_col.jpg",
+  "nor": "linen_nor.jpg",
+  "orm": "linen_orm.jpg",
+  "cat": "fabric",
+  "mode": "BLEND",
+  "alpha": 0.6,
+  "double": true,
+  "ns": 0.5,
+  "uv_repeat_m": 0.27
+ },
+ "IND velvet fabric": {
+  "col": "velvet_col.jpg",
+  "nor": "velvet_nor.jpg",
+  "orm": "velvet_orm.jpg",
+  "cat": "fabric",
+  "uv_repeat_m": 0.28
+ },
+ "IND silk fabric": {
+  "col": "silk_jacquard_col.jpg",
+  "nor": "silk_jacquard_nor.jpg",
+  "orm": "silk_jacquard_orm.jpg",
+  "cat": "fabric",
+  "uv_repeat_m": 0.32
+ },
+ "IND thread fabric": {
+  "nor": "cotton_nor.jpg",
+  "rough": 0.92,
+  "cat": "fabric",
+  "uv_repeat_m": 0.06
+ },
+ "IND books fabric": {
+  "col": "books_col.jpg",
+  "nor": "cotton_nor.jpg",
+  "dscale": [
+   8,
+   4
+  ],
+  "rough": 0.8,
+  "cat": "fabric",
+  "ns": 0.5,
+  "uv_repeat_m": 1.0
+ },
+ "IND rug living fabric": {
+  "col": "rug_living_col.jpg",
+  "nor": "pile_nor.jpg",
+  "orm": "pile_orm.jpg",
+  "dscale": [
+   31,
+   23
+  ],
+  "ns": 0.9,
+  "cat": "fabric",
+  "uv_repeat_m": 1.0
+ },
+ "IND rug master fabric": {
+  "col": "rug_master_col.jpg",
+  "nor": "pile_nor.jpg",
+  "orm": "pile_orm.jpg",
+  "dscale": [
+   30,
+   21
+  ],
+  "ns": 0.9,
+  "cat": "fabric",
+  "uv_repeat_m": 1.0
+ },
+ "IND rug bed2 fabric": {
+  "col": "rug_bed2_col.jpg",
+  "nor": "pile_nor.jpg",
+  "orm": "pile_orm.jpg",
+  "dscale": [
+   30,
+   18
+  ],
+  "ns": 0.9,
+  "cat": "fabric",
+  "uv_repeat_m": 1.0
+ },
+ "IND rug bed3 fabric": {
+  "col": "rug_bed3_col.jpg",
+  "nor": "pile_nor.jpg",
+  "orm": "pile_orm.jpg",
+  "dscale": [
+   25,
+   19
+  ],
+  "ns": 0.9,
+  "cat": "fabric",
+  "uv_repeat_m": 1.0
+ },
+ "IND rug upper fabric": {
+  "col": "rug_upper_col.jpg",
+  "nor": "pile_nor.jpg",
+  "orm": "pile_orm.jpg",
+  "dscale": [
+   25,
+   19
+  ],
+  "ns": 0.9,
+  "cat": "fabric",
+  "uv_repeat_m": 1.0
+ },
+ "IND rug theater fabric": {
+  "col": "rug_theater_col.jpg",
+  "nor": "pile_nor.jpg",
+  "orm": "pile_orm.jpg",
+  "dscale": [
+   57,
+   54
+  ],
+  "ns": 0.9,
+  "cat": "fabric",
+  "uv_repeat_m": 1.0
+ },
+ "IND granite stone": {
+  "col": "black_stone_col.jpg",
+  "orm": "black_stone_orm.jpg",
+  "cat": "stone",
+  "uv_repeat_m": 0.6
+ },
+ "IND sandstone": {
+  "col": "sandstone_col.jpg",
+  "nor": "sandstone_nor.jpg",
+  "orm": "sandstone_orm.jpg",
+  "cat": "stone",
+  "uv_repeat_m": 0.5
+ },
+ "IND clay pot": {
+  "col": "terracotta_clay_col.jpg",
+  "nor": "terracotta_clay_nor.jpg",
+  "orm": "terracotta_clay_orm.jpg",
+  "cat": "stone",
+  "uv_repeat_m": 0.4
+ },
+ "IND marble ivory stone": {
+  "col": "marble_ivory_col.jpg",
+  "nor": "marble_ivory_nor.jpg",
+  "orm": "marble_ivory_orm.jpg",
+  "cat": "stone",
+  "uv_repeat_m": 1.8
+ },
+ "IND marble white stone": {
+  "col": "marble_white_col.jpg",
+  "nor": "marble_white_nor.jpg",
+  "orm": "marble_white_orm.jpg",
+  "cat": "stone",
+  "uv_repeat_m": 1.2
+ },
+ "IND marble green stone": {
+  "col": "marble_green_col.jpg",
+  "nor": "marble_white_nor.jpg",
+  "orm": "marble_green_orm.jpg",
+  "cat": "stone",
+  "uv_repeat_m": 1.2
+ },
+ "IND marble gold stone": {
+  "col": "marble_gold_col.jpg",
+  "nor": "marble_white_nor.jpg",
+  "orm": "marble_gold_orm.jpg",
+  "cat": "stone",
+  "uv_repeat_m": 1.2
+ },
+ "IND marble rose stone": {
+  "col": "marble_rose_col.jpg",
+  "nor": "marble_white_nor.jpg",
+  "orm": "marble_rose_orm.jpg",
+  "cat": "stone",
+  "uv_repeat_m": 1.2
+ },
+ "IND kota floor stone": {
+  "col": "kota_stone_col.jpg",
+  "nor": "kota_stone_nor.jpg",
+  "orm": "kota_stone_orm.jpg",
+  "cat": "tile",
+  "uv_repeat_m": 1.2
+ },
+ "IND athangudi tile": {
+  "col": "athangudi_dining_col.jpg",
+  "nor": "athangudi_dining_nor.jpg",
+  "orm": "athangudi_dining_orm.jpg",
+  "cat": "tile",
+  "uv_repeat_m": 0.6
+ },
+ "IND athangudi shower tile": {
+  "col": "athangudi_shower_col.jpg",
+  "nor": "athangudi_dining_nor.jpg",
+  "orm": "athangudi_dining_orm.jpg",
+  "cat": "tile",
+  "uv_repeat_m": 0.6
+ },
+ "IND splash tile": {
+  "col": "splash_indigo_col.jpg",
+  "nor": "splash_indigo_nor.jpg",
+  "orm": "splash_indigo_orm.jpg",
+  "cat": "tile",
+  "uv_repeat_m": 0.4
+ },
+ "IND patterned terracotta tile": {
+  "col": "terracotta_patterned_col.jpg",
+  "nor": "terracotta_patterned_nor.jpg",
+  "orm": "terracotta_patterned_orm.jpg",
+  "cat": "tile",
+  "uv_repeat_m": 0.44
+ },
+ "IND herringbone floor wood": {
+  "col": "herringbone_teak_col.jpg",
+  "nor": "herringbone_teak_nor.jpg",
+  "orm": "herringbone_teak_orm.jpg",
+  "cat": "tile",
+  "uv_repeat_m": 1.7999999999999998
+ },
+ "IND glazed ceramic": {
+  "rough": 0.16,
+  "cat": "ceramic",
+  "uv_repeat_m": 0.3
+ },
+ "IND lacquer wood": {
+  "rough": 0.33,
+  "cat": "wood",
+  "uv_repeat_m": 0.3
+ },
+ "IND sage lacquer wood": {
+  "color": "#5f7559",
+  "rough": 0.38,
+  "cat": "wood",
+  "uv_repeat_m": 0.3
+ },
+ "IND brushed steel metal": {
+  "color": "#d2d3d2",
+  "orm": "steel_orm.jpg",
+  "metal": 1,
+  "rough": 1.0,
+  "cat": "metal",
+  "uv_repeat_m": 0.3
+ },
+ "IND organic": {
+  "rough": 0.72,
+  "cat": "fabric",
+  "uv_repeat_m": 0.3
+ },
+ "IND petal": {
+  "rough": 0.62,
+  "double": true,
+  "cat": "fabric",
+  "uv_repeat_m": 0.3
+ },
+ "IND glass": {
+  "color": "#eef5f3",
+  "alpha": 0.2,
+  "rough": 0.04,
+  "mode": "BLEND",
+  "double": true,
+  "cat": "glass",
+  "uv_repeat_m": 0.3
+ },
+ "IND mirror": {
+  "color": "#f2f2f0",
+  "metal": 1,
+  "rough": 0.03,
+  "cat": "mirror",
+  "uv_repeat_m": 0.3
+ },
+ "IND screen glass": {
+  "color": "#08090b",
+  "rough": 0.12,
+  "cat": "glass",
+  "uv_repeat_m": 0.3
+ },
+ "IND lamp shade glow": {
+  "color": "#ffe2b0",
+  "rough": 0.8,
+  "emit": "#ffc47a",
+  "power": 2.2,
+  "cat": "glow",
+  "uv_repeat_m": 0.3
+ },
+ "IND lamp shade backlight": {
+  "color": "#c79a66",
+  "rough": 0.9,
+  "emit": "#ff9d4a",
+  "power": 0.42,
+  "cat": "glow",
+  "uv_repeat_m": 0.3
+ },
+ "IND water glass": {
+  "color": "#b9c9b4",
+  "alpha": 0.24,
+  "rough": 0.03,
+  "mode": "BLEND",
+  "cat": "glass",
+  "uv_repeat_m": 0.3
+ },
+ "IND ember glow": {
+  "col": "embers_col.jpg",
+  "nor": "embers_nor.jpg",
+  "cat": "glow",
+  "rough": 0.95,
+  "emit": "#ffffff",
+  "emap": "embers_lit.jpg",
+  "power": 2.4,
+  "uv_repeat_m": 0.4
+ },
+ "IND clay roof tile": {
+  "col": "roof_tile_col.jpg",
+  "nor": "roof_tile_nor.jpg",
+  "orm": "roof_tile_orm.jpg",
+  "cat": "tile",
+  "uv_repeat_m": 3.7
+ },
+ "IND bark wood": {
+  "col": "bark_col.jpg",
+  "nor": "bark_nor.jpg",
+  "orm": "bark_orm.jpg",
+  "cat": "wood",
+  "uv_repeat_m": 1.0
+ },
+ "IND palm bark wood": {
+  "col": "bark_palm_col.jpg",
+  "nor": "bark_palm_nor.jpg",
+  "orm": "bark_palm_orm.jpg",
+  "cat": "wood",
+  "uv_repeat_m": 1.0
+ },
+ "IND foliage fabric": {
+  "col": "foliage_col.png",
+  "mode": "MASK",
+  "cut": 0.42,
+  "rough": 0.93,
+  "cat": "fabric",
+  "uv_repeat_m": 1.0
+ },
+ "IND leaf fabric": {
+  "col": "leaves_col.jpg",
+  "nor": "leaves_nor.jpg",
+  "orm": "leaves_orm.jpg",
+  "cat": "fabric",
+  "ns": 0.8,
+  "uv_repeat_m": 1.0
+ },
+ "IND street wall": {
+  "col": "street_col.jpg",
+  "rough": 0.85,
+  "emit": "#ffffff",
+  "emap": "street_lit.jpg",
+  "power": 0.0,
+  "cat": "wall",
+  "uv_repeat_m": 1.0
+ },
+ "IND star glow": {
+  "color": "#fff2d8",
+  "rough": 0.6,
+  "emit": "#ffe6b8",
+  "power": 3.0,
+  "cat": "glow",
+  "uv_repeat_m": 0.3
+ },
+ "IND painting parrot fabric": {
+  "col": "painting_parrot.jpg",
+  "rough": 0.82,
+  "cat": "fabric",
+  "uv_repeat_m": 1.0
+ },
+ "IND painting hoopoe fabric": {
+  "col": "painting_hoopoe.jpg",
+  "rough": 0.82,
+  "cat": "fabric",
+  "uv_repeat_m": 1.0
+ },
+ "IND painting elephant fabric": {
+  "col": "painting_elephant.jpg",
+  "rough": 0.82,
+  "cat": "fabric",
+  "uv_repeat_m": 1.0
+ },
+ "IND painting vase fabric": {
+  "col": "painting_vase.jpg",
+  "rough": 0.82,
+  "cat": "fabric",
+  "uv_repeat_m": 1.0
+ },
+ "IND painting bouquet fabric": {
+  "col": "painting_bouquet.jpg",
+  "rough": 0.82,
+  "cat": "fabric",
+  "uv_repeat_m": 1.0
+ },
+ "IND painting prince fabric": {
+  "col": "painting_prince.jpg",
+  "rough": 0.82,
+  "cat": "fabric",
+  "uv_repeat_m": 1.0
+ },
+ "IND painting ducks fabric": {
+  "col": "painting_ducks.jpg",
+  "rough": 0.82,
+  "cat": "fabric",
+  "uv_repeat_m": 1.0
+ },
+ "IND painting vines fabric": {
+  "col": "painting_vines.jpg",
+  "rough": 0.82,
+  "cat": "fabric",
+  "uv_repeat_m": 1.0
+ },
+ "IND painting elephant_drawing fabric": {
+  "col": "painting_elephant_drawing.jpg",
+  "rough": 0.82,
+  "cat": "fabric",
+  "uv_repeat_m": 1.0
+ },
+ "IND painting deer fabric": {
+  "col": "painting_deer.jpg",
+  "rough": 0.82,
+  "cat": "fabric",
+  "uv_repeat_m": 1.0
+ },
+ "IND painting falcon fabric": {
+  "col": "painting_falcon.jpg",
+  "rough": 0.82,
+  "cat": "fabric",
+  "uv_repeat_m": 1.0
+ },
+ "IND painting musicians fabric": {
+  "col": "painting_musicians.jpg",
+  "rough": 0.82,
+  "cat": "fabric",
+  "uv_repeat_m": 1.0
+ },
+ "PH carved_wooden_elephant": {
+  "cat": "ceramic",
+  "rough": 1,
+  "uv_repeat_m": 1.0
+ },
+ "PH bananas ceramic": {
+  "cat": "ceramic",
+  "rough": 1,
+  "col": "ph_bananas_col.jpg",
+  "nor": "ph_bananas_nor.jpg",
+  "orm": "ph_bananas_orm.jpg",
+  "uv_repeat_m": 1.0
+ },
+ "PH food_pomegranate_01 ceramic": {
+  "cat": "ceramic",
+  "rough": 1,
+  "col": "ph_food_pomegranate_01_col.jpg",
+  "nor": "ph_food_pomegranate_01_nor.jpg",
+  "orm": "ph_food_pomegranate_01_orm.jpg",
+  "uv_repeat_m": 1.0
+ },
+ "PH food_lime_01 ceramic": {
+  "cat": "ceramic",
+  "rough": 1,
+  "col": "ph_food_lime_01_col.jpg",
+  "nor": "ph_food_lime_01_nor.jpg",
+  "orm": "ph_food_lime_01_orm.jpg",
+  "uv_repeat_m": 1.0
+ },
+ "PH tea_set_01 ceramic": {
+  "cat": "ceramic",
+  "rough": 1,
+  "col": "ph_tea_set_01_col.jpg",
+  "nor": "ph_tea_set_01_nor.jpg",
+  "orm": "ph_tea_set_01_orm.jpg",
+  "uv_repeat_m": 1.0
+ }
+}

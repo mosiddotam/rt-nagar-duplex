@@ -1,0 +1,309 @@
+{
+ "teak_honey": {
+  "size_m": 1.0,
+  "note": "grain along U",
+  "col": "teak_honey_col.jpg",
+  "nor": "teak_honey_nor.jpg",
+  "orm": "teak_honey_orm.jpg"
+ },
+ "teak_dark": {
+  "size_m": 1.0,
+  "note": "uses teak_honey normal and orm",
+  "col": "teak_dark_col.jpg"
+ },
+ "metal_patina": {
+  "size_m": 0.4,
+  "note": "neutral; tint with baseColorFactor for brass, copper, steel",
+  "col": "metal_patina_col.jpg",
+  "orm": "metal_patina_orm.jpg"
+ },
+ "hammered": {
+  "size_m": 0.18,
+  "note": "normal only, for hammered brass and copper",
+  "nor": "hammered_nor.jpg"
+ },
+ "cane": {
+  "size_m": 0.0762,
+  "note": "alpha mask, cutoff .5, double sided",
+  "col": "cane_col.png",
+  "nor": "cane_nor.jpg"
+ },
+ "blockprint_madder": {
+  "size_m": 0.48,
+  "col": "blockprint_madder_col.jpg"
+ },
+ "blockprint_indigo": {
+  "size_m": 0.48,
+  "col": "blockprint_indigo_col.jpg"
+ },
+ "blockprint_sage": {
+  "size_m": 0.48,
+  "col": "blockprint_sage_col.jpg"
+ },
+ "blockprint_mustard": {
+  "size_m": 0.48,
+  "col": "blockprint_mustard_col.jpg"
+ },
+ "cotton": {
+  "size_m": 0.06,
+  "note": "weave normal and orm for all printed cotton and linen",
+  "nor": "cotton_nor.jpg",
+  "orm": "cotton_orm.jpg"
+ },
+ "blockprint_borders": {
+  "size_m": 0.72,
+  "note": "strips from the bottom: madder, indigo, sage, mustard; each .18 m",
+  "col": "blockprint_borders_col.jpg"
+ },
+ "velvet": {
+  "size_m": 0.28,
+  "note": "neutral, tint with factor",
+  "col": "velvet_col.jpg",
+  "nor": "velvet_nor.jpg",
+  "orm": "velvet_orm.jpg"
+ },
+ "linen": {
+  "size_m": 0.27,
+  "note": "neutral, tint with factor",
+  "col": "linen_col.jpg",
+  "nor": "linen_nor.jpg",
+  "orm": "linen_orm.jpg"
+ },
+ "silk_jacquard": {
+  "size_m": 0.32,
+  "note": "neutral silk brocade, tint with factor",
+  "col": "silk_jacquard_col.jpg",
+  "nor": "silk_jacquard_nor.jpg",
+  "orm": "silk_jacquard_orm.jpg"
+ },
+ "black_stone": {
+  "size_m": 0.6,
+  "note": "honed black granite",
+  "col": "black_stone_col.jpg",
+  "orm": "black_stone_orm.jpg"
+ },
+ "sandstone": {
+  "size_m": 0.5,
+  "note": "carved pale sandstone",
+  "col": "sandstone_col.jpg",
+  "nor": "sandstone_nor.jpg",
+  "orm": "sandstone_orm.jpg"
+ },
+ "terracotta_clay": {
+  "size_m": 0.4,
+  "note": "wheel-thrown clay",
+  "col": "terracotta_clay_col.jpg",
+  "nor": "terracotta_clay_nor.jpg",
+  "orm": "terracotta_clay_orm.jpg"
+ },
+ "marble_ivory": {
+  "size_m": 1.8,
+  "col": "marble_ivory_col.jpg",
+  "nor": "marble_ivory_nor.jpg",
+  "orm": "marble_ivory_orm.jpg"
+ },
+ "marble_white": {
+  "size_m": 1.2,
+  "col": "marble_white_col.jpg",
+  "nor": "marble_white_nor.jpg",
+  "orm": "marble_white_orm.jpg"
+ },
+ "marble_green": {
+  "size_m": 1.2,
+  "col": "marble_green_col.jpg",
+  "orm": "marble_green_orm.jpg"
+ },
+ "marble_gold": {
+  "size_m": 1.2,
+  "col": "marble_gold_col.jpg",
+  "orm": "marble_gold_orm.jpg"
+ },
+ "marble_rose": {
+  "size_m": 1.2,
+  "col": "marble_rose_col.jpg",
+  "orm": "marble_rose_orm.jpg"
+ },
+ "marble_inlay_border": {
+  "size_m": 0.6,
+  "note": "lay the strip along a room edge: V 0-.5 is one .30 m wide strip, lines at .09 and .15 m from its outer edge",
+  "col": "marble_inlay_border_col.jpg",
+  "orm": "marble_inlay_border_orm.jpg"
+ },
+ "kota_stone": {
+  "size_m": 1.2,
+  "col": "kota_stone_col.jpg",
+  "nor": "kota_stone_nor.jpg",
+  "orm": "kota_stone_orm.jpg"
+ },
+ "terracotta_patterned": {
+  "size_m": 0.44,
+  "col": "terracotta_patterned_col.jpg",
+  "nor": "terracotta_patterned_nor.jpg",
+  "orm": "terracotta_patterned_orm.jpg"
+ },
+ "herringbone_teak": {
+  "size_m": 1.7999999999999998,
+  "note": "planks .09 x .45",
+  "col": "herringbone_teak_col.jpg",
+  "nor": "herringbone_teak_nor.jpg",
+  "orm": "herringbone_teak_orm.jpg"
+ },
+ "athangudi_dining": {
+  "size_m": 0.6,
+  "note": "tiles .30 m, handmade cement",
+  "col": "athangudi_dining_col.jpg",
+  "nor": "athangudi_dining_nor.jpg",
+  "orm": "athangudi_dining_orm.jpg"
+ },
+ "athangudi_shower": {
+  "size_m": 0.6,
+  "note": "tiles .30 m, handmade cement",
+  "col": "athangudi_shower_col.jpg"
+ },
+ "splash_indigo": {
+  "size_m": 0.4,
+  "note": "handmade glazed .10 m tiles",
+  "col": "splash_indigo_col.jpg",
+  "nor": "splash_indigo_nor.jpg",
+  "orm": "splash_indigo_orm.jpg"
+ },
+ "limewash": {
+  "size_m": 2.0,
+  "note": "neutral trowelled lime plaster; tint: ivory, madder, peacock, indigo, sage",
+  "col": "limewash_col.jpg",
+  "nor": "limewash_nor.jpg",
+  "orm": "limewash_orm.jpg"
+ },
+ "carved_teak": {
+  "size_m": 1.6,
+  "note": "trim sheet, regions in carve_regions.json (metres from bottom left)",
+  "col": "carved_teak_col.jpg",
+  "nor": "carved_teak_nor.jpg",
+  "orm": "carved_teak_orm.jpg"
+ },
+ "rug_living": {
+  "size_m": [
+   3.1,
+   2.3
+  ],
+  "note": "unique, UV 0-1 over the rug",
+  "col": "rug_living_col.jpg"
+ },
+ "rug_master": {
+  "size_m": [
+   2.95,
+   2.1
+  ],
+  "note": "unique, UV 0-1 over the rug",
+  "col": "rug_master_col.jpg"
+ },
+ "rug_bed2": {
+  "size_m": [
+   2.95,
+   1.8
+  ],
+  "note": "unique, UV 0-1 over the rug",
+  "col": "rug_bed2_col.jpg"
+ },
+ "rug_bed3": {
+  "size_m": [
+   2.5,
+   1.9
+  ],
+  "note": "unique, UV 0-1 over the rug",
+  "col": "rug_bed3_col.jpg"
+ },
+ "rug_upper": {
+  "size_m": [
+   2.5,
+   1.9
+  ],
+  "note": "unique, UV 0-1 over the rug",
+  "col": "rug_upper_col.jpg"
+ },
+ "pile": {
+  "size_m": 0.1,
+  "note": "knotted wool and silk pile, normal and orm for rugs",
+  "nor": "pile_nor.jpg",
+  "orm": "pile_orm.jpg"
+ },
+ "bone_inlay": {
+  "size_m": 1.12,
+  "note": "top 1.10x.65 at (.01,.01); aprons at V .70-.86 and .88-1.04; leg strip 1.06-1.12",
+  "col": "bone_inlay_col.jpg",
+  "orm": "bone_inlay_orm.jpg"
+ },
+ "bidri": {
+  "size_m": 0.3,
+  "note": "black alloy with silver inlay",
+  "col": "bidri_col.jpg",
+  "orm": "bidri_orm.jpg"
+ },
+ "books": {
+  "size_m": [
+   0.48,
+   0.24
+  ],
+  "note": "12 cloth spines without text, each .04 x .24",
+  "col": "books_col.jpg"
+ },
+ "steel": {
+  "size_m": 0.3,
+  "orm": "steel_orm.jpg",
+  "note": "brushed steel, streaks along u"
+ },
+ "foliage": {
+  "size_m": 1.0,
+  "col": "foliage_col.png",
+  "note": "leaf cards, alpha test; cells in foliage_cells.json"
+ },
+ "leaves": {
+  "size_m": 1.0,
+  "note": "four leaf faces, each a quarter of the width; first one takes the vertex tint",
+  "col": "leaves_col.jpg",
+  "nor": "leaves_nor.jpg",
+  "orm": "leaves_orm.jpg"
+ },
+ "bark": {
+  "size_m": 1.0,
+  "note": "from Poly Haven bark_brown_02",
+  "col": "bark_col.jpg",
+  "nor": "bark_nor.jpg",
+  "orm": "bark_orm.jpg"
+ },
+ "bark_palm": {
+  "size_m": 1.0,
+  "note": "from Poly Haven palm_tree_bark",
+  "col": "bark_palm_col.jpg",
+  "nor": "bark_palm_nor.jpg",
+  "orm": "bark_palm_orm.jpg"
+ },
+ "rug_theater": {
+  "size_m": [
+   5.66,
+   5.44
+  ],
+  "note": "unique, UV 0-1 over the carpet",
+  "col": "rug_theater_col.jpg"
+ },
+ "street": {
+  "size_m": 1.0,
+  "note": "one atlas for all street pieces; cells in street_cells.json, vertex colour tints wall and plain",
+  "col": "street_col.jpg",
+  "lit": "street_lit.jpg"
+ },
+ "roof_tile": {
+  "size_m": 3.7,
+  "note": "from Poly Haven clay_roof_tiles_02, evened out; 23 rows of barrel tiles across, eaves at the bottom",
+  "col": "roof_tile_col.jpg",
+  "nor": "roof_tile_nor.jpg",
+  "orm": "roof_tile_orm.jpg"
+ },
+ "embers": {
+  "size_m": 0.4,
+  "note": "charcoal with glowing cracks; embers_lit.jpg is the emissive map",
+  "col": "embers_col.jpg",
+  "nor": "embers_nor.jpg",
+  "lit": "embers_lit.jpg"
+ }
+}
