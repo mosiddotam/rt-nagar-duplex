@@ -284,7 +284,7 @@ function createLight({layout,hardware,renderer,scene,rect}){
   const pixel=(...rgba)=>{const t=new THREE.DataTexture(new Uint8Array(rgba),1,1);t.needsUpdate=true;return t;};
   const black=pixel(0,0,0,255),target=(w,h)=>new THREE.WebGLRenderTarget(w,h,{type:THREE.HalfFloatType,depthBuffer:false});
   const blur=target(32,18),zones=target(2,2);
-  const mask=new THREE.WebGLRenderTarget(480,270,{type:THREE.HalfFloatType,depthBuffer:true});
+  const mask=new THREE.WebGLRenderTarget(720,405,{type:THREE.HalfFloatType,depthBuffer:true,samples:4});
   const U={
     lamp:{value:0},view:{value:1},tMovie:{value:black},tCard:{value:black},cardMix:{value:1},paused:{value:0},
     tBlur:{value:blur.texture},tZones:{value:zones.texture},tMask:{value:mask.texture},ambient:{value:new THREE.Color()},
@@ -338,25 +338,35 @@ function createLight({layout,hardware,renderer,scene,rect}){
   const points=[L.toArray(),corner(west,low),corner(east,low),corner(east,low+H),corner(west,low+H)].flat();
   const beamGeometry=new THREE.BufferGeometry();
   beamGeometry.setAttribute("position",new THREE.Float32BufferAttribute(points,3));
-  beamGeometry.setIndex([0,1,2, 0,2,3, 0,3,4, 0,4,1, 1,4,3, 1,3,2]);
+  beamGeometry.setIndex([0,2,1, 0,3,2, 0,4,3, 0,1,4, 1,3,4, 1,2,3]);
   const effect=(uniforms,vertexShader,fragmentShader,side=THREE.FrontSide)=>new THREE.ShaderMaterial({uniforms,vertexShader,fragmentShader,
     side,transparent:true,depthWrite:false,toneMapped:false,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,
     blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.OneFactor});
-  const beam=new THREE.Mesh(beamGeometry,effect(pick("lamp","view","tBlur","tMask","lens","screen","size","clock","paused"),
-    `varying vec3 world;void main(){world=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
-    `varying vec3 world;uniform float lamp,view,clock,paused;uniform sampler2D tBlur,tMask;
+  // The mesh draws the far faces, so whatever stands in the beam hides them. SOLID repeats the sum on his own surface and stops there.
+  const beamUniforms=pick("lamp","view","tBlur","tMask","lens","screen","size","clock","paused"),haze=`varying vec3 world;
+      uniform float lamp,view,clock,paused;uniform sampler2D tBlur,tMask;
       uniform vec3 lens;uniform vec4 screen;uniform vec2 size;
       void clipTo(float a,float b,inout float t0,inout float t1){
         if(b>1e-5)t0=max(t0,-a/b);else if(b<-1e-5)t1=min(t1,-a/b);else if(a<0.)t1=-1.;}
       void main(){
         if(lamp*view<=0.)discard;
         vec3 c=cameraPosition,d=normalize(world-c),o=c-lens;
-        float t0=0.,t1=length(world-c)+.01,throwLength=screen.z-lens.z;
+        float surface=length(world-c),t0=0.,t1=1e3,throwLength=screen.z-lens.z;
         float s0=o.z/throwLength,sd=d.z/throwLength,half1=size.x*.5,down=screen.y-lens.y,up=screen.y+size.y-lens.y;
         clipTo(half1*s0-o.x,half1*sd-d.x,t0,t1);clipTo(half1*s0+o.x,half1*sd+d.x,t0,t1);
         clipTo(o.y-down*s0,d.y-down*sd,t0,t1);clipTo(up*s0-o.y,up*sd-d.y,t0,t1);
         clipTo(.996-s0,-sd,t0,t1);
         if(t1<=t0)discard;
+        // Even haze along the whole throw. Both haze and beam fade where the view ends on the picture, so its colours stay true.
+        float onPicture=smoothstep(.8,.985,(o.z+d.z*t1)/throwLength),haze=6.*(1.-onPicture);
+        float share=1.;
+        #ifdef SOLID
+          // Where the far face passes through him, each layer takes its own share of the pixel.
+          if(surface<=t0)discard;
+          share=clamp(.5+(t1-surface)/max(1e-6,length(vec2(dFdx(t1-surface),dFdy(t1-surface)))),0.,1.);
+          if(share<=0.)discard;
+          t1=min(t1,surface);
+        #endif
         float b=-dot(o,d),h=max(.06,length(o+b*d)),a0=atan((t0-b)/h),a1=atan((t1-b)/h);
         float jitter=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
         vec3 sum=vec3(0.);
@@ -370,13 +380,37 @@ function createLight({layout,hardware,renderer,scene,rect}){
           float forward=.5-.5*dot(normalize(q),d);
           float phase=.30+1.15*forward*forward;
           vec3 g=lens+q;float dust=.86+.14*sin(g.x*9.+clock*.21+sin(g.y*7.-clock*.17)*1.7)*sin(g.y*11.+g.z*6.-clock*.13);
-          sum+=(sqrt(texture2D(tBlur,uv).rgb)+.045)*edge.x*edge.y*clear*phase*dust;
+          sum+=(sqrt(texture2D(tBlur,uv).rgb)+.045)*edge.x*edge.y*clear*phase*dust*(1.+haze*s*s);
         }
-        vec3 light=sum/float(N)*(a1-a0)/h*throwLength*throwLength*.034;
+        vec3 light=sum/float(N)*(a1-a0)/h*throwLength*throwLength*.034*(1.-.8*onPicture);
         light=light/(1.+max(light.r,max(light.g,light.b))/.42);
-        gl_FragColor=vec4(light*lamp*mix(1.,.6,paused),1.);
-      }`,THREE.BackSide));
+        gl_FragColor=vec4(light*share*lamp*mix(1.,.6,paused),1.);
+      }`;
+  const beam=new THREE.Mesh(beamGeometry,effect(beamUniforms,
+    `varying vec3 world;void main(){world=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,haze,THREE.BackSide));
   beam.name="Theater projector beam";beam.frustumCulled=false;beam.renderOrder=5;
+  const veilMaterial=effect(beamUniforms,`varying vec3 world;
+      #include <common>
+      #include <skinning_pars_vertex>
+      void main(){
+        #include <skinbase_vertex>
+        #include <begin_vertex>
+        #include <skinning_vertex>
+        world=(modelMatrix*vec4(transformed,1.)).xyz;
+        #include <project_vertex>
+      }`,haze,THREE.DoubleSide);
+  Object.assign(veilMaterial,{defines:{SOLID:""},forceSinglePass:true,polygonOffset:true,polygonOffsetFactor:0,polygonOffsetUnits:-16});
+  const veils=[];
+  function veil(source,shown,geometry=source.geometry){
+    const mesh=source.isSkinnedMesh?twin(source,veilMaterial,geometry):new THREE.Mesh(geometry,veilMaterial);
+    mesh.matrixWorld=source.matrixWorld;mesh.matrixAutoUpdate=mesh.matrixWorldAutoUpdate=mesh.frustumCulled=mesh.visible=false;
+    mesh.name="Theater beam in front of "+(source.name||"him");mesh.renderOrder=5;effects.add(mesh);veils.push({mesh,shown});
+  }
+  // Only while he can reach into the beam: x and z of his body, y of the top of his head.
+  function reach(p){
+    const s=(p.z-L.z+.7)/full,inBeam=p.z>L.z-.7&&p.z<base+.7&&Math.abs(p.x-L.x)<W/2*clamp(s,0,1)+.8&&p.y>L.y+(low-L.y)*clamp(s,0,1)-.1;
+    for(const {mesh,shown} of veils)mesh.visible=inBeam&&shown();
+  }
   const haloMaterial=effect(pick("lamp","view","tZones","lens"),
     `varying vec2 p;varying float toward;uniform vec3 lens;void main(){
       p=position.xy;vec3 e=normalize(cameraPosition-lens);toward=clamp(e.z*1.25,0.,1.);
@@ -486,8 +520,9 @@ vec3 theaterBeam(vec3 n){
   vec3 ray=vTheater-lens;float s=ray.z/(screen.z-lens.z);
   if(lamp*view<=0.||s<.03||s>.99)return vec3(0.);
   vec3 q=ray/s;vec2 uv=vec2(.5-q.x/size.x,(q.y+lens.y-screen.y)/size.y);
-  if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)return vec3(0.);
-  return picture(uv)*step(s,texture2D(tMask,uv).g+.03)*max(dot(n,-normalize(ray)),0.)*lamp*view*min(2.4,1.1/(s*s));
+  vec2 edge=smoothstep(vec2(0.),vec2(.05),uv)*smoothstep(vec2(0.),vec2(.05),1.-uv);
+  if(edge.x*edge.y<=0.)return vec3(0.);
+  return picture(uv)*edge.x*edge.y*step(s,texture2D(tMask,uv).g+.03)*max(dot(n,-normalize(ray)),0.)*lamp*view*min(2.4,1.1/(s*s));
 }
 `;
   // Surfaces of a neighbouring model that face into the room (the wall under the window) dim with it.
@@ -537,7 +572,7 @@ float theaterEdge(vec3 n){
     before.call(this,gl,world,view,...rest);U.view.value=view.parent?.type==="CubeCamera"?0:1;
   };
   const chained=scene.onBeforeRender;
-  return {uniforms:U,effects,light,castFrom,shadow,pass,black,
+  return {uniforms:U,effects,light,castFrom,veil,reach,shadow,pass,black,
     glow(keep){blurMaterial.uniforms.keep.value=keep;pass(blurMaterial,blur,false);pass(zoneMaterial,zones);},
     dispose(){
       if(scene.onBeforeRender===chained)scene.onBeforeRender=before;
@@ -545,7 +580,7 @@ float theaterEdge(vec3 n){
         material.onBeforeCompile=compile;if(key)material.customProgramCacheKey=key;else delete material.customProgramCacheKey;
         material.needsUpdate=true;
       }
-      for(const item of [blur,zones,mask,black,beamGeometry,beam.material,halo.geometry,haloMaterial,hot.geometry,hot.material,
+      for(const item of [blur,zones,mask,black,beamGeometry,beam.material,veilMaterial,halo.geometry,haloMaterial,hot.geometry,hot.material,
         hardware.fabric.material,maskMaterial,blurMaterial,zoneMaterial,quad.geometry])item.dispose();
     }};
 }
@@ -1067,6 +1102,10 @@ export function createTheater({layout=LAYOUTS.enlarged,scene,camera,renderer,sta
   });
   const skins=[];state.avatar.traverse(obj=>{if(obj.isSkinnedMesh)skins.push(obj);});
   light.castFrom(skins);light.glow(0);light.shadow(false);
+  for(const skin of skins)light.veil(skin,()=>state.avatar.visible);
+  for(const [name,remote] of Object.entries(remotes))
+    light.veil(remote.children[0],()=>carried?.name===name&&remote.visible);
+  renderer.compile(light.effects,camera,scene);
   const dimmer=createDimmer({renderer,packs,roomModels,definition,pass:light.pass});
   const movie=createMovie({movies,uniforms:U,black:light.black,state,notify,failed,anisotropy:Math.min(8,renderer.capabilities.getMaxAnisotropy())});
   const sounds=createSounds({audio,state}),rig=createRig({state,bones});
@@ -1124,7 +1163,7 @@ export function createTheater({layout=LAYOUTS.enlarged,scene,camera,renderer,sta
         if(!inside.length)continue;
         const geometry=new THREE.BufferGeometry();
         for(const [name,attribute] of Object.entries(skin.geometry.attributes))geometry.setAttribute(name,attribute);
-        geometry.setIndex(inside);holder.add(twin(skin,skin.material,geometry));
+        geometry.setIndex(inside);holder.add(twin(skin,skin.material,geometry));light.veil(skin,()=>holder.visible,geometry);
       }
     }
     return firstArms[arm.side];
@@ -1407,6 +1446,7 @@ export function createTheater({layout=LAYOUTS.enlarged,scene,camera,renderer,sta
       if(environment)for(const material of [propMaterial,woodMaterial])if(material.envMap!==environment){material.envMap=environment;material.needsUpdate=true;}
       settle(dt);viewpoint(dt);if(!state.menu)arms(dt);
       placeRemotes(dt);
+      if(lamp>0)light.reach(rig.position(rig.head).add(new THREE.Vector3(0,.25,0)));
       hardware.screenLed.material.color.set(ledFlash>0||speed?"#4dff5a":"#061a08");
       hardware.projectorLed.material.color.set(lamp>=1?"#3f8cff":power?"#ff9a20":"#7a120a");
       sounds.update(inRoom||power?Math.abs(speed)/.205:0,inRoom?lamp:0);
