@@ -2,12 +2,13 @@ import * as THREE from "three";
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
 import {DRACOLoader} from "three/addons/loaders/DRACOLoader.js";
 import {Reflector} from "three/addons/objects/Reflector.js";
-import {move,blocked,interactionCollision,stairHeight,EYE_HEIGHT} from "./physics.mjs";
+import {move,blocked,circleRect,interactionCollision,stairHeight,EYE_HEIGHT} from "./physics.mjs";
 import {twoBoneKnee} from "./ik.mjs";
 import {roomMirror,trimMirrorBackings,mirrorArtPanels} from "./mirror.mjs";
 import {lowerFacingCeilings,moveHingePivot} from "./scene-repairs.mjs";
 import {heldLook,lookDelta,jumpStep,WALK_SPEED,RUN_SPEED} from "./navigation.mjs";
 import {RecordedMotion} from "./motion.mjs";
+import {seatFrame,seatApproach,seatedFootTarget} from "./seating.mjs";
 
 const $=id=>document.getElementById(id);
 const startedAt=performance.now();
@@ -850,6 +851,9 @@ async function load(){
   }
 }
 function doorsBlock(p){
+  const swing=doorItems.find(d=>d.kind==="swing");
+  if(p[2]>=2&&!state.sitting?.swingAnchor&&swing&&(swing.target>.01||swing.progress>.01)&&
+    circleRect(p[0],p[1],metadata.layout.amenities.swing.sweep_rect,WALK_RADIUS))return true;
   return doorItems.some(d=>interactionCollision(p,d,d.progress,WALK_RADIUS));
 }
 function roomAt(p){
@@ -882,7 +886,7 @@ function addNativeFurnitureBounds(){
       positions.push([r[0]-.5,(r[1]+r[3])/2,Math.PI/2],[r[2]+.5,(r[1]+r[3])/2,-Math.PI/2]);
       for(const [x,y,yaw] of positions){
         metadata.colliders.push({name:"Dining chair",rect:[x-.245,y-.245,x+.245,y+.245],z0:level.elevation,z1:level.elevation+.87});
-        nativeSeats.push({name:"dining chair",position:[x,y,level.elevation],height:.515,yaw});
+        nativeSeats.push({name:"dining chair",rect:[x-.245,y-.245,x+.245,y+.245],position:[x,y,level.elevation],height:.515,yaw});
       }
     }
     if(item.type==="wc"){
@@ -892,7 +896,6 @@ function addNativeFurnitureBounds(){
       metadata.colliders.push({name:"Toilet",rect:[Math.min(...points.map(p=>p[0])),Math.min(...points.map(p=>p[1])),
         Math.max(...points.map(p=>p[0])),Math.max(...points.map(p=>p[1]))],z0:level.elevation+.325,z1:level.elevation+1.165});
     }
-    metadata.colliders.push({name:"Reserved swing animation zone",rect:metadata.layout.amenities.swing.sweep_rect,z0:3,z1:4.5});
   }
 }
 function setupPlaces(){
@@ -992,23 +995,28 @@ function seats(){
   }
   for(const level of metadata.layout.levels)for(const f of level.furniture){
     if(!["sofa","chair","bed","armchair","recliner"].includes(f.type)||!f.rect)continue;
-    result.push({name:level.id+" "+f.type,position:[(f.rect[0]+f.rect[2])/2,(f.rect[1]+f.rect[3])/2,level.elevation],
+    result.push({name:level.id+" "+f.type,rect:f.rect,position:[(f.rect[0]+f.rect[2])/2,(f.rect[1]+f.rect[3])/2,level.elevation],
       yaw:{N:Math.PI,S:0,E:-Math.PI/2,W:Math.PI/2}[f.back]??0,
       height:f.type==="bed"?.58:f.type==="sofa"?.52:.48});
   }
   const a=metadata.layout.amenities;
-  result.push({name:"north-facing swing",position:[(a.swing.bench_rect[0]+a.swing.bench_rect[2])/2,(a.swing.bench_rect[1]+a.swing.bench_rect[3])/2,3],yaw:0,height:.65});
-  result.push({name:"gazebo sofa",position:[3.9,8.7,3],yaw:Math.PI,height:.52});
+  result.push({name:"north-facing swing",rect:a.swing.bench_rect,position:[(a.swing.bench_rect[0]+a.swing.bench_rect[2])/2,(a.swing.bench_rect[1]+a.swing.bench_rect[3])/2,3],yaw:0,height:.65});
+  const sofa=a.gazebo.sofa_rect;
+  result.push({name:"gazebo sofa",rect:sofa,position:[(sofa[0]+sofa[2])/2,(sofa[1]+sofa[3])/2,3],yaw:Math.PI,height:.52});
   for(const r of a.gazebo.chairs){
     const x=(r[0]+r[2])/2,y=(r[1]+r[3])/2;
-    result.push({name:"gazebo chair",position:[x,y,3],height:.52,
+    result.push({name:"gazebo chair",rect:r,position:[x,y,3],height:.52,
       yaw:Math.atan2(a.firepit.center[0]-x,a.firepit.center[1]-y)});
   }
-  return result;
+  return result.map((seat,index)=>seatFrame({...seat,id:seat.name+":"+index}));
 }
 function nearbySeat(){
-  return seats().map(s=>({...s,distance:Math.hypot(state.position[0]-s.position[0],state.position[1]-s.position[1],state.position[2]-s.position[2])}))
-    .sort((a,b)=>a.distance-b.distance).find(s=>s.distance<(s.name==="north-facing swing"?2.1:1.5));
+  const isBlocked=p=>blocked(p,metadata.colliders,WALK_RADIUS)||doorsBlock(p);
+  const swing=doorItems.find(d=>d.kind==="swing");
+  return seats().filter(seat=>seat.name!=="north-facing swing"||!swing||(swing.target<.01&&swing.progress<.01))
+    .filter(seat=>Math.hypot(state.position[0]-seat.front[0],state.position[1]-seat.front[1])<1.8)
+    .map(seat=>seatApproach(state.position,seat,isBlocked)).filter(Boolean)
+    .sort((a,b)=>a.distance-b.distance)[0];
 }
 function tone(kind){
   if(!state.sound)return;
@@ -1079,6 +1087,10 @@ function interact(){
   }
   if(item.locked){notify("Shared building core: outside this duplex walkthrough.");return;}
   const target=item.target>.5?0:1;
+  if(item.kind==="swing"&&target&&!state.sitting?.swingAnchor&&
+    circleRect(state.position[0],state.position[1],metadata.layout.amenities.swing.sweep_rect,WALK_RADIUS)){
+    notify("Sit on the stopped swing, or step outside its sweep before moving it.");return;
+  }
   for(const member of item.pair?doorItems.filter(d=>d.pair===item.pair):[item])member.target=target;
   tone("door");
 }
@@ -1107,17 +1119,30 @@ function plainName(item){
 }
 function sit(){
   if(state.jump.active)return;
+  if(state.seatStandPending)return;
+  if(state.seatApproach){state.seatApproach=null;notify("Seat approach cancelled.");return;}
   if(state.sitting){
-    const p=state.sitting.previous,candidates=[p];
-    for(let i=0;i<8;i++)candidates.push([state.position[0]+Math.sin(i*Math.PI/4)*.8,state.position[1]+Math.cos(i*Math.PI/4)*.8,state.position[2]]);
+    if(recordedMotion.name==="sit"){notify("Finish sitting before standing up.");return;}
+    const swing=state.sitting.swingAnchor&&doorItems.find(d=>d.kind==="swing");
+    if(swing&&(swing.target>.005||swing.progress>.005)){
+      swing.target=0;state.seatStandPending=true;notify("Stopping the swing before standing.");return;
+    }
+    const candidates=[state.sitting.standPoint,...state.sitting.standPoints];
     const free=candidates.find(p=>!blocked(p,metadata.colliders,WALK_RADIUS)&&!doorsBlock(p));
-    if(!free){notify("Make room beside the seat before standing up.");return;}
-    state.avatarTransition={kind:"stand",from:[...state.position],seat:state.sitting};
+    if(!free){notify("Make room in front of the seat before standing up.");return;}
+    state.avatarTransition={kind:"stand",from:[...state.position],seat:state.sitting,
+      fromPelvis:state.pelvis.getWorldPosition(new THREE.Vector3())};
     state.position=[...free];state.sitting=null;tone("sit");return;
   }
+  if(state.avatarTransition?.kind==="stand")return;
   const seat=nearbySeat();if(!seat)return;
-  state.sitting={...seat,previous:[...state.position]};state.position=[...seat.position];state.yaw=seat.yaw;tone("sit");
-  state.avatarTransition={kind:"sit",from:[...state.sitting.previous]};
+  keys.clear();state.seatApproach={seat,stage:"walk"};
+}
+function settleSeat(seat){
+  state.sitting={...seat};state.position=[...seat.position];state.yaw=seat.yaw;tone("sit");
+  state.seatApproach=null;
+  state.avatarTransition={kind:"sit",from:[...seat.standPoint],seat,
+    fromPelvis:state.pelvis.getWorldPosition(new THREE.Vector3())};
   const carrier=doorItems.find(i=>i.subtype==="chair"&&i.id===seat.name);
   if(carrier)state.sitting.carrier=carrier.id;
   if(seat.name==="north-facing swing"){
@@ -1125,11 +1150,15 @@ function sit(){
     if(swing){
       swing.object.updateMatrixWorld(true);
       state.sitting.swingAnchor=swing.object.worldToLocal(v(seat.position[0],seat.position[1],3+seat.height));
+      state.sitting.swingFrontAnchor=swing.object.worldToLocal(v(seat.front[0],seat.front[1],3+seat.height));
     }
   }
 }
 function updateDoors(dt){
   for(const item of doorItems){
+    if(state.sitting?.carrier===item.id&&Math.abs(item.target-item.progress)>.001){
+      item.target=item.progress;notify("Stand up before moving the chair.");
+    }
     const next=THREE.MathUtils.damp(item.progress,item.target,6,dt);
     if(item.kind!=="swing"&&state.sitting?.carrier!==item.id&&interactionCollision(state.position,item,next,WALK_RADIUS)&&!interactionCollision(state.position,item,item.progress,WALK_RADIUS)){
       item.target=item.progress;notify("Step clear of the moving door or drawer, then press E again.");continue;
@@ -1145,26 +1174,54 @@ function updateDoors(dt){
         item.object.updateMatrixWorld(true);
         const point=item.object.localToWorld(state.sitting.swingAnchor.clone());
         state.position=[point.x,-point.z,3];state.sitting.height=point.y-3;state.sitting.swingAngle=angle;
+        const front=item.object.localToWorld(state.sitting.swingFrontAnchor.clone());
+        state.sitting.front=[front.x,-front.z,3];state.sitting.position=[...state.position];
       }
     }else item.object.position.copy(item.origin).addScaledVector(v(...item.delta),next);
-    if(state.sitting?.carrier===item.id){
-      const point=item.object.getWorldPosition(new THREE.Vector3());state.position=[point.x,-point.z,0];
-    }
   }
 }
 function initializeLegs(){
   state.avatar.updateMatrixWorld(true);
+  state.avatar.traverse(object=>{if(object.isSkinnedMesh)object.skeleton.update();});
   const sole=new THREE.Box3().setFromObject(state.avatar,true).min.y;
+  state.pelvis=bones.find(b=>b.obj.name.replaceAll("_"," ")==="Bip01 Pelvis").obj;
+  const idle=state.pelvis.getWorldPosition(new THREE.Vector3()).sub(state.avatar.position);
+  state.idlePelvisHeight=idle.y;state.idlePelvisOffset=new THREE.Vector3(idle.x,0,idle.z);
   for(const side of ["L","R"]){
     const get=name=>bones.find(b=>b.obj.name.replaceAll("_"," ")==="Bip01 "+side+" "+name)?.obj;
-    const hip=get("Thigh"),knee=get("Calf"),ankle=get("Foot");
-    if(!hip||!knee||!ankle)throw Error("The visitor rig is missing a complete leg");
+    const hip=get("Thigh"),knee=get("Calf"),ankle=get("Foot"),toe=get("Toe0");
+    if(!hip||!knee||!ankle||!toe)throw Error("The visitor rig is missing a complete leg");
     const h=hip.getWorldPosition(new THREE.Vector3()),k=knee.getWorldPosition(new THREE.Vector3()),a=ankle.getWorldPosition(new THREE.Vector3());
-    legs.push({hip,knee,ankle,upper:h.distanceTo(k),lower:k.distanceTo(a),anchor:null,
+    legs.push({hip,knee,ankle,toe,toeRest:toe.quaternion.clone(),floorRotation:ankle.getWorldQuaternion(new THREE.Quaternion()),
+      upper:h.distanceTo(k),lower:k.distanceTo(a),anchor:null,
+      footwear:footwearMeshes.map(({mesh,vertices})=>{
+        const joints=new Set(mesh.skeleton.bones.flatMap((bone,index)=>
+          new RegExp("^Bip01 "+side+" (Foot|Toe0)").test(bone.name.replaceAll("_"," "))?[index]:[]));
+        const {skinIndex,skinWeight}=mesh.geometry.attributes;
+        return {mesh,vertices:vertices.filter(index=>{
+          let weight=0;
+          for(let component=0;component<4;component++)if(joints.has(skinIndex.getComponent(index,component)))
+            weight+=skinWeight.getComponent(index,component);
+          return weight>=.5;
+        })};
+      }),
       previousNative:null,offset:new THREE.Vector3(),
       ankleHeight:a.y-sole,stance:false,contactError:0,reachError:0});
   }
-}
+  }
+  function footSoleHeight(leg){
+    let minimum=Infinity;const point=new THREE.Vector3();
+    for(const {mesh,vertices} of leg.footwear){
+      mesh.skeleton.update();
+      for(const index of vertices){
+        point.fromBufferAttribute(mesh.geometry.attributes.position,index);
+        mesh.applyBoneTransform(index,point).applyMatrix4(mesh.matrixWorld);
+        minimum=Math.min(minimum,point.y);
+      }
+    }
+    if(!Number.isFinite(minimum))throw Error("Missing skinned shoe contact points");
+    return minimum;
+  }
 function aimBone(bone,child,target){
   const position=bone.getWorldPosition(new THREE.Vector3());
   const from=child.getWorldPosition(new THREE.Vector3()).sub(position).normalize();
@@ -1183,7 +1240,30 @@ function groundAt(point){
 function correctRecordedFeet(dt){
   const facing=new THREE.Vector3(Math.sin(state.avatarYaw),0,-Math.cos(state.avatarYaw));
   for(const leg of legs){
-    const original=leg.ankle.getWorldPosition(new THREE.Vector3()),ground=groundAt(original)+leg.ankleHeight;
+    const seat=state.sitting||state.avatarTransition?.seat||state.seatApproach?.seat;
+    const native=leg.ankle.getWorldPosition(new THREE.Vector3());
+    const approachNeedsClearance=state.seatApproach&&seat&&
+      (native.x-seat.front[0])*seat.forward[0]+(-native.z-seat.front[1])*seat.forward[1]<.16;
+    if(seat&&(!state.seatApproach||approachNeedsClearance)){
+      const original=leg.ankle.getWorldPosition(new THREE.Vector3()),hip=leg.hip.getWorldPosition(new THREE.Vector3());
+      const target=v(...seatedFootTarget([original.x,-original.z,original.y],[hip.x,-hip.z,hip.y],
+        seat,leg.ankleHeight,leg.upper+leg.lower));
+      if(state.seatApproach)target.y=Math.max(original.y,target.y);
+      const rotation=state.seatApproach?leg.ankle.getWorldQuaternion(new THREE.Quaternion()):
+        new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.PI-state.avatarYaw).multiply(leg.floorRotation);
+      const solution=twoBoneKnee(hip.toArray(),target.toArray(),leg.upper,leg.lower,facing.toArray());
+      aimBone(leg.hip,leg.knee,new THREE.Vector3(...solution.knee));
+      aimBone(leg.knee,leg.ankle,new THREE.Vector3(...solution.ankle));
+      leg.ankle.quaternion.copy(leg.ankle.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(rotation));
+      if(!state.seatApproach)leg.toe.quaternion.copy(leg.toeRest);
+      leg.ankle.updateMatrixWorld(true);
+      leg.stance=false;leg.anchor=null;leg.previousNative=null;leg.offset.set(0,0,0);
+      leg.contactError=leg.ankle.getWorldPosition(new THREE.Vector3()).distanceTo(target);
+      leg.reachError=solution.reachError;continue;
+    }
+    const original=leg.ankle.getWorldPosition(new THREE.Vector3()),floor=groundAt(original);
+    const sole=state.seatApproach?footSoleHeight(leg):null;
+    const ground=floor+(sole==null?leg.ankleHeight:original.y-sole);
     const velocity=leg.previousNative?Math.hypot(original.x-leg.previousNative.x,original.z-leg.previousNative.z)/dt:0;
     leg.previousNative=original.clone();
     const stance=!state.sitting&&!state.jump.active&&original.y<=ground+.035&&velocity<.45;
@@ -1197,7 +1277,9 @@ function correctRecordedFeet(dt){
       if(slide.length()>.08)leg.anchor.lerp(original,1-Math.exp(-8*dt));
       desired.add(slide.clampLength(0,.045));
     }else leg.anchor=null;
+    if(sole!=null&&sole<floor)desired.y=Math.max(desired.y,floor-sole);
     leg.offset.lerp(desired,1-Math.exp(-20*dt));
+    if(sole!=null)leg.offset.y=desired.y;
     if(leg.offset.lengthSq()<1e-8)continue;
     const target=original.clone().add(leg.offset);
     const rotation=leg.ankle.getWorldQuaternion(new THREE.Quaternion()),hip=leg.hip.getWorldPosition(new THREE.Vector3());
@@ -1213,7 +1295,18 @@ function correctRecordedFeet(dt){
 function animateAvatar(moving,dt,distance,direction){
   if(!state.avatar)return;
   const previousYaw=state.avatarYaw;
-  if(state.sitting)state.avatarYaw=state.sitting.yaw;
+  if(state.sitting){
+    const seat=state.sitting;
+    const t=recordedMotion.name==="sit"?Math.min(1,recordedMotion.elapsed/recordedMotion.actions.get("sit").getClip().duration):1;
+    const difference=Math.atan2(Math.sin(seat.yaw-seat.approachYaw),Math.cos(seat.yaw-seat.approachYaw));
+    state.avatarYaw=seat.approachYaw+difference*t;
+  }
+  else if(state.seatApproach?.stage==="turn"){
+    const target=state.seatApproach.seat.approachYaw;
+    const difference=Math.atan2(Math.sin(target-state.avatarYaw),Math.cos(target-state.avatarYaw));
+    state.avatarYaw+=difference*(1-Math.exp(-8*dt));
+    if(Math.abs(difference)<.035)settleSeat(state.seatApproach.seat);
+  }
   else if(moving){
     const target=Math.atan2(direction.x,-direction.z);
     const difference=Math.atan2(Math.sin(target-state.avatarYaw),Math.cos(target-state.avatarYaw));
@@ -1227,28 +1320,36 @@ function animateAvatar(moving,dt,distance,direction){
   recordedMotion?.update(dt,distance/dt,(state.avatarYaw-previousYaw)/dt,Boolean(state.sitting),state.menu);
   const transition=state.avatarTransition;
   if(transition){
-    if(moving||recordedMotion.name!==transition.kind)state.avatarTransition=null;
+    const tail=transition.kind==="stand"&&recordedMotion.name==="idle"&&
+      recordedMotion.actions.get("stand").getEffectiveWeight()>.001;
+    if(moving||recordedMotion.name!==transition.kind&&!tail)state.avatarTransition=null;
     else{
       const duration=recordedMotion.actions.get(transition.kind).getClip().duration;
-      const t=Math.min(1,recordedMotion.elapsed/duration),blend=t*t*(3-2*t);
+      const t=tail?1:Math.min(1,recordedMotion.elapsed/duration),blend=t*t*(3-2*t);
       state.avatar.position.copy(v(...transition.from).lerp(v(...state.position),blend));
-      if(transition.kind==="stand"){
-        state.avatar.updateMatrixWorld(true);
-        const pelvis=bones.find(b=>b.obj.name.replaceAll("_"," ")==="Bip01 Pelvis").obj;
-        transition.vertical??=transition.from[2]+transition.seat.height+.10-pelvis.getWorldPosition(new THREE.Vector3()).y;
-        state.avatar.position.y+=transition.vertical*(1-blend);
-      }
     }
   }
   if(state.sitting){
     state.avatar.updateMatrixWorld(true);
     const pelvis=bones.find(b=>b.obj.name.replaceAll("_"," ")==="Bip01 Pelvis");
     if(pelvis){
-      const height=pelvis.obj.getWorldPosition(new THREE.Vector3()).y;
-      const blend=recordedMotion.name==="sit"?Math.min(1,recordedMotion.elapsed/recordedMotion.actions.get("sit").getClip().duration):1;
-      const desired=state.position[2]+state.sitting.height+.10;
-      state.avatar.position.y+=(desired-height)*blend;
+      if(!state.avatarTransition)
+        state.avatar.position.y+=state.position[2]+state.sitting.height+.10-pelvis.obj.getWorldPosition(new THREE.Vector3()).y;
     }
+  }
+  if(state.sitting||state.avatarTransition){
+      state.avatar.updateMatrixWorld(true);
+      const pelvis=bones.find(b=>b.obj.name.replaceAll("_"," ")==="Bip01 Pelvis").obj;
+      const actual=pelvis.getWorldPosition(new THREE.Vector3());
+      const transition=state.avatarTransition;
+      const duration=transition?recordedMotion.actions.get(transition.kind).getClip().duration:1;
+      const t=transition&&recordedMotion.name===transition.kind?Math.min(1,recordedMotion.elapsed/duration):1,blend=t*t*(3-2*t);
+      const desired=v(...state.position);
+      desired.y+=transition?.kind==="stand"?state.idlePelvisHeight:state.sitting.height+.10;
+      if(transition?.kind==="stand")desired.add(state.idlePelvisOffset.clone().applyQuaternion(state.avatar.quaternion));
+      if(transition)desired.lerpVectors(transition.fromPelvis,desired.clone(),blend);
+      state.avatar.position.y+=desired.y-actual.y;
+      state.avatar.position.x+=desired.x-actual.x;state.avatar.position.z+=desired.z-actual.z;
   }
   state.avatar.updateMatrixWorld(true);
   correctRecordedFeet(dt);
@@ -1258,6 +1359,10 @@ function updateCamera(dt=1/60){
   state.cameraGround=state.cameraGround==null?state.position[2]:
     THREE.MathUtils.damp(state.cameraGround,state.position[2],14,dt);
   const head=v(state.position[0],state.position[1],state.cameraGround+state.jump.height+(state.sitting?1.3:1.66));
+  if((state.sitting||state.avatarTransition)&&state.avatar){
+    const bone=bones.find(b=>b.obj.name.replaceAll("_"," ")==="Bip01 Head").obj;
+    head.copy(bone.getWorldPosition(new THREE.Vector3()));head.y+=.05;
+  }
   const forward=new THREE.Vector3(Math.sin(state.yaw)*Math.cos(state.pitch),-Math.sin(state.pitch),-Math.cos(state.yaw)*Math.cos(state.pitch));
   if(state.mode==="first"){
     if(camera.fov!==55){camera.fov=55;camera.updateProjectionMatrix();}
@@ -1314,7 +1419,7 @@ function frame(now){
   if(metadata&&state.entered&&!state.menu){
     Object.assign(state,heldLook(keys,state.yaw,state.pitch,dt));
     if(state.jump.active)state.jump=jumpStep(state.jump,dt,jumpClearance());
-    if(!state.sitting){
+    if(!state.sitting&&!state.seatApproach){
       const side=(keys.has("KeyD")?1:0)-(keys.has("KeyA")?1:0)+state.touchWalk[0];
       const forward=(keys.has("KeyW")?1:0)-(keys.has("KeyS")?1:0)+state.touchWalk[1];
       const length=Math.hypot(side,forward)||1,speed=onStairs()?(keys.has("ShiftLeft")?.8:.55):
@@ -1332,7 +1437,22 @@ function frame(now){
       if(moving)direction.set(state.position[0]-previous[0],0,previous[1]-state.position[1]).normalize();
       if(moving){stepClock+=dt;if(stepClock>.42){tone("step");stepClock=0;}}
     }
+    if(state.seatApproach?.stage==="walk"){
+      const seat=state.seatApproach.seat,point=seat.standPoint;
+      const dx=point[0]-state.position[0],dy=point[1]-state.position[1],remaining=Math.hypot(dx,dy);
+      if(remaining<.015){state.position=[...point];state.seatApproach.stage="turn";}
+      else{
+        const amount=Math.min(remaining,dt*WALK_SPEED),previous=state.position;
+        state.position=move(previous,[dx/remaining*amount,dy/remaining*amount],metadata.colliders,doorsBlock,WALK_RADIUS);
+        distance=Math.hypot(state.position[0]-previous[0],state.position[1]-previous[1]);moving=distance>.0001;
+        if(moving)direction.set(state.position[0]-previous[0],0,previous[1]-state.position[1]).normalize();
+        else{state.seatApproach=null;notify("The approach to this seat is blocked.");}
+      }
+    }
     updateDoors(dt);
+    if(state.seatStandPending&&doorItems.find(d=>d.kind==="swing").progress<.005){
+      state.seatStandPending=false;sit();
+    }
     nearest=closest();const seat=nearbySeat();
     const action=nearest?.type==="fire"?"E  Toggle gazebo fire":
       nearest?.type==="water"?"E  "+(nearest.item.on?"Stop ":"Run ")+nearest.item.label:
@@ -1342,8 +1462,11 @@ function frame(now){
       nearest?"E  "+(nearest.item.kind==="swing"?(nearest.item.target>.5?"Stop ":"Move "):
         nearest.item.subtype==="chair"?(nearest.item.target>.5?"Push in ":"Pull out "):
         nearest.item.target>.5?"Close ":"Open ")+plainName(nearest.item):"";
-    const prompt=state.sitting?"F  Stand up"+(action?" · "+action:""):action||
-      (seat?"F  Sit on "+seat.name.replace(/^F[45] /,"the "):"");
+    const prompt=state.seatStandPending?"Stopping the swing before standing...":
+      state.seatApproach?"Approaching the open side · F  Cancel":
+      state.avatarTransition?.kind==="stand"?"Standing up...":
+      state.sitting?(recordedMotion.name==="sit"?"Sitting down...":"F  Stand up")+(action?" · "+action:""):
+      [action,seat?"F  Sit on "+seat.name.replace(/^F[45] /,"the "):""].filter(Boolean).join(" · ");
     $("prompt").textContent=prompt;$("prompt").style.display=prompt?"block":"none";
     const current=[...roomModels.values()].find(r=>r.definition.floor===(state.position[2]>=2?"F5":"F4")
       &&r.definition.room===roomAt(state.position));
@@ -1424,7 +1547,9 @@ $("go-to").onchange=async event=>{
       await loadPack(definition);bakeReflection(definition);
     }
   }catch(error){notify("Room lighting could not load: "+error.message,60000);console.error(error);return;}
-  state.position=[...place.position];state.sitting=null;state.jump={height:0,velocity:0,active:false};state.pitch=state.mode==="first"?firstPersonPitch():place.pitch??.12;
+  state.position=[...place.position];state.sitting=null;state.seatApproach=null;state.avatarTransition=null;state.seatStandPending=false;
+  recordedMotion.wasSeated=false;recordedMotion.wasMoving=false;recordedMotion.transition=null;recordedMotion.play("idle",.15);
+  state.jump={height:0,velocity:0,active:false};state.pitch=state.mode==="first"?firstPersonPitch():place.pitch??.12;
   for(const leg of legs){leg.anchor=null;leg.lastTarget=null;leg.plantedRotation=null;}
   state.avatarGround=null;
   state.cameraGround=null;
@@ -1450,7 +1575,8 @@ $("touch-e").onclick=interact;$("touch-f").onclick=sit;
 window.addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 window.duplex={
   get status(){return {ready:state.ready,position:[...state.position],place:roomAt(state.position),
-    mode:state.mode,yaw:state.yaw,avatarYaw:state.avatarYaw,pitch:state.pitch,preset:state.preset,fire:state.fire,sitting:state.sitting?.name||null,fps:state.fps,
+    mode:state.mode,yaw:state.yaw,avatarYaw:state.avatarYaw,pitch:state.pitch,preset:state.preset,fire:state.fire,sitting:state.sitting?.name||null,
+    seatApproach:state.seatApproach?.stage||null,seat:state.sitting?{id:state.sitting.id,rect:state.sitting.rect,front:state.sitting.front,standPoint:state.sitting.standPoint,height:state.sitting.height}:null,fps:state.fps,
     averageFps:state.seconds?state.frameCount/state.seconds:0,loadMs:state.loadMs,entryBytes:state.entryBytes,
     jump:{...state.jump},motion:recordedMotion?.status,visitorScale:state.visitorScale,
     resourceBytes:performance.getEntriesByType("resource").reduce((s,r)=>s+r.encodedBodySize,0),

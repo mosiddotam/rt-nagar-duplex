@@ -18,6 +18,13 @@ room shortcuts, lighting, sound, mouse speed and a photo button. Touch controls
 are also available. A modern WebGL2-capable browser is required; the first visit
 downloads substantial 3D assets.
 
+Approach a seat from its open side. **F** walks to a clear front point, turns and
+sits; standing returns to that front point, never through the furniture back.
+Pull dining chairs with **E** from outside their moving sweep before sitting.
+Board the swing only when stopped. **F** while swinging stops it before standing.
+The rise uses the recorded sitting motion in reverse, with continuous pelvis
+placement and ground-aware foot correction.
+
 ## Credits
 
 House, furnishings, quartz texture and interactive effects: original project

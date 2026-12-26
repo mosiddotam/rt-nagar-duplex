@@ -3,7 +3,18 @@ import * as THREE from "three";
 export class RecordedMotion {
   constructor(model, clips, receipt) {
     this.mixer = new THREE.AnimationMixer(model);
-    this.actions = new Map(clips.map(clip => [clip.name, this.mixer.clipAction(clip)]));
+    const rise=clips.find(clip=>clip.name==="sit")?.clone();
+    if(!rise)throw new Error("Missing recorded sitting motion");
+    rise.name="stand";
+    for(const track of rise.tracks){
+      const times=track.times.slice(),values=track.values.slice(),size=track.getValueSize();
+      for(let i=0;i<times.length;i++){
+        const source=times.length-1-i;
+        track.times[i]=rise.duration-times[source];
+        for(let component=0;component<size;component++)track.values[i*size+component]=values[source*size+component];
+      }
+    }
+    this.actions = new Map([...clips.filter(clip=>clip.name!=="stand"),rise].map(clip => [clip.name, this.mixer.clipAction(clip)]));
     this.receipt = receipt.clips;
     for (const name of ["idle", "walk", "run", "start", "stop", "sit", "seated", "stand", "turnLeft", "turnRight"]) {
       if (!this.actions.has(name)) throw new Error("Missing recorded visitor motion: " + name);
