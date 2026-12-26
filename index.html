@@ -23,17 +23,21 @@
   <div id="crosshair" hidden>+</div>
   <div id="prompt" role="status"></div>
   <div id="notice" role="status"></div>
-  <footer id="help" hidden><span>W A S D <i>walk</i> &middot; drag <i>look</i> &middot; E <i>interact</i> &middot; F <i>sit</i> &middot; V <i>camera</i></span><span id="fps"></span></footer>
+  <footer id="help" hidden><span>WASD <i>walk</i> &middot; Shift <i>run</i> &middot; arrows / drag <i>look</i> &middot; click <i>mouse look</i> &middot; Esc <i>release</i> &middot; Space <i>jump</i> &middot; E / Enter <i>use</i> &middot; F <i>sit</i> &middot; V <i>camera</i></span><span id="fps"></span></footer>
   <aside id="menu" hidden>
     <div class="menu-heading"><p class="eyebrow">MAKE YOURSELF AT HOME</p><button id="close-menu" aria-label="Close menu">&times;</button></div>
     <h2>Your visit</h2>
+    <p>WASD walks; Shift runs; Space jumps where headroom permits (not on stairs).
+      All four arrows or hold-and-drag turn and tilt the camera. Click the scene
+      for mouse look; Esc releases. E or Enter uses objects, F sits or stands,
+      V changes camera. On touch screens, drag left to walk and right to look.</p>
     <label>Go to<select id="go-to"><option value="">Choose a room</option></select></label>
     <fieldset><legend>Lights</legend><div class="choices" id="light-buttons"><button data-preset="evening">Evening</button><button data-preset="day">Daylight</button><button data-preset="night">Night</button></div><label class="inline">Gazebo fire <input type="checkbox" id="fire" checked></label></fieldset>
     <label>Camera<select id="camera-mode"><option value="third">Third person</option><option value="first">First person</option></select></label>
     <label>Mouse speed<input id="mouse-speed" type="range" min=".5" max="3" step=".1" value="1.2"></label>
     <label class="inline">Sound <input id="sound" type="checkbox"></label>
     <button id="photo">Save a photo</button>
-    <details><summary>About this preview &amp; credits</summary><p>The duplex only: floor 4, private stair, floor 5 and terrace. Shared core is closed. All duplex rooms and the terrace are furnished and lit. Fine furniture and reflections remain simpler than the reference; parity is not claimed.</p><p>Fire beneath the gazebo is a visual concept, not a safe-use proposal. Fire, smoke, canopy materials and cushion clearances require professional review.</p><p>Character: MakeHuman/MPFB CC0 base and system assets; suit by Margaret Toigo (MRT), CC0. Original house, furnishings and procedural animation. Selected parquet, wood and tile maps: Poly Haven, CC0 (assets/surfaces/credits.json). Three.js, MIT. Draco decoder, Apache-2.0 (vendor/draco/LICENSE.txt). No reference author's assets or code.</p></details>
+    <details><summary>About this preview &amp; credits</summary><p>The duplex only: floor 4, private stair, floor 5 and terrace. Shared core is closed. All duplex rooms and the terrace are furnished and lit. Fine furniture and reflections remain simpler than the reference; parity is not claimed.</p><p>Fire beneath the gazebo is a visual concept, not a safe-use proposal. Fire, smoke, canopy materials and cushion clearances require professional review.</p><p>    Character and recorded motion: Microsoft Rocketbox, Business Male 05, MIT (assets/ROCKETBOX-LICENSE.md). Original house, furnishings and procedural animation. Selected parquet, wood and tile maps: Poly Haven, CC0 (assets/surfaces/credits.json). Three.js, MIT. Draco decoder, Apache-2.0 (vendor/draco/LICENSE.txt). No reference author's assets or code.</p></details>
   </aside>
   <nav id="touch" aria-label="Touch movement" hidden><button data-key="KeyW" aria-label="Forward">&#8593;</button><div><button data-key="KeyA" aria-label="Left">&#8592;</button><button data-key="KeyS" aria-label="Back">&#8595;</button><button data-key="KeyD" aria-label="Right">&#8594;</button></div><div><button id="touch-e">E</button><button id="touch-f">F</button></div></nav>
   <script type="module" src="./app-next.mjs"></script>
