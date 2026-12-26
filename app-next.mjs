@@ -4,7 +4,8 @@ import {DRACOLoader} from "three/addons/loaders/DRACOLoader.js";
 import {Reflector} from "three/addons/objects/Reflector.js";
 import {move,blocked,circleRect,interactionCollision,stairHeight,EYE_HEIGHT} from "./physics.mjs";
 import {twoBoneKnee} from "./ik.mjs";
-import {roomMirror,trimMirrorBackings,mirrorArtPanels} from "./mirror.mjs";
+import {roomMirror,trimMirrorBackings} from "./mirror.mjs";
+import {loadWallArt} from "./wall-art.mjs";
 import {lowerFacingCeilings,moveHingePivot} from "./scene-repairs.mjs";
 import {heldLook,lookDelta,jumpStep,WALK_SPEED,RUN_SPEED} from "./navigation.mjs";
 import {RecordedMotion} from "./motion.mjs";
@@ -49,6 +50,7 @@ let theater;
 let recordedMotion;
 const solidMeshes=[],windowBounds=[],mirrorChecks=[];
 const bakedAccessoryProbes=[];
+let wallArtChecks=[];
 const cast=new THREE.Raycaster();
 const interactionWalls=[],interactionRay=new THREE.Ray(),interactionHit=new THREE.Vector3();
 const v=(x,y,z)=>new THREE.Vector3(x,z,-y);
@@ -215,32 +217,14 @@ function addRoomMirror(model,source,definition){
   const walls=metadata.colliders.filter(c=>new RegExp("^"+definition.floor+" wall\\d").test(c.name))
     .map(c=>new THREE.Box3(v(c.rect[0],c.rect[3],c.z0),v(c.rect[2],c.rect[1],c.z1)));
   const geometry=roomMirror(source,basin,room,walls);
-  const {panels:artwork,deferred}=mirrorArtPanels(geometry,room,walls);
-  for(const item of deferred)console.warn(definition.room+": "+item.reason+"; no decorative cover added.");
-  for(const panel of artwork){
-    const canvas=document.createElement("canvas");canvas.width=768;canvas.height=896;
-    const context=canvas.getContext("2d");if(!context)throw Error("Could not create bath artwork");
-    context.fillStyle="#756044";context.fillRect(0,0,768,896);
-    context.fillStyle="#edf0e8";context.fillRect(22,22,724,852);
-    context.fillStyle=definition.room==="Bath 2"?"#655177":"#31465e";context.fillRect(110,155,245,445);
-    context.fillStyle="#ba8c63";context.beginPath();context.arc(480,345,125,0,Math.PI*2);context.fill();
-    context.fillStyle="#7b9385";context.fillRect(225,535,405,175);
-    const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
-    const material=new THREE.MeshStandardMaterial({map:texture,roughness:1});
-    const picture=new THREE.Mesh(new THREE.PlaneGeometry(panel.width,panel.height),material);
-    picture.name="Framed bath artwork";picture.position.copy(panel.center);picture.rotation.y=panel.rotation;
-    basic(picture);picture.material.userData.unbakedAccessory=true;
-    bakedAccessoryProbes.push({mesh:picture,definition});
-    model.add(picture);
-  }
   const mirror=new Reflector(new THREE.PlaneGeometry(geometry.width,geometry.height),
     {textureWidth:512,textureHeight:512,clipBias:.003,color:0xbfc6ca,multisample:0});
   mirror.position.copy(geometry.center);mirror.rotation.y=geometry.rotation;
   mirrorChecks.push({room:definition.room,width:geometry.width,pieceWidth:geometry.pieceWidth,
     wallDistance:geometry.wallDistance,sourcePieces:geometry.pieces,sourceSpan:geometry.sourceSpan,
     coveredPieces:geometry.coveredPieces,clippedToWall:geometry.clippedToWall,
-    deferredCovers:deferred,
-    artwork:artwork.map(panel=>({width:panel.width,height:panel.height,wallDistance:panel.wallDistance,clippedToWall:panel.clippedToWall})),
+    deferredCovers:[],
+    artwork:[],
     textureSize:512});
   mirror.name="Room mirror";mirror.material.userData.unbakedAccessory=true;
   const update=mirror.onBeforeRender;
@@ -671,6 +655,7 @@ async function load(){
     progress(8,"Opening the lower level...");
     await loadSurfaces();backdrop();
     for(const definition of metadata.pack_manifest)await loadModel(definition);
+    wallArtChecks=await loadWallArt({loader,metadata,roomModels,basic,probes:bakedAccessoryProbes});
     const lit=metadata.pack_manifest.filter(p=>!p.clay);
     const heroes=lit.filter(p=>p.id==="F4-Living");
     for(const definition of lit)await performLoadPack(definition,true);
@@ -917,6 +902,7 @@ function setupPlaces(){
 function setMenu(value){
   state.menu=value;$("menu").hidden=!value;keys.clear();
   if(value){document.exitPointerLock?.();$("close-menu").focus();}
+  else document.activeElement.blur?.();
 }
 function interactionAim(item){
   return item.object.localToWorld(item.aimLocal.clone());
@@ -1459,7 +1445,7 @@ $("enter").addEventListener("click",()=>{
 });
 $("menu-button").onclick=()=>setMenu(true);$("close-menu").onclick=()=>setMenu(false);
 document.addEventListener("keydown",event=>{
-  if(["INPUT","SELECT"].includes(document.activeElement.tagName))return;
+  if(state.menu&&["INPUT","SELECT","TEXTAREA"].includes(document.activeElement.tagName)&&!["Tab","Escape"].includes(event.code))return;
   if(["Tab","KeyW","KeyA","KeyS","KeyD","Space","ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Enter"].includes(event.code))event.preventDefault();
   if(!state.entered)return;
   if(event.code==="Tab"&&!event.repeat){setMenu(!state.menu);return;}
@@ -1529,7 +1515,7 @@ document.querySelectorAll("[data-preset]").forEach(button=>button.onclick=()=>{s
 $("fire").onchange=event=>{state.fire=event.target.checked;blendLights();};
 $("camera-mode").onchange=event=>{state.mode=event.target.value;if(state.mode==="first")state.pitch=firstPersonPitch();};
 $("mouse-speed").oninput=event=>state.mouseSpeed=Number(event.target.value);
-$("sound").onchange=event=>{state.sound=event.target.checked;if(state.sound)tone("door");};
+$("sound").onchange=event=>{state.sound=event.target.checked;event.target.blur();if(state.sound)tone("door");};
 $("photo").onclick=()=>{
   renderer.render(scene,camera);
   const link=document.createElement("a");link.href=renderer.domElement.toDataURL("image/png");link.download="RT-Nagar-duplex.png";link.click();
@@ -1550,6 +1536,7 @@ window.duplex={
     drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
     dynamicLights:sceneLightCount(),lightingPacks:packs.map(p=>({id:p.name,width:p.target.width,height:p.target.height,preview:p.preview,hdr:p.target.texture.type===THREE.HalfFloatType})),
     mirrors:mirrorChecks.map(check=>({...check})),
+    wallArt:wallArtChecks.map(check=>({...check})),
     controls:controls.map(c=>({id:c.id||c.kind,kind:c.kind,on:c.on,position:c.position})),
     avatarFeet:legs.map(l=>({stance:l.stance,contactError:l.contactError,reachError:l.reachError,position:l.ankle.getWorldPosition(new THREE.Vector3()).toArray()})),
     doors:doorItems.map(d=>{const aim=interactionAim(d);return {

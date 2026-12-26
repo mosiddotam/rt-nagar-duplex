@@ -37,6 +37,14 @@ Blender Foundation / www.bigbuckbunny.org,
 [Creative Commons Attribution 3.0](https://creativecommons.org/licenses/by/3.0/).
 Re-encoded to 720p; content unchanged, including the film's end credits.
 
+Six wall-mounted paintings use Cleveland Museum of Art Open Access scans, CC0:
+Green Parrot, Royal Elephant Ramkali, Prince on a Blue Horse, Brahminy Ducks,
+Falcon on a Perch, and Vase with Flowers. See
+[artwork sources and modifications](assets/wall-art-credits.json).
+The teak/brass frames, ivory mounts and placement are original project work.
+The pictures are separate from room meshes; their contact shadows are rebaked
+into the affected rooms. No room, door or floor layout changes in this release.
+
 House, furnishings, quartz texture and interactive effects: original project
 work. Suited visitor and recorded human motion: Microsoft Rocketbox,
 **Business Male 05**, [MIT licence](assets/ROCKETBOX-LICENSE.md). The shirt is

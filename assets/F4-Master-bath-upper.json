@@ -3,20 +3,19 @@
   "group": "upper",
   "resolution": 1024,
   "samples": 128,
-  "seconds": 42.73,
-  "max_linear_radiance": 0.008833256550133228,
-  "fingerprint": "71b61bfe533213b0f1f5ad06490cc31a17f43c0a5dc355067e7b58b5a55b1536",
+  "seconds": 67.04,
+  "max_linear_radiance": 0.005773624405264854,
+  "fingerprint": "3c1172bf176d75b35149df8cf97ac7837469c5065a6ac8261e11294370efc2a0",
   "encoding": "RGBM",
   "rgbm_range": 32,
   "mean_linear_irradiance": [
-    0.00039420262328349054,
-    0.00029061996610835195,
-    0.0002096120733767748
+    0.000750936393160373,
+    0.0005476682563312352,
+    0.00037385549512691796
   ],
+  "uv_hash": "88fcd61f50790bbbc4d7fb0f16f96eb7bb79fb16fe0060be3407f04a89c6e53e",
   "raw_rgbm_range": 32,
-  "max_denoised_linear_radiance": 4.033387085655704e-05,
-  "denoised": "Blender compositor OpenImageDenoise HDR; no albedo/normal guide",
-  "denoise_seconds": 0.27,
-  "uv_hash": "6e4741ff96d981fa50a349d2e9e95e291bdeb2095bc142475c34da6ad204ab56",
-  "uv_verification": "UVs verified against the saved scene used for the fresh bake"
+  "max_denoised_linear_radiance": 0.00383869931101799,
+  "denoised": "Blender compositor OpenImageDenoise HDR; matching albedo/world-normal guides",
+  "denoise_seconds": 0.68
 }

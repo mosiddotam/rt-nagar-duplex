@@ -3,19 +3,19 @@
   "group": "day",
   "resolution": 1024,
   "samples": 128,
-  "seconds": 47.34,
-  "max_linear_radiance": 1.6060924530029297,
-  "fingerprint": "b8ea54fab3eba2a29959f3148ba25e36ba955d5ea445ea608929e54732393922",
+  "seconds": 68.87,
+  "max_linear_radiance": 3.876953601837158,
+  "fingerprint": "10da1eb7aab4019714fc155f5d836b828817afca280f4c5b7a17a3932479cc26",
   "encoding": "RGBM",
   "rgbm_range": 32,
   "mean_linear_irradiance": [
-    0.08465705811977386,
-    0.07493440061807632,
-    0.0705234482884407
+    0.08418108522891998,
+    0.07464130222797394,
+    0.07031499594449997
   ],
-  "uv_hash": "c5eb2014563150be507bc0945873b175318f37aedf8aa3b74a0dad634ab22276",
+  "uv_hash": "d93d83b3dd6896d8c90478067cba1cef6ef053b33a13f59c1acae35cdf9c2fbd",
   "raw_rgbm_range": 32,
-  "max_denoised_linear_radiance": 1.9335488080978394,
+  "max_denoised_linear_radiance": 1.6522328853607178,
   "denoised": "Blender compositor OpenImageDenoise HDR; matching albedo/world-normal guides",
-  "denoise_seconds": 0.64
+  "denoise_seconds": 0.74
 }
