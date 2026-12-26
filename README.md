@@ -25,7 +25,17 @@ Board the swing only when stopped. **F** while swinging stops it before standing
 The rise uses the recorded sitting motion in reverse, with continuous pelvis
 placement and ground-aware foot correction.
 
+In the Home theater, **E** takes the remote and starts or stops the movie;
+**P** pauses or resumes it. The ceiling screen lowers before the film starts.
+The movie is downloaded only when switched on. Enable **Sound** in the menu
+to hear it.
+
 ## Credits
+
+Home theater movie: **Big Buck Bunny**, (c) copyright 2008,
+Blender Foundation / www.bigbuckbunny.org,
+[Creative Commons Attribution 3.0](https://creativecommons.org/licenses/by/3.0/).
+Re-encoded to 720p; content unchanged, including the film's end credits.
 
 House, furnishings, quartz texture and interactive effects: original project
 work. Suited visitor and recorded human motion: Microsoft Rocketbox,

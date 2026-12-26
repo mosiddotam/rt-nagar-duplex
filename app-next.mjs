@@ -9,6 +9,8 @@ import {lowerFacingCeilings,moveHingePivot} from "./scene-repairs.mjs";
 import {heldLook,lookDelta,jumpStep,WALK_SPEED,RUN_SPEED} from "./navigation.mjs";
 import {RecordedMotion} from "./motion.mjs";
 import {seatFrame,seatApproach,seatedFootTarget} from "./seating.mjs";
+import {createTheater,LAYOUTS} from "./theater/theater.mjs";
+import {hideOldTelevision} from "./theater/old-tv.mjs";
 
 const $=id=>document.getElementById(id);
 const startedAt=performance.now();
@@ -43,7 +45,7 @@ state.avatarYaw=state.yaw;
 state.jump={height:0,velocity:0,active:false};
 state.touchWalk=[0,0];
 let metadata, noticeTimer, nearest, drag=null, audio, currentEnvironment, skyMaterial, ambience;
-let screenMaterial;
+let theater;
 let recordedMotion;
 const solidMeshes=[],windowBounds=[],mirrorChecks=[];
 const bakedAccessoryProbes=[];
@@ -354,41 +356,6 @@ async function loadModel(definition){
       }
     };
     obj.material.customProgramCacheKey=()=>"baked-diffuse-static-reflections-v3-palettes-"+wallPalettes.length;
-    if(definition.id==="F5-Home-theater"&&["wall","metal"].includes(name)){
-      const television=metadata.layout.levels[1].furniture.find(f=>f.type==="tv");
-      if(!television)throw Error("The theater has no television in the dimension source");
-      const rect=television.rect,direction={N:[0,-1],S:[0,1],E:[-1,0],W:[1,0]}[television.back];
-      const expected=new THREE.Vector3(direction[0],0,-direction[1]);
-      const geometry=obj.geometry,indices=geometry.index.array,colors=geometry.attributes.color;
-      const screen=[],other=[],a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();
-      for(let i=0;i<indices.length;i+=3){
-        const ids=[indices[i],indices[i+1],indices[i+2]];
-        [a,b,c].forEach((p,j)=>p.fromBufferAttribute(geometry.attributes.position,ids[j]).applyMatrix4(obj.matrixWorld));
-        const normal=b.clone().sub(a).cross(c.clone().sub(a)).normalize();
-        const dark=ids.every(j=>colors.getX(j)<.02&&colors.getY(j)<.02&&colors.getZ(j)<.02);
-        const center=a.clone().add(b).add(c).multiplyScalar(1/3);
-        const inScreen=center.x>rect[0]-.04&&center.x<rect[2]+.04&&
-          -center.z>rect[1]-.04&&-center.z<rect[3]+.04&&center.y>4&&center.y<5.3;
-        (dark&&inScreen&&normal.dot(expected)>.8?screen:other).push(...ids);
-      }
-      if(screen.length){
-        screenMaterial=new THREE.ShaderMaterial({uniforms:{clock:{value:0},on:{value:1}},
-          vertexShader:"varying vec2 p;void main(){p=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
-          fragmentShader:`varying vec2 p;uniform float clock,on;void main(){
-            float wave=.5+.5*sin(p.x*3.+p.y*5.+clock*.3);
-            vec3 colour=mix(vec3(.04,.12,.3),vec3(.8,.22,.07),wave);
-            gl_FragColor=vec4(mix(vec3(.007,.011,.014),colour,on),1.);
-            #include <tonemapping_fragment>
-            #include <colorspace_fragment>
-          }`});
-        const copy=geometry.clone();copy.setIndex(screen);
-        const display=new THREE.Mesh(copy,screenMaterial);
-        display.position.copy(obj.position);display.quaternion.copy(obj.quaternion);display.scale.copy(obj.scale);
-        obj.parent.add(display);geometry.setIndex(other);
-        controls.push({kind:"screen",position:[(rect[0]+rect[2])/2,(rect[1]+rect[3])/2,3],
-          aim:new THREE.Box3().setFromObject(display).getCenter(new THREE.Vector3()),on:true});
-      }
-    }
     if(name==="wall"&&clothVertices.size){
       const geometry=obj.geometry,indices=geometry.index?.array||Array.from({length:geometry.attributes.position.count},(_,i)=>i);
       const cloth=[],other=[];
@@ -471,7 +438,6 @@ async function loadModel(definition){
       solidMeshes.push(mesh);
     }
   }
-  if(definition.id==="F5-Home-theater"&&!screenMaterial)throw Error("The theater screen face was not identified");
   if(definition.id==="F4-Dining")replaceDiningGlasses(model.scene);
   scene.add(model.scene);roomModels.set(definition.id,{definition,model:model.scene,loaded:false});
 }
@@ -648,7 +614,6 @@ function applyEnvironment(){
 function environmentKey(room){
   return state.preset+":"+state.fire+":"+Boolean(packs.find(p=>p.name===room.definition.id)?.disabled)+
     ":"+packs.find(p=>p.name===room.definition.id)?.target.width+
-    (room.definition.id==="F5-Home-theater"?":"+Boolean(controls.find(c=>c.kind==="screen")?.on):"")+
     (room.definition.id==="terrace"?":"+terraceProbePlace()?.label:"");
 }
 function terraceProbePlace(){
@@ -832,6 +797,10 @@ async function load(){
     blendLights();updateCamera();
     for(const definition of heroes)bakeReflection(definition);
     applyEnvironment();
+    hideOldTelevision(roomModels.get("F5-Home-theater").model,metadata.layout.levels[1].furniture.find(f=>f.type==="tv").rect);
+    theater=createTheater({layout:LAYOUTS.original,scene,camera,renderer,state,keys,metadata,packs,roomModels,solidMeshes,bones,
+      doors:doorItems,surfaces:surfaceMaps,notify,audio(){ensureAudio();return audio;},
+      clear:(x,y,z)=>!blocked([x,y,z],metadata.colliders,WALK_RADIUS)&&!doorsBlock([x,y,z])});
     await renderer.compileAsync(scene,camera);
     renderer.render(scene,camera);
     state.ready=true;state.loadMs=performance.now()-startedAt;
@@ -1077,11 +1046,10 @@ function setupLightMenu(){
   $("light-buttons").parentElement.append(label,toggle);
 }
 function interact(){
-  const candidate=closest();if(!candidate)return;
+  const candidate=closest();if(!candidate){theater?.interact();return;}
   if(candidate.type==="fire"){state.fire=!state.fire;$("fire").checked=state.fire;blendLights();notify(state.fire?"Gazebo fire on - visual concept only":"Gazebo fire off");tone("door");return;}
   const item=candidate.item;
   if(candidate.type==="water"){item.on=!item.on;item.object.visible=item.on;tone("door");return;}
-  if(candidate.type==="screen"){item.on=!item.on;screenMaterial.uniforms.on.value=Number(item.on);return;}
   if(candidate.type==="light"){
     setRoomLight(item,!item.on);return;
   }
@@ -1311,7 +1279,7 @@ function animateAvatar(moving,dt,distance,direction){
     const target=Math.atan2(direction.x,-direction.z);
     const difference=Math.atan2(Math.sin(target-state.avatarYaw),Math.cos(target-state.avatarYaw));
     state.avatarYaw+=difference*(1-Math.exp(-8*dt));
-  }
+  }else if(theater)state.avatarYaw=theater.heading(state.avatarYaw,dt);
   state.avatar.position.copy(v(...state.position));
   state.avatar.position.y+=state.jump.height;
   state.avatar.rotation.set(state.sitting?.swingAngle||0,Math.PI-state.avatarYaw,0);
@@ -1456,12 +1424,11 @@ function frame(now){
     nearest=closest();const seat=nearbySeat();
     const action=nearest?.type==="fire"?"E  Toggle gazebo fire":
       nearest?.type==="water"?"E  "+(nearest.item.on?"Stop ":"Run ")+nearest.item.label:
-      nearest?.type==="screen"?"E  Turn "+(nearest.item.on?"off":"on")+" the theater screen":
       nearest?.type==="light"?"E  Turn "+(nearest.item.on?"off ":"on ")+nearest.item.label:
       nearest?.item?.locked?"Shared core - closed boundary":
       nearest?"E  "+(nearest.item.kind==="swing"?(nearest.item.target>.5?"Stop ":"Move "):
         nearest.item.subtype==="chair"?(nearest.item.target>.5?"Push in ":"Pull out "):
-        nearest.item.target>.5?"Close ":"Open ")+plainName(nearest.item):"";
+        nearest.item.target>.5?"Close ":"Open ")+plainName(nearest.item):theater?.prompt||"";
     const prompt=state.seatStandPending?"Stopping the swing before standing...":
       state.seatApproach?"Approaching the open side · F  Cancel":
       state.avatarTransition?.kind==="stand"?"Standing up...":
@@ -1479,10 +1446,9 @@ function frame(now){
     if(obj.userData.restScale){const s=1+.12*Math.sin(now*.005+obj.id);obj.scale.copy(obj.userData.restScale);obj.scale.y*=s;
       obj.material.uniforms.clock.value=now*.001;}
   });
-  if(screenMaterial)screenMaterial.uniforms.clock.value=now*.001;
   for(const control of controls.filter(c=>c.kind==="water"&&c.on))
     control.object.traverse(obj=>{if(obj.isMesh)obj.material.uniforms.clock.value=now*.001;});
-  updateCamera(dt);renderer.render(scene,camera);
+  updateCamera(dt);theater?.update(dt);renderer.render(scene,camera);
   if(state.ready&&!state.menu){state.frameCount++;state.seconds+=elapsed;}
   frames++;
   if(now-fpsStart>1000){state.fps=frames*1000/(now-fpsStart);$("fps").textContent=Math.round(state.fps)+" FPS";frames=0;fpsStart=now;}
@@ -1503,6 +1469,7 @@ document.addEventListener("keydown",event=>{
   if(!event.repeat&&["KeyE","Enter"].includes(event.code))interact();
   if(!event.repeat&&event.code==="Space")jump();
   if(!event.repeat&&event.code==="KeyF")sit();
+  if(!event.repeat&&event.code==="KeyP")theater?.pause();
   if(!event.repeat&&event.code==="KeyV"){state.mode=state.mode==="third"?"first":"third";if(state.mode==="first")state.pitch=firstPersonPitch();$("camera-mode").value=state.mode;}
 });
 document.addEventListener("keyup",event=>keys.delete(event.code));
@@ -1571,14 +1538,14 @@ document.querySelectorAll("[data-key]").forEach(button=>{
   button.onpointerdown=event=>{event.preventDefault();keys.add(button.dataset.key);button.setPointerCapture(event.pointerId);};
   button.onpointerup=()=>keys.delete(button.dataset.key);button.onpointercancel=button.onpointerup;
 });
-$("touch-e").onclick=interact;$("touch-f").onclick=sit;
+$("touch-e").onclick=interact;$("touch-f").onclick=sit;$("touch-p").onclick=()=>theater?.pause();
 window.addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 window.duplex={
   get status(){return {ready:state.ready,position:[...state.position],place:roomAt(state.position),
     mode:state.mode,yaw:state.yaw,avatarYaw:state.avatarYaw,pitch:state.pitch,preset:state.preset,fire:state.fire,sitting:state.sitting?.name||null,
     seatApproach:state.seatApproach?.stage||null,seat:state.sitting?{id:state.sitting.id,rect:state.sitting.rect,front:state.sitting.front,standPoint:state.sitting.standPoint,height:state.sitting.height}:null,fps:state.fps,
     averageFps:state.seconds?state.frameCount/state.seconds:0,loadMs:state.loadMs,entryBytes:state.entryBytes,
-    jump:{...state.jump},motion:recordedMotion?.status,visitorScale:state.visitorScale,
+    theater:theater?.status,jump:{...state.jump},motion:recordedMotion?.status,visitorScale:state.visitorScale,
     resourceBytes:performance.getEntriesByType("resource").reduce((s,r)=>s+r.encodedBodySize,0),
     drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
     dynamicLights:sceneLightCount(),lightingPacks:packs.map(p=>({id:p.name,width:p.target.width,height:p.target.height,preview:p.preview,hdr:p.target.texture.type===THREE.HalfFloatType})),
