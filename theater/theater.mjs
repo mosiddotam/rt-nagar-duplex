@@ -4,7 +4,7 @@ import * as THREE from "three";
 import {RoundedBoxGeometry} from "three/addons/geometries/RoundedBoxGeometry.js";
 import {mergeGeometries} from "three/addons/utils/BufferGeometryUtils.js";
 
-const layoutFor=({name,axis,west,east,sofa})=>({
+const layoutFor=({name,axis,west,east,sofa,cushion=.545})=>({
   name,room:"Home theater",elevation:3,ceiling:2.76,
   screen:{x:axis,y:.62,width:3,height:1.6875,bottom:.75},
   housing:{x:axis,y:.63,depth:.16,bottom:2.62,width:3.24},
@@ -15,7 +15,7 @@ const layoutFor=({name,axis,west,east,sofa})=>({
   stand:[axis-.17,2.85],
   docks:{
     table:{position:[axis,3.20],height:.65,face:[-1,0]},
-    sofa:{position:[(sofa[0]+sofa[2])/2,4.70],height:.545,face:[1,0],weighted:true},
+    sofa:{position:[(sofa[0]+sofa[2])/2,4.70],height:cushion,face:[1,0],weighted:true},
   },
   // Seats from which he can start the film, and the remote he reaches for. The free hand is the one beside it.
   seats:[
@@ -27,6 +27,9 @@ const layoutFor=({name,axis,west,east,sofa})=>({
 export const LAYOUTS={
   enlarged:layoutFor({name:"enlarged",axis:13.70,west:[12.70,3.15,13.50,3.95],east:[13.90,3.15,14.70,3.95],
     sofa:[12.60,4.50,14.80,5.40]}),
+  // The same places with the lower Indian sofa.
+  indian:layoutFor({name:"indian",axis:13.70,west:[12.70,3.15,13.50,3.95],east:[13.90,3.15,14.70,3.95],
+    sofa:[12.60,4.50,14.80,5.40],cushion:.459}),
   original:layoutFor({name:"original",axis:14.64,west:[13.70,3.15,14.50,3.95],east:[14.90,3.15,15.70,3.95],
     sofa:[13.67,4.50,15.87,5.40]}),
 };
@@ -596,7 +599,7 @@ function twin(source,material,geometry=source.geometry){
 // ---------------------------------------------------------------- dimming
 
 // Fades the theater's own baked lamp layers. The app's light settings stay untouched and return exactly.
-function createDimmer({renderer,packs,roomModels,definition,pass}){
+function createDimmer({renderer,packs,roomModels,definition,pass,furnish}){
   const GROUPS=["day","lower","upper","fire"],LEVELS=[.42,.13,.13,1],mean=new THREE.Color(),full=new THREE.Color();
   const reflections=new Map(),fixtures=new Map();
   let pack=null,base=null,written=null,shown=0,wait=0,share=1;
@@ -612,7 +615,7 @@ function createDimmer({renderer,packs,roomModels,definition,pass}){
   function write(level){
     weights(pack).forEach((value,i)=>value.copy(base[i]).multiplyScalar(THREE.MathUtils.lerp(1,LEVELS[i],level)));
     for(const [material,intensity] of fixtures)material.emissiveIntensity=intensity*THREE.MathUtils.lerp(1,.08,level);
-    pass(pack.blend,pack.target);
+    pass(pack.blend,pack.target);furnish?.(definition.id,weights(pack));
     written=level>0?weights(pack).map(value=>value.clone()):null;shown=level;wait=1/30;
   }
   return {mean,get share(){return share;},
@@ -624,7 +627,7 @@ function createDimmer({renderer,packs,roomModels,definition,pass}){
       if(current!==pack||!written||weights(current).some((value,i)=>!value.equals(written[i]))){
         pack=current;base=weights(pack).map(value=>value.clone());fixtures.clear();
         roomModels.get(definition.id)?.model.traverse(obj=>{if(obj.isMesh)for(const material of list(obj.material))
-          if(material.userData.fixtureGlow)fixtures.set(material,material.emissiveIntensity);});
+          if(material.userData.fixtureGlow||/^IND .*(glow|backlight)/i.test(material.name))fixtures.set(material,material.emissiveIntensity);});
         if(level>0)write(level);
       }else if(level!==shown&&(wait<=0||level===0||level===1))write(level);
       measure(mean,weights(pack));measure(full,base);
@@ -1044,7 +1047,7 @@ function findPath(rect,start,goal,free){
 // ---------------------------------------------------------------- the theater
 
 export function createTheater({layout=LAYOUTS.enlarged,scene,camera,renderer,state,keys,metadata,packs,roomModels,solidMeshes,
-  bones,doors,surfaces,clear,audio,notify,movies=MOVIES}){
+  bones,doors,surfaces,clear,audio,notify,furnish,movies=MOVIES}){
   const level=metadata.layout.levels.find(l=>l.elevation===layout.elevation),
     room=level?.rooms.find(r=>r.name===layout.room),definition=metadata.pack_manifest.find(p=>p.room===layout.room);
   if(!room||!definition)throw Error("The Home theater room is missing from the scene metadata");
@@ -1106,7 +1109,7 @@ export function createTheater({layout=LAYOUTS.enlarged,scene,camera,renderer,sta
   for(const [name,remote] of Object.entries(remotes))
     light.veil(remote.children[0],()=>carried?.name===name&&remote.visible);
   renderer.compile(light.effects,camera,scene);
-  const dimmer=createDimmer({renderer,packs,roomModels,definition,pass:light.pass});
+  const dimmer=createDimmer({renderer,packs,roomModels,definition,pass:light.pass,furnish});
   const movie=createMovie({movies,uniforms:U,black:light.black,state,notify,failed,anisotropy:Math.min(8,renderer.capabilities.getMaxAnisotropy())});
   const sounds=createSounds({audio,state}),rig=createRig({state,bones});
 
@@ -1135,6 +1138,10 @@ export function createTheater({layout=LAYOUTS.enlarged,scene,camera,renderer,sta
         rig.held(carried.arm,world);
         const slip=carried.slip;
         if(slip){
+          if(!slip.p){ // measured here, where the arm has already been posed
+            const dock=docked(name),back=world.quaternion.clone().invert();
+            slip.p=dock.p.sub(world.position).applyQuaternion(back);slip.q=back.multiply(dock.q);
+          }
           slip.t+=dt;const k=1-ease(slip.t/slip.time);
           world.position.add(slip.p.clone().multiplyScalar(k).applyQuaternion(world.quaternion));
           world.quaternion.multiply(new THREE.Quaternion().slerp(slip.q,k));
@@ -1254,10 +1261,7 @@ export function createTheater({layout=LAYOUTS.enlarged,scene,camera,renderer,sta
     yield* go(arm,grasp(0,.12),.38);
     yield* go(arm,grasp(0,1),.20);
     // The remote keeps its place against the hand as it is lifted, then settles into the grip.
-    rig.held(arm,world);
-    const dock=docked(arm.dock),back=world.quaternion.clone().invert();
-    carried={name:arm.dock,arm,place:"hand",slip:{p:dock.p.clone().sub(world.position).applyQuaternion(back),
-      q:back.clone().multiply(dock.q),t:-.28,time:.5}};
+    carried={name:arm.dock,arm,place:"hand",slip:{t:-.28,time:.5}};
     task.committed=true;
     yield* go(arm,grasp(.13,1),.34);
   }
