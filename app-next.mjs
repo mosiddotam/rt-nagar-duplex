@@ -11,7 +11,6 @@ import {heldLook,lookDelta,jumpStep,WALK_SPEED,RUN_SPEED} from "./navigation.mjs
 import {RecordedMotion} from "./motion.mjs";
 import {seatFrame,seatApproach,seatedFootTarget} from "./seating.mjs";
 import {createTheater,LAYOUTS} from "./theater/theater.mjs";
-import {hideOldTelevision} from "./theater/old-tv.mjs";
 
 const $=id=>document.getElementById(id);
 const startedAt=performance.now();
@@ -281,7 +280,7 @@ async function loadModel(definition){
     obj.material=new THREE.MeshStandardMaterial({vertexColors:true,map:maps[0],
       normalMap:maps[1],roughnessMap:maps[2],roughness:1,
       metalness:name==="metal"?.75:0,envMapIntensity:.7,
-      side:THREE.DoubleSide});
+      side:name==="fabric"||name==="glass"?THREE.DoubleSide:THREE.FrontSide});
     obj.material.normalScale.setScalar({wall:.08,fabric:.22,wood:.3,metal:.04,tile:.12,stone:.015}[name]||.15);
     if(name==="glass"){
       obj.material.map=null;obj.material.normalMap=null;obj.material.roughnessMap=null;
@@ -324,7 +323,8 @@ async function loadModel(definition){
       if(wallPalettes.length){
         shader.uniforms.roomRects={value:wallPalettes.map(room=>room.rect)};
         shader.uniforms.roomColors={value:wallPalettes.map(room=>room.color)};
-        const varyings="varying vec3 roomWorldPosition;varying vec3 roomWorldNormal;\n";
+        // MSAA pixel centers outside a wall triangle must not lose its room color.
+        const varyings="centroid varying vec3 roomWorldPosition;centroid varying vec3 roomWorldNormal;\n";
         shader.vertexShader=varyings+shader.vertexShader.replace("#include <begin_vertex>",
           "#include <begin_vertex>\nroomWorldPosition=(modelMatrix*vec4(transformed,1.)).xyz;roomWorldNormal=normalize(mat3(modelMatrix)*normal);");
         shader.fragmentShader=varyings+
@@ -339,7 +339,7 @@ async function loadModel(definition){
             }`);
       }
     };
-    obj.material.customProgramCacheKey=()=>"baked-diffuse-static-reflections-v3-palettes-"+wallPalettes.length;
+    obj.material.customProgramCacheKey=()=>"baked-diffuse-static-reflections-v4-centroid-palettes-"+wallPalettes.length;
     if(name==="wall"&&clothVertices.size){
       const geometry=obj.geometry,indices=geometry.index?.array||Array.from({length:geometry.attributes.position.count},(_,i)=>i);
       const cloth=[],other=[];
@@ -446,10 +446,11 @@ function replaceDiningGlasses(model){
     }
     if(kept.length!==count)geometry.setIndex(kept);
   });
-  const glass=new THREE.MeshPhysicalMaterial({color:"#ffffff",roughness:.045,transmission:.95,
-    thickness:.001,ior:1.45,envMapIntensity:1.3,side:THREE.DoubleSide});
+  const glass=new THREE.MeshStandardMaterial({color:"#c8e6ef",roughness:.045,
+    transparent:true,opacity:.2,depthWrite:false,blending:THREE.NormalBlending,
+    envMapIntensity:1.3,side:THREE.DoubleSide});
   glass.userData.unbakedAccessory=true;
-  const rim=glass.clone();rim.transmission=.35;rim.transparent=true;rim.opacity=.28;rim.depthWrite=false;
+  const rim=glass.clone();rim.opacity=.28;rim.envMapIntensity=2.2;
   rim.userData.unbakedAccessory=true;
   const bowl=new THREE.LatheGeometry([[.003,0],[.016,.008],[.034,.03],[.043,.067],[.041,.106]]
     .map(([x,y])=>new THREE.Vector2(x,y)),32);
@@ -670,7 +671,8 @@ async function load(){
         interactions.scene.getObjectByName(item.id);
       if(!object)throw Error(`Missing operable object: ${item.id}`);
       if(item.id==="BBQ lid"){
-        item.pivot=[item.rect[0],item.rect[1],item.z0];item.angle=Math.PI/2;
+        item.pivot=[item.rect[0],item.rect[1],
+          metadata.layout.revision.startsWith("H")?item.z1:item.z0];item.angle=Math.PI/2;
         moveHingePivot(object,v(...item.pivot));
       }
       if(item.glazed){
@@ -782,15 +784,16 @@ async function load(){
     blendLights();updateCamera();
     for(const definition of heroes)bakeReflection(definition);
     applyEnvironment();
-    hideOldTelevision(roomModels.get("F5-Home-theater").model,metadata.layout.levels[1].furniture.find(f=>f.type==="tv").rect);
-    theater=createTheater({layout:LAYOUTS.original,scene,camera,renderer,state,keys,metadata,packs,roomModels,solidMeshes,bones,
+    theater=createTheater({layout:LAYOUTS.enlarged,scene,camera,renderer,state,keys,metadata,packs,roomModels,solidMeshes,bones,
       doors:doorItems,surfaces:surfaceMaps,notify,audio(){ensureAudio();return audio;},
       clear:(x,y,z)=>!blocked([x,y,z],metadata.colliders,WALK_RADIUS)&&!doorsBlock([x,y,z])});
     await renderer.compileAsync(scene,camera);
     renderer.render(scene,camera);
+    const entered=new Promise(resolve=>$("enter").addEventListener("click",resolve,{once:true}));
     state.ready=true;state.loadMs=performance.now()-startedAt;
     state.entryBytes=performance.getEntriesByType("resource").reduce((s,r)=>s+r.encodedBodySize,0);
     progress(100,"Your duplex is ready.");$("enter").disabled=false;
+    await entered;
     const priority=["F4-Living","F4-Kitchen","F4-Dining","F4-Landing","F4-shell","F5-shell","terrace"];
     const rank=p=>priority.includes(p.id)?priority.indexOf(p.id):priority.length;
     const later=lit.sort((a,b)=>rank(a)-rank(b));
@@ -812,15 +815,18 @@ function doorsBlock(p){
 }
 function roomAt(p){
   const level=metadata?.layout.levels.find(l=>l.id===(p[2]>=2?"F5":"F4"));
-  const room=level?.rooms.find(r=>p[0]>r.rect[0]&&p[0]<r.rect[2]&&p[1]>r.rect[1]&&p[1]<r.rect[3]);
-  return room?.name || (p[2]>2?"Terrace":"Private stair");
+  const room=level?.rooms.find(r=>p[0]>r.rect[0]&&p[0]<r.rect[2]&&p[1]>r.rect[1]&&p[1]<r.rect[3]&&
+    !r.cutouts?.some(q=>q[0]<p[0]&&p[0]<q[2]&&q[1]<p[1]&&p[1]<q[3]));
+  const stair=metadata?.layout.terrace.required_stair_opening_m;
+  const inStair=stair&&stair[0]<p[0]&&p[0]<stair[2]&&stair[1]<p[1]&&p[1]<stair[3];
+  return room?.name || (inStair?"Private stair":p[2]>2?"Terrace":"Private stair");
 }
 function firstPersonPitch(){
   if(/bath|WC/i.test(roomAt(state.position)))return .45;
   if(/Closet/i.test(roomAt(state.position)))return .12;
   if(/Kitchen/i.test(roomAt(state.position)))return .16;
   if(state.position[2]>2&&Math.hypot(state.position[0]-2.8,state.position[1]-4.6)<.7)return .40;
-  if(state.position[2]>2&&Math.hypot(state.position[0]-9.2,state.position[1]-2.7)<.7)return .45;
+  if(state.position[2]>2&&Math.hypot(state.position[0]-8.65,state.position[1]-1.25)<.7)return .45;
   return 0;
 }
 const places=[];
@@ -859,13 +865,14 @@ function setupPlaces(){
   }
   for(const level of metadata.layout.levels){
     for(const room of level.rooms){
-      if(["Lift","Core lobby","Building stair","Theater entry","Upper hall","Hall"].includes(room.name))continue;
+      if(["Lift","Core lobby","Building stair","Hall"].includes(room.name))continue;
       const r=room.rect,center=[room.name==="Dining"?7.75:room.name==="Kitchen"?13.1:
         room.name==="Closet"?r[2]-.4:(r[0]+r[2])/2,
         room.name==="Dining"?2.7:room.name==="Kitchen"?1.3:
         room.name==="Closet"?r[3]-.4:(r[1]+r[3])/2,level.elevation],candidates=[];
       for(let x=r[0]+.35;x<r[2]-.3;x+=.25)for(let y=r[1]+.35;y<r[3]-.3;y+=.25){
-        const p=[x,y,level.elevation];if(!blocked(p,metadata.colliders,WALK_RADIUS)&&!doorsBlock(p))candidates.push(p);
+        const p=[x,y,level.elevation];if(!room.cutouts?.some(q=>q[0]<x&&x<q[2]&&q[1]<y&&y<q[3])&&
+          !blocked(p,metadata.colliders,WALK_RADIUS)&&!doorsBlock(p))candidates.push(p);
       }
       candidates.sort((a,b)=>Math.hypot(a[0]-center[0],a[1]-center[1])-Math.hypot(b[0]-center[0],b[1]-center[1]));
       if(candidates.length){
@@ -876,6 +883,7 @@ function setupPlaces(){
         const target=fixture?(fixture.rect?[(fixture.rect[0]+fixture.rect[2])/2,(fixture.rect[1]+fixture.rect[3])/2]:[...fixture.at]):
           room.name==="Open lounge"?[8.2,5]:[(r[0]+r[2])/2,r[3]];
         if(room.name==="Kitchen"){target[0]=13.35;target[1]=2.95;}
+        if(room.name==="Home theater"){target[0]=13.70;target[1]=.62;}
         if(room.name==="Closet"){target[0]=position[0];target[1]=r[1]+.15;}
         if(fixture?.type==="wc"){
           const direction={N:[0,-1],S:[0,1],E:[-1,0],W:[1,0]}[fixture.back];
@@ -891,7 +899,7 @@ function setupPlaces(){
   }
   places.push({label:"Terrace / swing",position:[2.8,4.6,3],yaw:Math.PI,pitch:.04},
     {label:"Terrace / gazebo",position:[4.8,7.3,3],yaw:-.25,pitch:.20},
-    {label:"Terrace / BBQ",position:[9.2,2.7,3],yaw:Math.atan2(-.15,-1.05),pitch:.52});
+    {label:"Terrace / BBQ",position:[8.65,1.25,3],yaw:Math.atan2(-.05,-.78),pitch:.45});
   places.forEach((p,i)=>{const option=document.createElement("option");option.value=String(i);option.textContent=p.label;$("go-to").append(option);});
   for(const level of metadata.layout.levels)for(const op of level.openings){
     if(op.type!=="window")continue;

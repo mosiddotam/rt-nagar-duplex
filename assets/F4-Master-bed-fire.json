@@ -17,5 +17,6 @@
   "raw_rgbm_range": 32,
   "max_denoised_linear_radiance": 0.0,
   "denoised": "Blender compositor OpenImageDenoise HDR; matching albedo/world-normal guides",
-  "denoise_seconds": 0.72
+  "denoise_seconds": 0.72,
+  "physical_fingerprint": "314b680da02e4d48a3e80efd0d9648f51ad90a01a7fe158c4f6fada3a584ca61"
 }

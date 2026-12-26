@@ -281,7 +281,35 @@
       ]
     },
     {
-      "id": "F5 door2",
+      "id": "F5 door0",
+      "kind": "door",
+      "pivot": [
+        10.75,
+        5.425,
+        3.0
+      ],
+      "angle": 1.5707963267948966,
+      "closed_vector": [
+        0,
+        -1
+      ],
+      "width": 1.0,
+      "rect": [
+        10.728,
+        4.47,
+        10.772,
+        5.430000000000001
+      ],
+      "floor": "F5",
+      "locked": false,
+      "position": [
+        10.75,
+        5.425000190734863,
+        3.0
+      ]
+    },
+    {
+      "id": "F5 door1",
       "kind": "door",
       "pivot": [
         12.59,
@@ -309,7 +337,7 @@
       ]
     },
     {
-      "id": "F5 door3",
+      "id": "F5 door2",
       "kind": "door",
       "pivot": [
         10.925,
@@ -337,35 +365,7 @@
       ]
     },
     {
-      "id": "F5 door4",
-      "kind": "door",
-      "pivot": [
-        11.125,
-        5.98,
-        3.0
-      ],
-      "angle": -1.5707963267948966,
-      "closed_vector": [
-        1,
-        0
-      ],
-      "width": 0.9000000000000004,
-      "rect": [
-        11.12,
-        5.958,
-        11.98,
-        6.002000000000001
-      ],
-      "floor": "F5",
-      "locked": false,
-      "position": [
-        11.125,
-        5.980000019073486,
-        3.0
-      ]
-    },
-    {
-      "id": "F5 slider5",
+      "id": "F5 slider3",
       "kind": "slider",
       "pivot": [
         8.75,
@@ -1496,17 +1496,17 @@
         0,
         0
       ],
-      "angle": -1.5707963267948966,
+      "angle": 1.5707963267948966,
       "pivot": [
-        8.39,
-        1.94,
-        4.05
+        7.94,
+        0.14,
+        4.33
       ],
       "rect": [
-        8.39,
-        1.28,
-        9.71,
-        1.94
+        7.94,
+        0.14,
+        9.26,
+        0.8
       ],
       "z0": 4.05,
       "z1": 4.33,
@@ -1514,9 +1514,9 @@
       "locked": false,
       "reach_m": 0.7,
       "position": [
-        8.390000343322754,
-        1.940000057220459,
-        4.050000190734863
+        7.940000057220459,
+        0.14000001549720764,
+        4.329999923706055
       ]
     },
     {
@@ -1529,8 +1529,8 @@
         0.48000001907348633
       ],
       "delta": [
-        0.256160529613412,
-        0.48670502675457983,
+        0.25616052746772766,
+        0.4867050349712372,
         0.0
       ],
       "rect": [
@@ -1554,28 +1554,28 @@
       "kind": "drawer",
       "subtype": "chair",
       "pivot": [
-        7.400000095367432,
-        1.9500000476837158,
+        8.300000190734863,
+        1.0,
         0.48000001907348633
       ],
       "delta": [
-        -0.55,
-        0.0,
+        -0.25616052746772766,
+        -0.4867050349712372,
         0.0
       ],
       "rect": [
-        7.15500020980835,
-        1.7250001430511475,
-        7.619999885559082,
-        2.174999952316284
+        8.074999809265137,
+        0.7549999952316284,
+        8.52500057220459,
+        1.2200000286102295
       ],
       "z0": 0,
       "z1": 1,
       "floor": "F4",
       "locked": false,
       "position": [
-        7.400000095367432,
-        1.9500000476837158,
+        8.300000190734863,
+        1.0,
         0.48000001907348633
       ]
     },
@@ -1584,72 +1584,12 @@
       "kind": "drawer",
       "subtype": "chair",
       "pivot": [
-        8.300000190734863,
-        2.9000000953674316,
-        0.48000001907348633
-      ],
-      "delta": [
-        -0.256160529613412,
-        0.48670502675457983,
-        0.0
-      ],
-      "rect": [
-        8.074999809265137,
-        2.680000066757202,
-        8.52500057220459,
-        3.1449999809265137
-      ],
-      "z0": 0,
-      "z1": 1,
-      "floor": "F4",
-      "locked": false,
-      "position": [
-        8.300000190734863,
-        2.9000000953674316,
-        0.48000001907348633
-      ]
-    },
-    {
-      "id": "Dining chair 4",
-      "kind": "drawer",
-      "subtype": "chair",
-      "pivot": [
-        9.300000190734863,
-        1.0,
-        0.48000001907348633
-      ],
-      "delta": [
-        0.256160529613412,
-        -0.48670502675457983,
-        0.0
-      ],
-      "rect": [
-        9.074999809265137,
-        0.7549999952316284,
-        9.52500057220459,
-        1.2200000286102295
-      ],
-      "z0": 0,
-      "z1": 1,
-      "floor": "F4",
-      "locked": false,
-      "position": [
-        9.300000190734863,
-        1.0,
-        0.48000001907348633
-      ]
-    },
-    {
-      "id": "Dining chair 5",
-      "kind": "drawer",
-      "subtype": "chair",
-      "pivot": [
         10.199999809265137,
         1.9500000476837158,
         0.48000001907348633
       ],
       "delta": [
-        0.55,
+        0.550000011920929,
         0.0,
         0.0
       ],
@@ -1670,24 +1610,24 @@
       ]
     },
     {
-      "id": "Dining chair 6",
+      "id": "Dining chair 4",
       "kind": "drawer",
       "subtype": "chair",
       "pivot": [
         8.300000190734863,
-        1.0,
+        2.9000000953674316,
         0.48000001907348633
       ],
       "delta": [
-        -0.256160529613412,
-        -0.48670502675457983,
+        -0.25616052746772766,
+        0.4867050349712372,
         0.0
       ],
       "rect": [
         8.074999809265137,
-        0.7549999952316284,
+        2.680000066757202,
         8.52500057220459,
-        1.2200000286102295
+        3.1449999809265137
       ],
       "z0": 0,
       "z1": 1,
@@ -1695,7 +1635,67 @@
       "locked": false,
       "position": [
         8.300000190734863,
+        2.9000000953674316,
+        0.48000001907348633
+      ]
+    },
+    {
+      "id": "Dining chair 5",
+      "kind": "drawer",
+      "subtype": "chair",
+      "pivot": [
+        9.300000190734863,
         1.0,
+        0.48000001907348633
+      ],
+      "delta": [
+        0.25616052746772766,
+        -0.4867050349712372,
+        0.0
+      ],
+      "rect": [
+        9.074999809265137,
+        0.7549999952316284,
+        9.52500057220459,
+        1.2200000286102295
+      ],
+      "z0": 0,
+      "z1": 1,
+      "floor": "F4",
+      "locked": false,
+      "position": [
+        9.300000190734863,
+        1.0,
+        0.48000001907348633
+      ]
+    },
+    {
+      "id": "Dining chair 6",
+      "kind": "drawer",
+      "subtype": "chair",
+      "pivot": [
+        7.400000095367432,
+        1.9500000476837158,
+        0.48000001907348633
+      ],
+      "delta": [
+        -0.550000011920929,
+        0.0,
+        0.0
+      ],
+      "rect": [
+        7.15500020980835,
+        1.7250001430511475,
+        7.619999885559082,
+        2.174999952316284
+      ],
+      "z0": 0,
+      "z1": 1,
+      "floor": "F4",
+      "locked": false,
+      "position": [
+        7.400000095367432,
+        1.9500000476837158,
         0.48000001907348633
       ]
     },
@@ -2758,282 +2758,62 @@
       "z1": 2.0
     },
     {
-      "name": "F5 wall0",
+      "name": "F5 header0",
       "rect": [
-        16.55,
-        0.0,
-        16.75,
-        1.200000000000001
-      ],
-      "z0": 3.02,
-      "z1": 5.76
-    },
-    {
-      "name": "F5 wall1",
-      "rect": [
-        16.55,
-        10.1,
-        16.75,
-        10.65
-      ],
-      "z0": 3.02,
-      "z1": 5.76
-    },
-    {
-      "name": "F5 wall2",
-      "rect": [
-        16.55,
-        2.5,
-        16.75,
-        8.4
-      ],
-      "z0": 3.02,
-      "z1": 5.76
-    },
-    {
-      "name": "F5 wall3",
-      "rect": [
-        14.4,
-        10.450000000000001,
-        16.55,
-        10.65
-      ],
-      "z0": 3.02,
-      "z1": 5.76
-    },
-    {
-      "name": "F5 wall4",
-      "rect": [
-        12.73,
-        5.680000000000001,
-        16.55,
-        6.08
-      ],
-      "z0": 3.02,
-      "z1": 5.76
-    },
-    {
-      "name": "F5 wall5",
-      "rect": [
-        12.73,
-        0.0,
-        16.55,
-        0.20000000000000107
-      ],
-      "z0": 3.02,
-      "z1": 5.76
-    },
-    {
-      "name": "F5 wall6",
-      "rect": [
-        12.65,
-        10.450000000000001,
-        13.0,
-        10.65
-      ],
-      "z0": 3.02,
-      "z1": 5.76
-    },
-    {
-      "name": "F5 wall7",
-      "rect": [
-        12.65,
-        5.62,
-        12.73,
-        6.08
-      ],
-      "z0": 3.02,
-      "z1": 5.76
-    },
-    {
-      "name": "F5 wall8",
-      "rect": [
-        12.530000000000001,
-        0.0,
-        12.73,
-        4.720000000000001
-      ],
-      "z0": 3.02,
-      "z1": 5.76
-    },
-    {
-      "name": "F5 wall9",
-      "rect": [
-        12.530000000000001,
-        7.1000000000000005,
-        12.65,
-        10.65
-      ],
-      "z0": 3.02,
-      "z1": 5.76
-    },
-    {
-      "name": "F5 wall10",
-      "rect": [
-        12.530000000000001,
-        5.62,
-        12.65,
-        6.2
-      ],
-      "z0": 3.02,
-      "z1": 5.76
-    },
-    {
-      "name": "F5 wall11",
-      "rect": [
-        12.1,
-        10.450000000000001,
-        12.530000000000001,
-        10.65
-      ],
-      "z0": 3.02,
-      "z1": 5.76
-    },
-    {
-      "name": "F5 wall12",
-      "rect": [
-        12.0,
-        5.880000000000001,
-        12.530000000000001,
-        6.08
-      ],
-      "z0": 3.02,
-      "z1": 5.76
-    },
-    {
-      "name": "F5 wall13",
-      "rect": [
-        11.8,
-        7.43,
-        12.530000000000001,
-        7.550000000000001
-      ],
-      "z0": 3.02,
-      "z1": 5.76
-    },
-    {
-      "name": "F5 wall14",
-      "rect": [
+        10.65,
+        4.45,
         10.85,
-        4.48,
-        12.530000000000001,
-        4.680000000000001
+        5.45
       ],
-      "z0": 3.02,
-      "z1": 5.76
+      "z0": 5.25,
+      "z1": 5.779999999999999
     },
     {
-      "name": "F5 wall15",
+      "name": "F5 header1",
       "rect": [
-        10.85,
-        5.880000000000001,
-        11.1,
-        6.08
+        12.53,
+        6.2,
+        12.65,
+        7.1
       ],
-      "z0": 3.02,
-      "z1": 5.76
+      "z0": 5.25,
+      "z1": 5.779999999999999
     },
     {
-      "name": "F5 wall16",
+      "name": "F5 header2",
       "rect": [
-        10.77,
-        10.450000000000001,
-        11.0,
-        10.65
-      ],
-      "z0": 3.02,
-      "z1": 5.76
-    },
-    {
-      "name": "F5 wall17",
-      "rect": [
-        10.77,
-        7.43,
         10.9,
-        7.550000000000001
+        7.43,
+        11.8,
+        7.55
       ],
-      "z0": 3.02,
-      "z1": 5.76
+      "z0": 5.25,
+      "z1": 5.779999999999999
     },
     {
-      "name": "F5 wall18",
+      "name": "F5 header3",
       "rect": [
-        10.77,
-        4.48,
-        10.85,
-        6.08
-      ],
-      "z0": 3.02,
-      "z1": 5.76
-    },
-    {
-      "name": "F5 wall19",
-      "rect": [
-        10.65,
-        4.48,
-        10.77,
-        6.12
-      ],
-      "z0": 3.02,
-      "z1": 5.76
-    },
-    {
-      "name": "F5 wall20",
-      "rect": [
-        10.65,
-        7.050000000000001,
-        10.77,
-        10.65
-      ],
-      "z0": 3.02,
-      "z1": 5.76
-    },
-    {
-      "name": "F5 wall21",
-      "rect": [
-        10.55,
-        5.880000000000001,
-        10.65,
-        6.08
-      ],
-      "z0": 3.02,
-      "z1": 5.76
-    },
-    {
-      "name": "F5 wall22",
-      "rect": [
-        8.08,
-        10.450000000000001,
-        10.65,
-        10.65
-      ],
-      "z0": 3.02,
-      "z1": 5.76
-    },
-    {
-      "name": "F5 wall23",
-      "rect": [
-        8.08,
-        5.880000000000001,
         8.15,
+        5.88,
+        10.55,
         6.08
       ],
-      "z0": 3.02,
-      "z1": 5.76
+      "z0": 5.25,
+      "z1": 5.779999999999999
     },
     {
-      "name": "F5 wall24",
+      "name": "F5 header4",
       "rect": [
-        7.880000000000001,
-        5.880000000000001,
-        8.08,
-        10.65
+        16.55,
+        8.4,
+        16.75,
+        10.1
       ],
-      "z0": 3.02,
-      "z1": 5.76
+      "z0": 5.2,
+      "z1": 5.779999999999999
     },
     {
-      "name": "F5 sill6",
+      "name": "F5 sill4",
       "rect": [
         16.55,
         8.4,
@@ -3044,7 +2824,18 @@
       "z1": 3.9
     },
     {
-      "name": "F5 sill7",
+      "name": "F5 header5",
+      "rect": [
+        13.0,
+        10.45,
+        14.4,
+        10.65
+      ],
+      "z0": 5.2,
+      "z1": 5.779999999999999
+    },
+    {
+      "name": "F5 sill5",
       "rect": [
         13.0,
         10.45,
@@ -3055,7 +2846,18 @@
       "z1": 3.9
     },
     {
-      "name": "F5 sill8",
+      "name": "F5 header6",
+      "rect": [
+        11.0,
+        10.45,
+        12.1,
+        10.65
+      ],
+      "z0": 5.2,
+      "z1": 5.779999999999999
+    },
+    {
+      "name": "F5 sill6",
       "rect": [
         11.0,
         10.45,
@@ -3066,7 +2868,18 @@
       "z1": 4.5
     },
     {
-      "name": "F5 sill9",
+      "name": "F5 header7",
+      "rect": [
+        16.55,
+        1.2,
+        16.75,
+        2.5
+      ],
+      "z0": 5.2,
+      "z1": 5.779999999999999
+    },
+    {
+      "name": "F5 sill7",
       "rect": [
         16.55,
         1.2,
@@ -3075,6 +2888,226 @@
       ],
       "z0": 3.0,
       "z1": 4.2
+    },
+    {
+      "name": "F5 wall0",
+      "rect": [
+        10.65,
+        0,
+        16.75,
+        0.2
+      ],
+      "z0": 2.99,
+      "z1": 5.779999999999999
+    },
+    {
+      "name": "F5 wall1",
+      "rect": [
+        10.65,
+        0.2,
+        10.85,
+        4.45
+      ],
+      "z0": 2.99,
+      "z1": 5.779999999999999
+    },
+    {
+      "name": "F5 wall2",
+      "rect": [
+        16.55,
+        0.2,
+        16.75,
+        1.2
+      ],
+      "z0": 2.99,
+      "z1": 5.779999999999999
+    },
+    {
+      "name": "F5 wall3",
+      "rect": [
+        16.55,
+        2.5,
+        16.75,
+        5.68
+      ],
+      "z0": 2.99,
+      "z1": 5.779999999999999
+    },
+    {
+      "name": "F5 wall4",
+      "rect": [
+        10.65,
+        5.45,
+        10.85,
+        5.68
+      ],
+      "z0": 2.99,
+      "z1": 5.779999999999999
+    },
+    {
+      "name": "F5 wall5",
+      "rect": [
+        10.65,
+        5.68,
+        16.75,
+        5.88
+      ],
+      "z0": 2.99,
+      "z1": 5.779999999999999
+    },
+    {
+      "name": "F5 wall6",
+      "rect": [
+        7.88,
+        5.88,
+        8.15,
+        6.08
+      ],
+      "z0": 2.99,
+      "z1": 5.779999999999999
+    },
+    {
+      "name": "F5 wall7",
+      "rect": [
+        10.55,
+        5.88,
+        16.75,
+        6.08
+      ],
+      "z0": 2.99,
+      "z1": 5.779999999999999
+    },
+    {
+      "name": "F5 wall8",
+      "rect": [
+        7.88,
+        6.08,
+        8.08,
+        10.45
+      ],
+      "z0": 2.99,
+      "z1": 5.779999999999999
+    },
+    {
+      "name": "F5 wall9",
+      "rect": [
+        12.53,
+        6.08,
+        12.65,
+        6.2
+      ],
+      "z0": 2.99,
+      "z1": 5.779999999999999
+    },
+    {
+      "name": "F5 wall10",
+      "rect": [
+        16.55,
+        6.08,
+        16.75,
+        8.4
+      ],
+      "z0": 2.99,
+      "z1": 5.779999999999999
+    },
+    {
+      "name": "F5 wall11",
+      "rect": [
+        12.53,
+        7.1,
+        12.65,
+        7.43
+      ],
+      "z0": 2.99,
+      "z1": 5.779999999999999
+    },
+    {
+      "name": "F5 wall12",
+      "rect": [
+        10.65,
+        7.43,
+        10.9,
+        7.55
+      ],
+      "z0": 2.99,
+      "z1": 5.779999999999999
+    },
+    {
+      "name": "F5 wall13",
+      "rect": [
+        11.8,
+        7.43,
+        12.65,
+        7.55
+      ],
+      "z0": 2.99,
+      "z1": 5.779999999999999
+    },
+    {
+      "name": "F5 wall14",
+      "rect": [
+        10.65,
+        7.55,
+        10.77,
+        10.45
+      ],
+      "z0": 2.99,
+      "z1": 5.779999999999999
+    },
+    {
+      "name": "F5 wall15",
+      "rect": [
+        12.53,
+        7.55,
+        12.65,
+        10.45
+      ],
+      "z0": 2.99,
+      "z1": 5.779999999999999
+    },
+    {
+      "name": "F5 wall16",
+      "rect": [
+        16.55,
+        10.1,
+        16.75,
+        10.45
+      ],
+      "z0": 2.99,
+      "z1": 5.779999999999999
+    },
+    {
+      "name": "F5 wall17",
+      "rect": [
+        7.88,
+        10.45,
+        11.0,
+        10.65
+      ],
+      "z0": 2.99,
+      "z1": 5.779999999999999
+    },
+    {
+      "name": "F5 wall18",
+      "rect": [
+        12.1,
+        10.45,
+        13.0,
+        10.65
+      ],
+      "z0": 2.99,
+      "z1": 5.779999999999999
+    },
+    {
+      "name": "F5 wall19",
+      "rect": [
+        14.4,
+        10.45,
+        16.75,
+        10.65
+      ],
+      "z0": 2.99,
+      "z1": 5.779999999999999
     },
     {
       "name": "F5 bed0",
@@ -3121,22 +3154,22 @@
       "z1": 3.9
     },
     {
-      "name": "F5 tv5",
+      "name": "F5 shoe_cabinet5",
       "rect": [
-        13.1,
+        12.2,
         0.2,
-        16.1,
+        15.2,
         0.65
       ],
       "z0": 3.0,
-      "z1": 3.9
+      "z1": 3.45
     },
     {
       "name": "F5 sofa6",
       "rect": [
-        13.67,
+        12.6,
         4.5,
-        15.87,
+        14.8,
         5.4
       ],
       "z0": 3.0,
@@ -3145,9 +3178,9 @@
     {
       "name": "F5 armchair7",
       "rect": [
-        13.7,
+        12.7,
         3.15,
-        14.5,
+        13.5,
         3.95
       ],
       "z0": 3.0,
@@ -3156,9 +3189,9 @@
     {
       "name": "F5 armchair8",
       "rect": [
-        14.9,
+        13.9,
         3.15,
-        15.7,
+        14.7,
         3.95
       ],
       "z0": 3.0,
@@ -3387,10 +3420,10 @@
     {
       "name": "BBQ built-in base",
       "rect": [
-        8.2,
-        1.2,
-        11.1,
-        2.05
+        7.75,
+        0.06,
+        10.65,
+        0.91
       ],
       "z0": 3,
       "z1": 3.9
@@ -3452,7 +3485,7 @@
     }
   ],
   "layout": {
-    "revision": "G / duplex only / frozen script source",
+    "revision": "H / canonical floor-5 update / concept only",
     "axes": "metres; x east, y north; F4 floor=0, F5 floor=3",
     "walkthrough_door_overrides": [
       {
@@ -4973,7 +5006,7 @@
       },
       {
         "id": "F5",
-        "name": "Floor 5 - L-shaped bedroom theater bathroom and terrace",
+        "name": "Floor 5 - bedroom theater and open arrival landing",
         "elevation": 3.0,
         "height": 3.0,
         "footprint": [
@@ -4984,22 +5017,16 @@
             10.65
           ],
           [
-            12.53,
-            0.0,
-            16.75,
-            5.88
-          ],
-          [
             10.65,
-            4.48,
-            12.65,
-            5.88
+            0,
+            16.75,
+            6.08
           ]
         ],
         "finish": "wood",
         "walls": [
           [
-            12.53,
+            10.85,
             5.68,
             16.55,
             6.08
@@ -5007,18 +5034,12 @@
           [
             10.65,
             5.88,
-            12.53,
+            10.85,
             6.08
           ],
           [
-            12.53,
-            4.48,
-            12.73,
-            5.88
-          ],
-          [
             10.65,
-            6.0,
+            7.43,
             10.77,
             10.45
           ],
@@ -5037,22 +5058,16 @@
         ],
         "openings": [
           {
-            "type": "opening",
-            "at": [
-              12.53,
-              4.72,
-              12.73,
-              5.62
-            ]
-          },
-          {
-            "type": "opening",
+            "type": "door",
             "at": [
               10.65,
-              6.12,
-              10.77,
-              7.05
-            ]
+              4.45,
+              10.85,
+              5.45
+            ],
+            "hinge": "N",
+            "opens": "E",
+            "label": "Theater terrace entrance"
           },
           {
             "type": "door",
@@ -5075,17 +5090,6 @@
             ],
             "hinge": "W",
             "opens": "N"
-          },
-          {
-            "type": "door",
-            "at": [
-              11.1,
-              5.88,
-              12.0,
-              6.08
-            ],
-            "hinge": "W",
-            "opens": "S"
           },
           {
             "type": "sliding",
@@ -5171,59 +5175,41 @@
             ]
           },
           {
-            "name": "Upper hall",
-            "rect": [
-              10.77,
-              6.08,
-              12.53,
-              7.43
-            ],
-            "use": "hall",
-            "label_at": [
-              11.65,
-              6.65
-            ]
-          },
-          {
-            "name": "Arrival landing",
-            "rect": [
-              8.08,
-              6.08,
-              10.65,
-              7.15
-            ],
-            "use": "hall",
-            "label_at": [
-              9.35,
-              6.55
-            ]
-          },
-          {
-            "name": "Theater entry",
-            "rect": [
-              10.85,
-              4.68,
-              12.53,
-              5.68
-            ],
-            "use": "hall",
-            "label_at": [
-              11.8,
-              4.93
-            ]
-          },
-          {
             "name": "Home theater",
             "rect": [
-              12.73,
+              10.85,
               0.2,
               16.55,
               5.68
             ],
             "use": "other",
             "label_at": [
-              14.6,
+              13.7,
               1.55
+            ],
+            "access": "outside"
+          },
+          {
+            "name": "Arrival landing",
+            "rect": [
+              8.08,
+              6.08,
+              12.53,
+              7.43
+            ],
+            "cutouts": [
+              [
+                8.08,
+                7.15,
+                10.65,
+                7.43
+              ]
+            ],
+            "use": "hall",
+            "finish": "wood",
+            "label_at": [
+              11.65,
+              6.65
             ]
           }
         ],
@@ -5276,21 +5262,23 @@
             ]
           },
           {
-            "type": "tv",
+            "type": "shoe_cabinet",
             "rect": [
-              13.1,
+              12.2,
               0.2,
-              16.1,
+              15.2,
               0.65
             ],
-            "back": "S"
+            "back": "S",
+            "name": "Media console",
+            "height": 0.45
           },
           {
             "type": "sofa",
             "rect": [
-              13.67,
+              12.6,
               4.5,
-              15.87,
+              14.8,
               5.4
             ],
             "back": "N"
@@ -5298,9 +5286,9 @@
           {
             "type": "armchair",
             "rect": [
-              13.7,
+              12.7,
               3.15,
-              14.5,
+              13.5,
               3.95
             ],
             "back": "N"
@@ -5308,9 +5296,9 @@
           {
             "type": "armchair",
             "rect": [
-              14.9,
+              13.9,
               3.15,
-              15.7,
+              14.7,
               3.95
             ],
             "back": "N"
@@ -5318,264 +5306,140 @@
         ],
         "all_walls": [
           [
-            16.55,
-            0.0,
+            10.65,
+            0,
             16.75,
-            1.200000000000001
+            0.2
+          ],
+          [
+            10.65,
+            0.2,
+            10.85,
+            4.45
           ],
           [
             16.55,
-            10.1,
+            0.2,
             16.75,
-            10.65
+            1.2
           ],
           [
             16.55,
             2.5,
             16.75,
-            8.4
+            5.68
           ],
           [
-            14.4,
-            10.450000000000001,
-            16.55,
-            10.65
-          ],
-          [
-            12.73,
-            5.680000000000001,
-            16.55,
-            6.08
-          ],
-          [
-            12.73,
-            0.0,
-            16.55,
-            0.20000000000000107
-          ],
-          [
-            12.65,
-            10.450000000000001,
-            13.0,
-            10.65
-          ],
-          [
-            12.65,
-            5.62,
-            12.73,
-            6.08
-          ],
-          [
-            12.530000000000001,
-            0.0,
-            12.73,
-            4.720000000000001
-          ],
-          [
-            12.530000000000001,
-            7.1000000000000005,
-            12.65,
-            10.65
-          ],
-          [
-            12.530000000000001,
-            5.62,
-            12.65,
-            6.2
-          ],
-          [
-            12.1,
-            10.450000000000001,
-            12.530000000000001,
-            10.65
-          ],
-          [
-            12.0,
-            5.880000000000001,
-            12.530000000000001,
-            6.08
-          ],
-          [
-            11.8,
-            7.43,
-            12.530000000000001,
-            7.550000000000001
-          ],
-          [
+            10.65,
+            5.45,
             10.85,
-            4.48,
-            12.530000000000001,
-            4.680000000000001
-          ],
-          [
-            10.85,
-            5.880000000000001,
-            11.1,
-            6.08
-          ],
-          [
-            10.77,
-            10.450000000000001,
-            11.0,
-            10.65
-          ],
-          [
-            10.77,
-            7.43,
-            10.9,
-            7.550000000000001
-          ],
-          [
-            10.77,
-            4.48,
-            10.85,
-            6.08
+            5.68
           ],
           [
             10.65,
-            4.48,
-            10.77,
-            6.12
+            5.68,
+            16.75,
+            5.88
           ],
           [
-            10.65,
-            7.050000000000001,
-            10.77,
-            10.65
-          ],
-          [
-            10.55,
-            5.880000000000001,
-            10.65,
-            6.08
-          ],
-          [
-            8.08,
-            10.450000000000001,
-            10.65,
-            10.65
-          ],
-          [
-            8.08,
-            5.880000000000001,
+            7.88,
+            5.88,
             8.15,
             6.08
           ],
           [
-            7.880000000000001,
-            5.880000000000001,
+            10.55,
+            5.88,
+            16.75,
+            6.08
+          ],
+          [
+            7.88,
+            6.08,
             8.08,
+            10.45
+          ],
+          [
+            12.53,
+            6.08,
+            12.65,
+            6.2
+          ],
+          [
+            16.55,
+            6.08,
+            16.75,
+            8.4
+          ],
+          [
+            12.53,
+            7.1,
+            12.65,
+            7.43
+          ],
+          [
+            10.65,
+            7.43,
+            10.9,
+            7.55
+          ],
+          [
+            11.8,
+            7.43,
+            12.65,
+            7.55
+          ],
+          [
+            10.65,
+            7.55,
+            10.77,
+            10.45
+          ],
+          [
+            12.53,
+            7.55,
+            12.65,
+            10.45
+          ],
+          [
+            16.55,
+            10.1,
+            16.75,
+            10.45
+          ],
+          [
+            7.88,
+            10.45,
+            11.0,
+            10.65
+          ],
+          [
+            12.1,
+            10.45,
+            13.0,
+            10.65
+          ],
+          [
+            14.4,
+            10.45,
+            16.75,
             10.65
           ]
-        ],
-        "furniture_before_audit": [
-          {
-            "type": "bed",
-            "rect": [
-              13.6,
-              8.15,
-              15.2,
-              10.15
-            ],
-            "back": "N"
-          },
-          {
-            "type": "wardrobe",
-            "rect": [
-              15.95,
-              6.95,
-              16.55,
-              8.3
-            ],
-            "back": "E"
-          },
-          {
-            "type": "wc",
-            "at": [
-              12.15,
-              10.45
-            ],
-            "back": "N"
-          },
-          {
-            "type": "basin",
-            "rect": [
-              11.93,
-              8.1,
-              12.53,
-              8.55
-            ],
-            "back": "E"
-          },
-          {
-            "type": "shower",
-            "rect": [
-              10.77,
-              9.45,
-              11.72,
-              10.45
-            ]
-          },
-          {
-            "type": "tv",
-            "rect": [
-              13.1,
-              0.2,
-              16.1,
-              0.65
-            ],
-            "back": "S"
-          },
-          {
-            "type": "sofa",
-            "rect": [
-              13.67,
-              4.5,
-              15.87,
-              5.4
-            ],
-            "back": "N"
-          },
-          {
-            "type": "armchair",
-            "rect": [
-              13.7,
-              3.15,
-              14.5,
-              3.95
-            ],
-            "back": "N"
-          },
-          {
-            "type": "armchair",
-            "rect": [
-              14.9,
-              3.15,
-              15.7,
-              3.95
-            ],
-            "back": "N"
-          }
         ]
       }
     ],
     "terrace": {
-      "revision": "G - east theater beneath bedroom / L-shaped upper home",
+      "revision": "H / enlarged east theater",
+      "source": "../../concepts/duplex-option-h/design.json",
       "regions_m": [
         [
-          0.0,
-          0.0,
-          12.53,
-          4.48
-        ],
-        [
-          0.0,
-          4.48,
+          0,
+          0,
           10.65,
           5.88
         ],
         [
-          0.0,
+          0,
           5.88,
           7.88,
           10.65
@@ -5613,17 +5477,25 @@
         10.5,
         10.4
       ],
-      "gross_area_m2": 108.63199999999999,
-      "gross_area_sq_ft": 1169.31,
-      "change_from_revision_F_m2": -6.6,
+      "gross_area_m2": 100.2096,
+      "gross_area_sq_ft": 1078.65,
       "exposed_core_roof_terrace_m2": 0.0,
       "north_pocket": "Solid terrace/edge room floor above F4 north balcony; balcony stays covered and side-open.",
       "east_utility_pocket": "Solid theater floor above F4 east utility; not outdoor terrace.",
       "F4_pockets": "Covered and side-open, access retained; changed shade and ventilation.",
       "limitations": "Concept only. Slab/load/support, drainage, waterproofing, egress and local approvals unverified.",
+      "amenity_checks": {
+        "main_feature_regions_nonoverlapping": true,
+        "on_existing_deck": true,
+        "gazebo_roof_covered_m2": 14.560000000000002,
+        "firepit_canopy_gap_m": 1.3999999999999995,
+        "not_a_fire_or_structural_compliance_check": true,
+        "grill_is_unlit": true,
+        "firepit_is_visual_effect": true
+      },
       "amenities": {
-        "revision": "G furnished terrace / modern west facade / authorized full film",
-        "gross_deck_m2": 108.632,
+        "revision": "H / BBQ at the south fence",
+        "gross_deck_m2": 100.2096,
         "gazebo": {
           "posts_rect": [
             1.2,
@@ -5696,16 +5568,16 @@
         },
         "bbq": {
           "counter_rect": [
-            8.2,
-            1.2,
-            11.1,
-            2.05
+            7.75,
+            0.06,
+            10.65,
+            0.91
           ],
           "grill_rect": [
-            8.4,
-            1.35,
-            9.7,
-            1.95
+            7.95,
+            0.21,
+            9.25,
+            0.81
           ],
           "worktop_height_m": 0.98,
           "lit": false,
@@ -5713,19 +5585,11 @@
         },
         "limitations": "Lit fire beneath 2.5m canopy near cushions is visualization only, not a safe-use or construction proposal. Fire, smoke, heat, canopy materials and all separations require professional review. BBQ stays unlit."
       },
-      "amenity_checks": {
-        "main_feature_regions_nonoverlapping": true,
-        "on_existing_deck": true,
-        "gazebo_roof_covered_m2": 14.560000000000002,
-        "firepit_canopy_gap_m": 1.3999999999999995,
-        "grill_and_firepit_unlit": true,
-        "not_a_fire_or_structural_compliance_check": true
-      },
-      "amenities_sha256": "e0d81bf0eab34e6d08b710b7b793f09323004d7203a0b2339c15caf5ff16a47c"
+      "source_sha256": "7917e2f539fd595d769f050f9e8b0b70c5f3e839f8c576c0d22be84880a9a525"
     },
     "amenities": {
-      "revision": "G furnished terrace / modern west facade / authorized full film",
-      "gross_deck_m2": 108.632,
+      "revision": "H / BBQ at the south fence",
+      "gross_deck_m2": 100.2096,
       "gazebo": {
         "posts_rect": [
           1.2,
@@ -5798,16 +5662,16 @@
       },
       "bbq": {
         "counter_rect": [
-          8.2,
-          1.2,
-          11.1,
-          2.05
+          7.75,
+          0.06,
+          10.65,
+          0.91
         ],
         "grill_rect": [
-          8.4,
-          1.35,
-          9.7,
-          1.95
+          7.95,
+          0.21,
+          9.25,
+          0.81
         ],
         "worktop_height_m": 0.98,
         "lit": false,
@@ -5908,7 +5772,49 @@
         "floor": "tilefloor"
       }
     },
-    "limits": "Concept only. No surveyed, structural, code, fire, accessibility or lift approval. Shared core is a closed non-walkable boundary."
+    "source_hashes": {
+      "visualizations\\dream-house-whole-building\\visualization-model.json": "0534ddc5983dabe1f42ea4bb88784be4d2a48f5b342945fdcc3caf656b57df1c",
+      "concepts\\duplex-option-a\\design.json": "07e0f577702687d8777a45eb601206a570ba599169feb9c8db917b0c28d626e9",
+      "concepts\\duplex-option-a\\plans\\floor-4-concept.png": "1a3138fa8fcd6be8fa61a97c4f1e281b89bedf61ac9add9e97f0fedb8793963e",
+      "concepts\\duplex-option-a\\plans\\floor-5-concept.png": "20bda5697832bbe5176bed6927d350bce90de9437749890988db9ac5f1ec895a",
+      "visualizations\\dream-house-whole-building\\renders\\rt-nagar-whole-building.blend": "69b96fb721be22fd3eb16fcb35d05b7342b389ec5b07711004dc1dc3afe24541",
+      "concepts\\duplex-option-h\\design.json": "7917e2f539fd595d769f050f9e8b0b70c5f3e839f8c576c0d22be84880a9a525"
+    },
+    "limits": "Concept only. No surveyed, structural, code, fire, accessibility or lift approval. Shared core is a closed non-walkable boundary. Original files are read-only. Revision H: slab support, waterproofing/drainage and BBQ heat/smoke against railing/glass require professional review. Revision H: slab support, waterproofing/drainage and BBQ heat/smoke against railing/glass require professional review.",
+    "audit_fixes": [
+      {
+        "issue": "F4 master wardrobe aisle .70m",
+        "fix": "Bed shifts west .10m; aisle .80m."
+      },
+      {
+        "issue": "F4 Bed3 wardrobe aisle .75m",
+        "fix": "Bed shifts west .05m; aisle .80m."
+      },
+      {
+        "issue": "F5 bedroom wardrobe aisle .75m",
+        "fix": "Bed shifts west .05m; aisle .80m."
+      },
+      {
+        "issue": "Swing looked south away from seating",
+        "fix": "User-directed north facing/back south, frame and sweep unchanged."
+      },
+      {
+        "issue": "Gazebo pit at original table would leave .10m to sofa",
+        "fix": "User-directed table removal; pit centre[3.9,7.3], sofa north .20m; .55m seating gap flagged, not an .80m through route."
+      },
+      {
+        "issue": "Kitchen generic solid consoles did not show sink/hob and would swallow drawer",
+        "fix": "Scripted hollow cabinet shell, explicit sink/faucet/hob and genuine drawer cavity."
+      },
+      {
+        "issue": "Centre-based master/bath thumbnails faced a wall/wardrobe",
+        "fix": "Eye-level room-specific cameras expose the bed and actual fixtures without moving rooms."
+      }
+    ],
+    "watertight_wall_floors": [
+      "F5"
+    ],
+    "sealed_rooms": []
   },
   "light_groups": [
     {
@@ -5929,7 +5835,362 @@
     }
   ],
   "eye_height_m": 1.62,
+  "source_sha256": "ba6d29a7be841686d5ff6b143bb31fe7484374a0138f752aff812093fd17ecc7",
   "pack_manifest": [
+    {
+      "id": "F5-Home-theater",
+      "floor": "F5",
+      "room": "Home theater",
+      "rect": [
+        10.85,
+        0.2,
+        16.55,
+        5.68
+      ],
+      "cutouts": [],
+      "elevation": 3.0,
+      "resolution": 2048,
+      "encoding": "RGBM",
+      "ranges": {
+        "day": 32,
+        "lower": 32,
+        "upper": 32,
+        "fire": 32
+      },
+      "irradiance": {
+        "day": [
+          0.13442373275756836,
+          0.1330576390028,
+          0.13107146322727203
+        ],
+        "lower": [
+          0.0007640178082510829,
+          0.0006184589583426714,
+          0.00046744002611376345
+        ],
+        "upper": [
+          0.1612183302640915,
+          0.14446550607681274,
+          0.12705165147781372
+        ],
+        "fire": [
+          5.088422039989382e-05,
+          3.924284828826785e-05,
+          2.977059739350807e-05
+        ]
+      },
+      "fingerprint": "376d62d2dd14e154d9528bb3fd1cd2916e8921cc544e204b31110dbf3d743b9e",
+      "surface_area_m2": 229.369,
+      "atlas_pixels_per_surface_m": 135.23,
+      "uv_hash": "eb1721d4f520422e319a8089f362b8d4c1ca8f8c46fe0d6d9f6d9e0a48eb7648",
+      "model_sha256": "aad8f13b4f33e9483843b0c15c573eb056326f2faac72b3eed9677baa0f70642",
+      "model": "./assets/compressed/F5-Home-theater.glb"
+    },
+    {
+      "id": "F5-Arrival-landing",
+      "floor": "F5",
+      "room": "Arrival landing",
+      "rect": [
+        8.08,
+        6.08,
+        12.53,
+        7.43
+      ],
+      "cutouts": [
+        [
+          8.08,
+          7.15,
+          10.65,
+          7.43
+        ]
+      ],
+      "elevation": 3.0,
+      "resolution": 1024,
+      "encoding": "RGBM",
+      "ranges": {
+        "day": 32,
+        "lower": 32,
+        "upper": 32,
+        "fire": 32
+      },
+      "irradiance": {
+        "day": [
+          0.15237213671207428,
+          0.1482968032360077,
+          0.14227785170078278
+        ],
+        "lower": [
+          0.007411386352032423,
+          0.005815941374748945,
+          0.004247172269970179
+        ],
+        "upper": [
+          0.2052299827337265,
+          0.19098153710365295,
+          0.17012794315814972
+        ],
+        "fire": [
+          0.00020927225705236197,
+          0.00013628242595586926,
+          8.853576582623646e-05
+        ]
+      },
+      "fingerprint": "229192d6b2d38573b55fbbb2609ec1f08deb6cdad23c8374df7a410b52e7b452",
+      "surface_area_m2": 42.148,
+      "atlas_pixels_per_surface_m": 157.73,
+      "uv_hash": "9c5239850832e555ac1239b681c9e6405f3b7f0b62b4e4f49476c6c69b7195fe",
+      "model_sha256": "e16df4773b067745b06a45d30b8802212ca2f09a1234f4c6d953f7bbb76c9534",
+      "model": "./assets/compressed/F5-Arrival-landing.glb"
+    },
+    {
+      "id": "F5-shell",
+      "floor": "F5",
+      "room": "Boundary and balconies",
+      "rect": [
+        0,
+        0,
+        16.75,
+        10.65
+      ],
+      "elevation": 3.0,
+      "transport_rect": [
+        8.08,
+        7.15,
+        10.65,
+        10.65
+      ],
+      "resolution": 1024,
+      "encoding": "RGBM",
+      "ranges": {
+        "day": 32,
+        "lower": 32,
+        "upper": 32,
+        "fire": 32
+      },
+      "irradiance": {
+        "day": [
+          0.16945727169513702,
+          0.1650717556476593,
+          0.15840783715248108
+        ],
+        "lower": [
+          0.039677586406469345,
+          0.0312365610152483,
+          0.024138672277331352
+        ],
+        "upper": [
+          0.1744442582130432,
+          0.16320212185382843,
+          0.1456044763326645
+        ],
+        "fire": [
+          0.00018890264618676156,
+          0.00013023955398239195,
+          8.693399286130443e-05
+        ]
+      },
+      "fingerprint": "7e6f5e1cd7e170a5f6a835e56c8b69a0e12f93ae57371270e42616747006e4da",
+      "surface_area_m2": 202.125,
+      "atlas_pixels_per_surface_m": 72.03,
+      "uv_hash": "1b7b30f39c7f83faebd29a2925e9882d02f8a6256742b6941dd1dda0aed69f3f",
+      "model_sha256": "6404f9cf9db701103247999a59e3d26b51775b5f2cb1b06043efcee14e8db665",
+      "model": "./assets/compressed/F5-shell.glb"
+    },
+    {
+      "id": "terrace",
+      "floor": "F5",
+      "room": "Terrace",
+      "rect": [
+        0,
+        0,
+        10.65,
+        10.65
+      ],
+      "elevation": 3,
+      "resolution": 2048,
+      "encoding": "RGBM",
+      "ranges": {
+        "day": 32,
+        "lower": 32,
+        "upper": 32,
+        "fire": 128
+      },
+      "irradiance": {
+        "day": [
+          0.8139839768409729,
+          0.8112837672233582,
+          0.8016673922538757
+        ],
+        "lower": [
+          0.006694648880511522,
+          0.0060687679797410965,
+          0.004523057956248522
+        ],
+        "upper": [
+          0.1372847557067871,
+          0.13471175730228424,
+          0.12712310254573822
+        ],
+        "fire": [
+          0.23255111277103424,
+          0.19598011672496796,
+          0.18034155666828156
+        ]
+      },
+      "fingerprint": "a966df4301eb8e5a27c271b9e984ce4a3c1d14ae581b6de3d03ddf569a8c2608",
+      "surface_area_m2": 554.341,
+      "atlas_pixels_per_surface_m": 86.98,
+      "uv_hash": "b3f921201fd9364b43b8765194850bfc65fa37900a0df05537d9a5d6e61e8134",
+      "model_sha256": "499bdaa088e2198f0fecaaed17cc31c8bc19e016c58fa9e01abd3c0172d3c620",
+      "model": "./assets/compressed/terrace.glb"
+    },
+    {
+      "id": "F5-Bathroom",
+      "floor": "F5",
+      "room": "Bathroom",
+      "rect": [
+        10.77,
+        7.55,
+        12.53,
+        10.45
+      ],
+      "cutouts": [],
+      "elevation": 3.0,
+      "resolution": 1024,
+      "encoding": "RGBM",
+      "ranges": {
+        "day": 32,
+        "lower": 32,
+        "upper": 32,
+        "fire": 32
+      },
+      "irradiance": {
+        "day": [
+          0.11001415550708771,
+          0.10893812775611877,
+          0.10744185745716095
+        ],
+        "lower": [
+          0.0004069057758897543,
+          0.0003419335698708892,
+          0.00024167625815607607
+        ],
+        "upper": [
+          0.19451583921909332,
+          0.1845710724592209,
+          0.16996502876281738
+        ],
+        "fire": [
+          7.487839411624009e-06,
+          5.9766221056634095e-06,
+          4.0725453800405376e-06
+        ]
+      },
+      "fingerprint": "119c2d4e27d27200baa0cf6f87c0b68511f9b4031d1e84e66694a56f45342f65",
+      "surface_area_m2": 64.845,
+      "atlas_pixels_per_surface_m": 127.16,
+      "uv_hash": "8f407f7f3317e875ba3e91fbe8bb5e5fee44ae8368b81ddd58563dfda5226a73",
+      "model_sha256": "439216220b9ac0ad8ef7c7e478e3f40c57f227ce9bf3af436739e87bb0bbbb07",
+      "model": "./assets/compressed/F5-Bathroom.glb"
+    },
+    {
+      "id": "F5-Upper-bedroom",
+      "floor": "F5",
+      "room": "Upper bedroom",
+      "rect": [
+        12.65,
+        6.08,
+        16.55,
+        10.45
+      ],
+      "cutouts": [],
+      "elevation": 3.0,
+      "resolution": 1024,
+      "encoding": "RGBM",
+      "ranges": {
+        "day": 32,
+        "lower": 32,
+        "upper": 64,
+        "fire": 32
+      },
+      "irradiance": {
+        "day": [
+          0.11322067677974701,
+          0.10432498902082443,
+          0.09872852265834808
+        ],
+        "lower": [
+          0.002734121633693576,
+          0.0022059744223952293,
+          0.0016718300757929683
+        ],
+        "upper": [
+          0.15681606531143188,
+          0.14543305337429047,
+          0.13332095742225647
+        ],
+        "fire": [
+          7.517001449741656e-06,
+          6.590858902200125e-06,
+          4.693507435149513e-06
+        ]
+      },
+      "fingerprint": "111e6b05fca820bb4ae27a729c63391cf9da1ca0dd1c6fc8605f7600ac6de53c",
+      "surface_area_m2": 204.302,
+      "atlas_pixels_per_surface_m": 71.64,
+      "uv_hash": "cae55172fc0a59e2bf804493ac5589dd0cf4460e0cd290e308ed69c42ca3458b",
+      "model_sha256": "98261a9957438109f970ddd779afeff6c4bde583538ba53662e93b4cab502be7",
+      "model": "./assets/compressed/F5-Upper-bedroom.glb"
+    },
+    {
+      "id": "F4-Landing",
+      "floor": "F4",
+      "room": "Landing",
+      "rect": [
+        8.3,
+        6.0,
+        10.5,
+        7.15
+      ],
+      "cutouts": [],
+      "elevation": 0.0,
+      "resolution": 1024,
+      "encoding": "RGBM",
+      "ranges": {
+        "day": 32,
+        "lower": 32,
+        "upper": 32,
+        "fire": 32
+      },
+      "irradiance": {
+        "day": [
+          0.08895983546972275,
+          0.09160668402910233,
+          0.0969282016158104
+        ],
+        "lower": [
+          0.47001761198043823,
+          0.42861565947532654,
+          0.3948897421360016
+        ],
+        "upper": [
+          0.03822088986635208,
+          0.03520442545413971,
+          0.03098851628601551
+        ],
+        "fire": [
+          0.00046969696995802224,
+          0.00036805603303946555,
+          0.0002640260790940374
+        ]
+      },
+      "fingerprint": "036871df99ba6bf80df2ede62321cca3fbdcad06388f42a7959e645a09a588e1",
+      "surface_area_m2": 5.486,
+      "atlas_pixels_per_surface_m": 437.19,
+      "uv_hash": "29bbf28054d5cec02f0fd68edfcaa2a96d47361cbf1991470f989607ea435dc6",
+      "model_sha256": "897463d7260c7cd3e25f1cec2e56e11f319b1561c15dcfda1e2437e9c79781e2",
+      "model": "./assets/compressed/F4-Landing.glb"
+    },
     {
       "id": "F4-Dining",
       "floor": "F4",
@@ -6363,54 +6624,6 @@
       "model_sha256": "938b282ab8ebd5d5de79058f3a46b3cbd7090610c719603b9d89c97ce5e21460"
     },
     {
-      "id": "F4-Landing",
-      "floor": "F4",
-      "room": "Landing",
-      "rect": [
-        8.3,
-        6.0,
-        10.5,
-        7.15
-      ],
-      "elevation": 0.0,
-      "resolution": 1024,
-      "encoding": "RGBM",
-      "ranges": {
-        "day": 32,
-        "lower": 32,
-        "upper": 32,
-        "fire": 32
-      },
-      "irradiance": {
-        "day": [
-          0.09023904800415039,
-          0.09300968050956726,
-          0.09823965281248093
-        ],
-        "lower": [
-          0.47283679246902466,
-          0.4314959943294525,
-          0.39656421542167664
-        ],
-        "upper": [
-          0.04547441005706787,
-          0.04189670458436012,
-          0.03662440553307533
-        ],
-        "fire": [
-          0.00039364336407743394,
-          0.00031732607749290764,
-          0.00022591908054891974
-        ]
-      },
-      "fingerprint": "666dcc7d1bc9eb7d8738a9cae9852c0e9c59a3f7b3999f8eb0bee3691d05d815",
-      "surface_area_m2": 5.486,
-      "atlas_pixels_per_surface_m": 437.19,
-      "uv_hash": "29bbf28054d5cec02f0fd68edfcaa2a96d47361cbf1991470f989607ea435dc6",
-      "model_sha256": "897463d7260c7cd3e25f1cec2e56e11f319b1561c15dcfda1e2437e9c79781e2",
-      "model": "./assets/compressed/F4-Landing.glb"
-    },
-    {
       "id": "F4-Master-bath",
       "floor": "F4",
       "room": "Master bath",
@@ -6601,390 +6814,6 @@
       "uv_hash": "121bde35bdc811f149b7bc94034ee807bf65af30b190a886ed0c23d91ebbac56",
       "model_sha256": "c562b4bc368ae1181b320226d9daa15da27cc2d0f7a7455650a4c748cbf8a6c1",
       "model": "./assets/compressed/F4-shell.glb"
-    },
-    {
-      "id": "F5-Arrival-landing",
-      "floor": "F5",
-      "room": "Arrival landing",
-      "rect": [
-        8.08,
-        6.08,
-        10.65,
-        7.15
-      ],
-      "elevation": 3.0,
-      "resolution": 1024,
-      "encoding": "RGBM",
-      "ranges": {
-        "day": 32,
-        "lower": 32,
-        "upper": 32,
-        "fire": 32
-      },
-      "irradiance": {
-        "day": [
-          0.21499480307102203,
-          0.21329191327095032,
-          0.20748914778232574
-        ],
-        "lower": [
-          0.013273599557578564,
-          0.010434018447995186,
-          0.0076803769916296005
-        ],
-        "upper": [
-          0.31499436497688293,
-          0.3013073205947876,
-          0.2724078893661499
-        ],
-        "fire": [
-          0.0002957153774332255,
-          0.00019754502864088863,
-          0.00013355768169276416
-        ]
-      },
-      "fingerprint": "2795bfa7b8c8bb9c5662c4c304474bdebc6e1a3ef0b9c6529e3ff8786d4e1c60",
-      "surface_area_m2": 19.32,
-      "atlas_pixels_per_surface_m": 232.97,
-      "uv_hash": "da7436773905ecf48eb3b99b662c3185aae7883bbc4f16f5e556938f35b9ec90",
-      "model_sha256": "6ea732ee3bfe612f31dd97542995289174ff0e74845657b2c094a2b81f742b6c",
-      "model": "./assets/compressed/F5-Arrival-landing.glb"
-    },
-    {
-      "id": "F5-Bathroom",
-      "floor": "F5",
-      "room": "Bathroom",
-      "rect": [
-        10.77,
-        7.55,
-        12.53,
-        10.45
-      ],
-      "elevation": 3.0,
-      "resolution": 1024,
-      "encoding": "RGBM",
-      "ranges": {
-        "day": 32,
-        "lower": 32,
-        "upper": 32,
-        "fire": 32
-      },
-      "irradiance": {
-        "day": [
-          0.1587332785129547,
-          0.15780644118785858,
-          0.15615244209766388
-        ],
-        "lower": [
-          0.0014645063783973455,
-          0.0011097806273028255,
-          0.0007796082645654678
-        ],
-        "upper": [
-          0.22111321985721588,
-          0.2092534899711609,
-          0.1915513575077057
-        ],
-        "fire": [
-          0.00014821861987002194,
-          6.0876722272951156e-05,
-          3.143160211038776e-05
-        ]
-      },
-      "fingerprint": "90010acf2ab5286a9e3c5e38160c4aabca757711cdd82fb856ba8254992177f5",
-      "surface_area_m2": 62.624,
-      "atlas_pixels_per_surface_m": 129.4,
-      "model": "./assets/compressed/F5-Bathroom.glb",
-      "uv_hash": "e6ba18670cb2269b4bb504dfa3db47be71a3470475fccdee237dab6f73eba4bf",
-      "model_sha256": "1af16e4181e429aadcf03b5eefed1fc967e34ab9c05c1f932b42a2a221ec14e0"
-    },
-    {
-      "id": "F5-Home-theater",
-      "floor": "F5",
-      "room": "Home theater",
-      "rect": [
-        12.73,
-        0.2,
-        16.55,
-        5.68
-      ],
-      "elevation": 3.0,
-      "resolution": 2048,
-      "encoding": "RGBM",
-      "ranges": {
-        "day": 32,
-        "lower": 32,
-        "upper": 32,
-        "fire": 32
-      },
-      "irradiance": {
-        "day": [
-          0.17122726142406464,
-          0.1703144907951355,
-          0.16832125186920166
-        ],
-        "lower": [
-          0.0008874695631675422,
-          0.0007302721496671438,
-          0.0005546141183003783
-        ],
-        "upper": [
-          0.2365090250968933,
-          0.2135065644979477,
-          0.19021770358085632
-        ],
-        "fire": [
-          0.00010807712533278391,
-          8.0337849794887e-05,
-          7.116191409295425e-05
-        ]
-      },
-      "fingerprint": "c503d89a569b757a42a9b40c6da6dfd5abe30208998ab764f8ffc80efd22924b",
-      "surface_area_m2": 172.846,
-      "atlas_pixels_per_surface_m": 155.78,
-      "model": "./assets/compressed/F5-Home-theater.glb",
-      "uv_hash": "40c8970ebbef646ce01dda7013daf12185b32425321687ab0818ed1ba1df27a8",
-      "model_sha256": "4fdf3c9959f1f6ad1bdd3bdd902188c5172926c352d86e5eb3cf87d2695bcab3"
-    },
-    {
-      "id": "F5-Theater-entry",
-      "floor": "F5",
-      "room": "Theater entry",
-      "rect": [
-        10.85,
-        4.68,
-        12.53,
-        5.68
-      ],
-      "elevation": 3.0,
-      "resolution": 512,
-      "encoding": "RGBM",
-      "ranges": {
-        "day": 32,
-        "lower": 32,
-        "upper": 32,
-        "fire": 32
-      },
-      "irradiance": {
-        "day": [
-          0.12703837454319,
-          0.1271238476037979,
-          0.12657690048217773
-        ],
-        "lower": [
-          0.0010803801706060767,
-          0.0008494225912727416,
-          0.0005620044539682567
-        ],
-        "upper": [
-          0.5079496502876282,
-          0.46334031224250793,
-          0.4050707519054413
-        ],
-        "fire": [
-          0.00011255570279899985,
-          8.057204104261473e-05,
-          6.45307736704126e-05
-        ]
-      },
-      "fingerprint": "581a2670436a9a58e877a38face6c986da64fcd7a2f934e981c3f23eb814bb96",
-      "surface_area_m2": 16.282,
-      "atlas_pixels_per_surface_m": 126.89,
-      "model": "./assets/compressed/F5-Theater-entry.glb",
-      "uv_hash": "d8f5877e37e98ad611c5e8e9f7dbe9e6d5e445622d3821ae5f55c0838b3d3100",
-      "model_sha256": "c1e030f2f481a627f7db79605a2e70bc8b6c5f48d4cc4fcbc5ca0a2adc136937"
-    },
-    {
-      "id": "F5-Upper-bedroom",
-      "floor": "F5",
-      "room": "Upper bedroom",
-      "rect": [
-        12.65,
-        6.08,
-        16.55,
-        10.45
-      ],
-      "elevation": 3.0,
-      "resolution": 1024,
-      "encoding": "RGBM",
-      "ranges": {
-        "day": 32,
-        "lower": 32,
-        "upper": 64,
-        "fire": 32
-      },
-      "irradiance": {
-        "day": [
-          0.1594158560037613,
-          0.15378497540950775,
-          0.15090054273605347
-        ],
-        "lower": [
-          0.0038329472299665213,
-          0.0032924499828368425,
-          0.002565189264714718
-        ],
-        "upper": [
-          0.17075586318969727,
-          0.15873317420482635,
-          0.14543715119361877
-        ],
-        "fire": [
-          3.7219750083750114e-05,
-          3.885720070684329e-05,
-          2.7116886485600844e-05
-        ]
-      },
-      "fingerprint": "9045da2aabbea9361762896e39d8bd9cba628e7ec739c5af3aee225e680b69f5",
-      "surface_area_m2": 202.253,
-      "atlas_pixels_per_surface_m": 72.0,
-      "uv_hash": "f6915749eadcba7cb173830bc3583760aa60e1accc2f5cc838ad707af994f9b6",
-      "model_sha256": "e5a51759f59baf92a8e9cb3a20d946c7750487ee1d8e3603c5a3f445c6b50323",
-      "model": "./assets/compressed/F5-Upper-bedroom.glb"
-    },
-    {
-      "id": "F5-Upper-hall",
-      "floor": "F5",
-      "room": "Upper hall",
-      "rect": [
-        10.77,
-        6.08,
-        12.53,
-        7.43
-      ],
-      "elevation": 3.0,
-      "resolution": 512,
-      "encoding": "RGBM",
-      "ranges": {
-        "day": 32,
-        "lower": 32,
-        "upper": 32,
-        "fire": 32
-      },
-      "irradiance": {
-        "day": [
-          0.13595688343048096,
-          0.13286840915679932,
-          0.12935061752796173
-        ],
-        "lower": [
-          0.002322662388905883,
-          0.0018549408996477723,
-          0.0013246814487501979
-        ],
-        "upper": [
-          0.4103008210659027,
-          0.36164024472236633,
-          0.3107447624206543
-        ],
-        "fire": [
-          0.00013842193584423512,
-          9.325586870545521e-05,
-          5.992962542222813e-05
-        ]
-      },
-      "fingerprint": "bfab246b9a787b7b59c2a4db651e7917b93da5b4273929985c9e7d37e933d94c",
-      "surface_area_m2": 21.405,
-      "atlas_pixels_per_surface_m": 110.67,
-      "uv_hash": "4494fd450d87f49c8f5f75cf41167ff73be62b2398a2918a67901bbdacde3c8d",
-      "model_sha256": "f47e489133f2f2044e6f422e0955525225bf7e3874d91b9bbf209d9ad7cb5453",
-      "model": "./assets/compressed/F5-Upper-hall.glb"
-    },
-    {
-      "id": "F5-shell",
-      "floor": "F5",
-      "room": "Boundary and balconies",
-      "rect": [
-        0,
-        0,
-        16.75,
-        10.65
-      ],
-      "elevation": 3.0,
-      "resolution": 1024,
-      "encoding": "RGBM",
-      "ranges": {
-        "day": 32,
-        "lower": 32,
-        "upper": 32,
-        "fire": 32
-      },
-      "irradiance": {
-        "day": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "lower": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "upper": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "fire": [
-          0.0,
-          0.0,
-          0.0
-        ]
-      },
-      "fingerprint": "388dc59d23265245bbc423130bcd114f554b2757ba1610b0ae073f5aa4f6fbf4",
-      "surface_area_m2": 125.296,
-      "atlas_pixels_per_surface_m": 91.48,
-      "uv_hash": "716f3949a74d6a891299c6c7d382f9e8cbeb1a8387b1a090ec5e3e0dfb6bc13a",
-      "model_sha256": "90e7226806e4b8dfc38d35e49f52f33d640408b918772a1a59170882b1a08bee",
-      "model": "./assets/compressed/F5-shell.glb"
-    },
-    {
-      "id": "terrace",
-      "floor": "F5",
-      "room": "Terrace",
-      "rect": [
-        0,
-        0,
-        10.65,
-        10.65
-      ],
-      "elevation": 3,
-      "resolution": 2048,
-      "encoding": "RGBM",
-      "ranges": {
-        "day": 32,
-        "lower": 32,
-        "upper": 32,
-        "fire": 128
-      },
-      "irradiance": {
-        "day": [
-          0.6688877940177917,
-          0.6654145121574402,
-          0.654353141784668
-        ],
-        "lower": [
-          0.027758624404668808,
-          0.022084077820181847,
-          0.016908571124076843
-        ],
-        "upper": [
-          0.14013616740703583,
-          0.13531184196472168,
-          0.1253398060798645
-        ],
-        "fire": [
-          0.1937723457813263,
-          0.1632137894630432,
-          0.15035952627658844
-        ]
-      },
-      "fingerprint": "d11bcf21c63edf826efa30f2814d7aa9a3004c1c797c7a4144b28f302cc84e43",
-      "surface_area_m2": 715.724,
-      "atlas_pixels_per_surface_m": 76.55,
-      "uv_hash": "d2450016dfe7e675f07e46861d3271d11c4f2c4eb9f7e1ab74c3d26b276ea073",
-      "model_sha256": "0c16ebbaff5debbdac76c8abed4a53f1d0e244588fe53a2f9cdc3f29f184d2ea",
-      "model": "./assets/compressed/terrace.glb"
     }
   ],
   "controls": [
@@ -7154,13 +6983,13 @@
       ]
     },
     {
-      "id": "F5 Upper hall light",
+      "id": "F5 Home theater light",
       "kind": "light",
-      "room": "F5-Upper-hall",
-      "label": "Upper hall lights",
+      "room": "F5-Home-theater",
+      "label": "Home theater lights",
       "position": [
-        10.782,
-        7.295,
+        10.862,
+        4.22,
         3.0
       ]
     },
@@ -7171,29 +7000,7 @@
       "label": "Arrival landing lights",
       "position": [
         8.092,
-        7.015000000000001,
-        3.0
-      ]
-    },
-    {
-      "id": "F5 Theater entry light",
-      "kind": "light",
-      "room": "F5-Theater-entry",
-      "label": "Theater entry lights",
-      "position": [
-        10.862,
-        5.545,
-        3.0
-      ]
-    },
-    {
-      "id": "F5 Home theater light",
-      "kind": "light",
-      "room": "F5-Home-theater",
-      "label": "Home theater lights",
-      "position": [
-        12.742,
-        5.545,
+        7.295,
         3.0
       ]
     },

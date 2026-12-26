@@ -7,6 +7,21 @@ terrace. This is not a surveyed or sanctioned design, construction instructions
 or safety instructions. Structural, accessibility, local-authority and fire
 review are required. The gazebo fire is visual only, not a safe-use proposal.
 
+## Revision H
+
+Floor 5 has an enlarged Home theater entered only from the terrace, one Arrival
+landing instead of the old upper hall and lobby, and retained indoor access to
+the bedroom and bathroom. The BBQ is against the south terrace fence, with its
+east end against the theater wall. Its lid opens clear of the continuous railing.
+Heat, smoke and equipment clearances beside the railing and glass require
+professional review; the BBQ remains unlit.
+
+The six paintings and complete movie are retained. Floor-4 geometry is unchanged.
+Seven lower-floor lighting packs deliberately retain the accepted lighting until
+the forthcoming interior redesign. Room-color antialiasing now avoids untinted
+corner streaks, and wine glasses use transparent normal blending rather than
+scene-wide transmission rendering.
+
 ## Controls
 
 Choose **Step inside**, then use WASD to walk, **Shift** to run and **Space** to
@@ -16,7 +31,8 @@ press **Esc** to release it. **E** or **Enter** interacts, **F** sits or stands,
 **V** switches cameras, and **Tab** opens the menu. The menu includes
 room shortcuts, lighting, sound, mouse speed and a photo button. Touch controls
 are also available. A modern WebGL2-capable browser is required; the first visit
-downloads substantial 3D assets.
+downloads substantial 3D assets. The welcome screen uses compact lightmaps;
+full-resolution lighting starts downloading only after **Step inside**.
 
 Approach a seat from its open side. **F** walks to a clear front point, turns and
 sits; standing returns to that front point, never through the furniture back.
@@ -43,7 +59,7 @@ Falcon on a Perch, and Vase with Flowers. See
 [artwork sources and modifications](assets/wall-art-credits.json).
 The teak/brass frames, ivory mounts and placement are original project work.
 The pictures are separate from room meshes; their contact shadows are rebaked
-into the affected rooms. No room, door or floor layout changes in this release.
+into the affected rooms. These paintings are retained from the previous release.
 
 House, furnishings, quartz texture and interactive effects: original project
 work. Suited visitor and recorded human motion: Microsoft Rocketbox,

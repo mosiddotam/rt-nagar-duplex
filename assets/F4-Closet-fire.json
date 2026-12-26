@@ -18,5 +18,6 @@
   "denoised": "Blender compositor OpenImageDenoise HDR; no albedo/normal guide",
   "denoise_seconds": 0.31,
   "uv_hash": "02a85a836513c59fe283eccec77cac628f3b6174d5307b1bec5fd9c8d3072b6d",
-  "uv_verification": "UVs verified against the saved scene used for the fresh bake"
+  "uv_verification": "UVs verified against the saved scene used for the fresh bake",
+  "physical_fingerprint": "ae67bc56611140fc2b7026615f39d7f6fda2e32cdb4d1c183a5cc25c54e63f9a"
 }

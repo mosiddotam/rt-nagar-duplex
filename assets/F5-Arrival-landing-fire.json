@@ -3,19 +3,20 @@
   "group": "fire",
   "resolution": 1024,
   "samples": 128,
-  "seconds": 40.65,
-  "max_linear_radiance": 0.5597047805786133,
-  "fingerprint": "2795bfa7b8c8bb9c5662c4c304474bdebc6e1a3ef0b9c6529e3ff8786d4e1c60",
+  "seconds": 34.24,
+  "max_linear_radiance": 0.3439643085002899,
+  "fingerprint": "229192d6b2d38573b55fbbb2609ec1f08deb6cdad23c8374df7a410b52e7b452",
+  "physical_fingerprint": "229192d6b2d38573b55fbbb2609ec1f08deb6cdad23c8374df7a410b52e7b452",
   "encoding": "RGBM",
   "rgbm_range": 32,
   "mean_linear_irradiance": [
-    0.0002957153774332255,
-    0.00019754502864088863,
-    0.00013355768169276416
+    0.00020927225705236197,
+    0.00013628242595586926,
+    8.853576582623646e-05
   ],
-  "uv_hash": "da7436773905ecf48eb3b99b662c3185aae7883bbc4f16f5e556938f35b9ec90",
+  "uv_hash": "9c5239850832e555ac1239b681c9e6405f3b7f0b62b4e4f49476c6c69b7195fe",
   "raw_rgbm_range": 32,
-  "max_denoised_linear_radiance": 0.033423811197280884,
+  "max_denoised_linear_radiance": 0.12971609830856323,
   "denoised": "Blender compositor OpenImageDenoise HDR; matching albedo/world-normal guides",
-  "denoise_seconds": 0.6
+  "denoise_seconds": 0.66
 }

@@ -3,20 +3,20 @@
   "group": "fire",
   "resolution": 1024,
   "samples": 128,
-  "seconds": 43.54,
-  "max_linear_radiance": 0.16444407403469086,
-  "fingerprint": "90010acf2ab5286a9e3c5e38160c4aabca757711cdd82fb856ba8254992177f5",
+  "seconds": 30.9,
+  "max_linear_radiance": 0.0030734315514564514,
+  "fingerprint": "119c2d4e27d27200baa0cf6f87c0b68511f9b4031d1e84e66694a56f45342f65",
+  "physical_fingerprint": "119c2d4e27d27200baa0cf6f87c0b68511f9b4031d1e84e66694a56f45342f65",
   "encoding": "RGBM",
   "rgbm_range": 32,
   "mean_linear_irradiance": [
-    0.00014821861987002194,
-    6.0876722272951156e-05,
-    3.143160211038776e-05
+    7.487839411624009e-06,
+    5.9766221056634095e-06,
+    4.0725453800405376e-06
   ],
+  "uv_hash": "8f407f7f3317e875ba3e91fbe8bb5e5fee44ae8368b81ddd58563dfda5226a73",
   "raw_rgbm_range": 32,
-  "max_denoised_linear_radiance": 0.00014909428136888891,
-  "denoised": "Blender compositor OpenImageDenoise HDR; no albedo/normal guide",
-  "denoise_seconds": 0.34,
-  "uv_hash": "e6ba18670cb2269b4bb504dfa3db47be71a3470475fccdee237dab6f73eba4bf",
-  "uv_verification": "UVs verified against the saved scene used for the fresh bake"
+  "max_denoised_linear_radiance": 8.234832193920738e-07,
+  "denoised": "Blender compositor OpenImageDenoise HDR; matching albedo/world-normal guides",
+  "denoise_seconds": 0.6
 }
