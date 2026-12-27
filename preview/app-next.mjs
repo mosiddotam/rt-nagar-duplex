@@ -3,6 +3,7 @@ import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
 import {DRACOLoader} from "three/addons/loaders/DRACOLoader.js";
 import {Reflector} from "three/addons/objects/Reflector.js";
 import {MeshBVH,acceleratedRaycast} from "./vendor/three-mesh-bvh/index.module.js";
+import {createFlames} from "./flames.mjs";
 import {addFloors,move,blocked,circleRect,interactionCollision,stairHeight,EYE_HEIGHT} from "./physics.mjs";
 import {twoBoneKnee} from "./ik.mjs";
 import {roomMirror,trimMirrorBackings} from "./mirror.mjs";
@@ -1049,56 +1050,10 @@ async function load(){
     }
     progress(82,"Preparing your visitor...");
     await loadFamily();
-    const flames=await loader.loadAsync("./assets/flames.glb");
-    basic(flames.scene);state.flames=flames.scene;scene.add(flames.scene);
     const firepit=metadata.layout.amenities.firepit,flameBase=3+firepit.height_m-.03;
     if(!Number.isFinite(flameBase)||!Number.isFinite(firepit.flame_height_m)||firepit.flame_height_m<=0)
       throw Error("Firepit needs a finite rim and positive flame height");
-    scene.updateMatrixWorld(true);
-    state.flames.traverse(obj=>{
-      if(!obj.isMesh)return;
-      obj.geometry.computeBoundingBox();
-      const bounds=obj.geometry.boundingBox;
-      obj.userData.restScale=obj.scale.clone();
-      const upright=new THREE.Vector3(0,1,0).transformDirection(obj.matrixWorld);
-      if(upright.y<.99999)throw Error("Flame mesh must be upright: "+obj.name);
-      const base=obj.getWorldPosition(new THREE.Vector3());base.y=flameBase;
-      obj.userData.flameBaseY=obj.parent.worldToLocal(base).y;
-      obj.userData.flameBottom=bounds.min.y;
-      obj.userData.maxFlameScale=firepit.flame_height_m/
-        ((bounds.max.y-bounds.min.y+.08)*obj.parent.getWorldScale(new THREE.Vector3()).y);
-      obj.position.y=obj.userData.flameBaseY-bounds.min.y*obj.scale.y;
-      obj.material=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,
-        uniforms:{clock:{value:0},phase:{value:obj.id*.173},
-          bottom:{value:bounds.min.y},height:{value:Math.max(.001,bounds.max.y-bounds.min.y)}},
-        vertexShader:`varying vec2 uv0;uniform float clock,phase,bottom,height;
-          void main(){uv0=vec2(uv.x,1.-uv.y);vec3 p=position;float h=clamp((p.y-bottom)/height,0.,1.);
-          p.xz*=1.-.20*h;p.y+=.08*h*sin(clock*4.+phase);
-          p.x+=sin(clock*5.+p.y*8.+phase)*.09*h*h;
-          p.z+=cos(clock*4.+p.y*7.+phase)*.07*h*h;
-          gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
-        fragmentShader:`varying vec2 uv0;uniform float clock,phase;
-          void main(){float wave=sin(uv0.y*18.-clock*6.+phase)*.10+
-          sin(uv0.x*22.+clock*4.)*.07;float edge=1.-abs(uv0.x-.5)*2.;
-          float alpha=smoothstep(.04,.55,edge+wave)*(1.-smoothstep(.35,1.,uv0.y))*.62;
-          vec3 c=mix(vec3(1.,.30,.008),vec3(.85,.04,.001),smoothstep(.2,1.,uv0.y));
-          float hot=smoothstep(.45,.9,edge)*(1.-smoothstep(.3,.65,uv0.y));
-          c=mix(c,vec3(1.,.65,.08),hot*.6);
-          gl_FragColor=vec4(c*.9,alpha);
-          #include <tonemapping_fragment>
-          #include <colorspace_fragment>
-          }`});
-    });
-    const emberMaterial=new THREE.MeshBasicMaterial({color:new THREE.Color(1,.14,.015).multiplyScalar(1.2),
-      transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false});
-    const embers=new THREE.InstancedMesh(new THREE.SphereGeometry(.026,8,6),emberMaterial,16);
-    const pit=firepit.center,dummy=new THREE.Object3D();
-    for(let i=0;i<16;i++){
-      const angle=i*2.39996,radius=.32*Math.sqrt((i+.5)/16);
-      dummy.position.copy(v(pit[0]+Math.cos(angle)*radius,pit[1]+Math.sin(angle)*radius,flameBase));
-      dummy.scale.set(1,.35,1);dummy.updateMatrix();embers.setMatrixAt(i,dummy.matrix);
-    }
-    state.flames.add(embers);
+    state.flames=createFlames([firepit.center[0],flameBase,-firepit.center[1]],firepit.flame_height_m);scene.add(state.flames);
     setupPlaces();
     if(metadata.layout.room_labels){
       const entry=places.find(place=>place.label==="F4 / Living");
@@ -2002,12 +1957,7 @@ function frame(now){
   animateAvatar(moving,dt,distance,direction);
   family?.update(dt);
   updateSound();
-  if(state.flames)state.flames.traverse(obj=>{
-    if(obj.userData.restScale){const s=1+.12*Math.sin(now*.005+obj.id);obj.scale.copy(obj.userData.restScale);obj.scale.y*=s;
-      obj.scale.y=Math.min(obj.scale.y,obj.userData.maxFlameScale);
-      obj.position.y=obj.userData.flameBaseY-obj.userData.flameBottom*obj.scale.y;
-      obj.material.uniforms.clock.value=now*.001;}
-  });
+  if(state.flames)state.flames.material.uniforms.clock.value=now*.001;
   for(const control of controls.filter(c=>c.kind==="water"&&c.on))
     control.object.traverse(obj=>{if(obj.isMesh)obj.material.uniforms.clock.value=now*.001;});
   updateCamera(dt);theater?.update(dt);glideView(dt);renderer.render(scene,camera);
