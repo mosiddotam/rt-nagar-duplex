@@ -1003,8 +1003,11 @@ async function load(){
     basic(interactions.scene);scene.add(interactions.scene);
     await indian.load(indianPack.loader,basic,"./indian-pack/rooms/");
     for(const item of metadata.interactives){
-      const object=indian.object(item)||interactions.scene.getObjectByName(item.id.replaceAll(" ","_")) ||
+      const native=indian.object(item);
+      const legacy=interactions.scene.getObjectByName(item.id.replaceAll(" ","_")) ||
         interactions.scene.getObjectByName(item.id);
+      if(native&&legacy)legacy.removeFromParent();
+      const object=native||legacy;
       if(!object)throw Error(`Missing operable object: ${item.id}`);
       if(item.id==="BBQ lid"&&!item.pack){
         item.pivot=[item.rect[0],item.rect[1],
