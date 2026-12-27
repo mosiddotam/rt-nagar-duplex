@@ -1,0 +1,22 @@
+{
+  "pack": "F4-Master-bath",
+  "group": "fire",
+  "resolution": 512,
+  "samples": 64,
+  "seconds": 21.34,
+  "max_linear_radiance": 0.0,
+  "fingerprint": "0d930ddb26a672fd598f5e2f2ae3915043777dc725561ae6ad56e21f8bbe9f0b",
+  "physical_fingerprint": "0d930ddb26a672fd598f5e2f2ae3915043777dc725561ae6ad56e21f8bbe9f0b",
+  "encoding": "RGBM",
+  "rgbm_range": 32,
+  "mean_linear_irradiance": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "uv_hash": "e63a7ab3f41826bf59b6646269deac68dc7bf3dbe1890d6bb758130a660bf024",
+  "raw_rgbm_range": 32,
+  "max_denoised_linear_radiance": 0.0503690280020237,
+  "denoised": "Blender compositor OpenImageDenoise HDR; matching albedo/world-normal guides; six-texel coverage and original bake margins",
+  "denoise_seconds": 0.78
+}

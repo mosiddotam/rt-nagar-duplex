@@ -1,0 +1,22 @@
+{
+  "pack": "F5-Arrival-landing",
+  "group": "fire",
+  "resolution": 1024,
+  "samples": 64,
+  "seconds": 95.56,
+  "max_linear_radiance": 0.9014241099357605,
+  "fingerprint": "4174b2d886b88540fa61bc481472190078ee739dd8b5dd7daf5733c1aa529437",
+  "physical_fingerprint": "4174b2d886b88540fa61bc481472190078ee739dd8b5dd7daf5733c1aa529437",
+  "encoding": "RGBM",
+  "rgbm_range": 32,
+  "mean_linear_irradiance": [
+    0.0008300705230794847,
+    0.00044461325160227716,
+    0.0002566315233707428
+  ],
+  "uv_hash": "f4d1184f1871fd0f4b50ad1b16074ef7f7116597730fbc7b78f6199b2533710a",
+  "raw_rgbm_range": 32,
+  "max_denoised_linear_radiance": 1.0341118574142456,
+  "denoised": "Blender compositor OpenImageDenoise HDR; matching albedo/world-normal guides; six-texel coverage and original bake margins",
+  "denoise_seconds": 1.15
+}

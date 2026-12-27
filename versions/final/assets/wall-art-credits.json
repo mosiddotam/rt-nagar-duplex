@@ -1,0 +1,401 @@
+[
+  {
+    "slot": "elephant",
+    "id": [
+      95129
+    ],
+    "file": "painting_elephant.jpg",
+    "opening_m": [
+      0.8988,
+      0.87
+    ],
+    "design_picture_m": [
+      0.9,
+      0.87
+    ],
+    "outer_m": [
+      1.02,
+      0.99
+    ],
+    "title": "Wall Tiles",
+    "date": "1600s",
+    "url": [
+      "https://clevelandart.org/art/1915.651"
+    ],
+    "image": [
+      "https://openaccess-cdn.clevelandart.org/1915.651/1915.651_print.jpg"
+    ],
+    "licence": "CC0 1.0",
+    "culture": "Turkey (Iznik), Ottoman Period",
+    "place": "Living, east wall over the entrance console",
+    "museum": "Cleveland Museum of Art",
+    "modifications": "Fitted into the existing picture opening without mirroring, rotation or stretching.",
+    "texture_sha256": "5edb79dfe80d9f7287ea4229d07240e62499035e4325508b61928419b74a0956"
+  },
+  {
+    "slot": "vase",
+    "id": [
+      106704
+    ],
+    "file": "painting_vase.jpg",
+    "opening_m": [
+      0.495,
+      0.65
+    ],
+    "design_picture_m": [
+      0.5,
+      0.65
+    ],
+    "outer_m": [
+      0.62,
+      0.77
+    ],
+    "title": "Qur'an Manuscript Folio",
+    "date": "1500s",
+    "url": [
+      "https://clevelandart.org/art/1924.746"
+    ],
+    "image": [
+      "https://openaccess-cdn.clevelandart.org/1924.746/1924.746_print.jpg"
+    ],
+    "licence": "CC0 1.0",
+    "culture": "Afghanistan, Herat, Safavid period (1501–1722)",
+    "place": "Dining, west wall, left of the pair",
+    "museum": "Cleveland Museum of Art",
+    "modifications": "Fitted into the existing picture opening without mirroring, rotation or stretching.",
+    "texture_sha256": "c705ea72a7665065d8282cf9e015c16477be806ee94e9f26a190227234a6774f"
+  },
+  {
+    "slot": "bouquet",
+    "id": [
+      106707
+    ],
+    "file": "painting_bouquet.jpg",
+    "opening_m": [
+      0.4794,
+      0.65
+    ],
+    "design_picture_m": [
+      0.49,
+      0.65
+    ],
+    "outer_m": [
+      0.61,
+      0.77
+    ],
+    "title": "Qur'an Manuscript Folio (Recto); Left Folio of Double-Page Illuminated Frontispiece",
+    "date": "1500s",
+    "url": [
+      "https://clevelandart.org/art/1924.746.2.a"
+    ],
+    "image": [
+      "https://openaccess-cdn.clevelandart.org/1924.746.2.a/1924.746.2.a_print.jpg"
+    ],
+    "licence": "CC0 1.0",
+    "culture": "Afghanistan, Herat, Safavid period (1501–1722)",
+    "place": "Dining, west wall, right of the pair",
+    "museum": "Cleveland Museum of Art",
+    "modifications": "Fitted into the existing picture opening without mirroring, rotation or stretching.",
+    "texture_sha256": "26ece0fb9dd23b263e709c560459e3b6ad4061ce8052fa36a10d082405ef5896"
+  },
+  {
+    "slot": "parrot",
+    "id": [
+      124003
+    ],
+    "file": "painting_parrot.jpg",
+    "opening_m": [
+      0.5,
+      0.6428
+    ],
+    "design_picture_m": [
+      0.5,
+      0.65
+    ],
+    "outer_m": [
+      0.62,
+      0.77
+    ],
+    "title": "Calligraphy, Persian Verses (verso)",
+    "date": "1400s",
+    "url": [
+      "https://clevelandart.org/art/1944.490.b"
+    ],
+    "image": [
+      "https://openaccess-cdn.clevelandart.org/1944.490.b/1944.490.b_print.jpg"
+    ],
+    "licence": "CC0 1.0",
+    "culture": "Iran, Timurid period (1370-1501)",
+    "place": "Master bedroom",
+    "museum": "Cleveland Museum of Art",
+    "modifications": "Fitted into the existing picture opening without mirroring, rotation or stretching.",
+    "texture_sha256": "682b21f7f2ce85a31a8f8449ad7f2d82d077ccbd91a3aec75efcee768b7ec755"
+  },
+  {
+    "slot": "hoopoe",
+    "id": [
+      124007
+    ],
+    "file": "painting_hoopoe.jpg",
+    "opening_m": [
+      0.426,
+      0.65
+    ],
+    "design_picture_m": [
+      0.43,
+      0.65
+    ],
+    "outer_m": [
+      0.55,
+      0.77
+    ],
+    "title": "Persian Couplets (recto), Calligraphy, Persian Verses; Single Page Manuscript",
+    "date": "late 1500s–early 1600s",
+    "url": [
+      "https://clevelandart.org/art/1944.494.a"
+    ],
+    "image": [
+      "https://openaccess-cdn.clevelandart.org/1944.494.a/1944.494.a_print.jpg"
+    ],
+    "licence": "CC0 1.0",
+    "culture": "Iran, Isfahan, Safavid period (1501-1722)",
+    "place": "Master bedroom",
+    "museum": "Cleveland Museum of Art",
+    "modifications": "Fitted into the existing picture opening without mirroring, rotation or stretching.",
+    "texture_sha256": "408c4790b9664aba1f22760a4baf6f9f901e818f2348848bbc6ba027dd48cbb7"
+  },
+  {
+    "slot": "prince",
+    "id": [
+      95648
+    ],
+    "file": "painting_prince.jpg",
+    "opening_m": [
+      0.6002,
+      0.71
+    ],
+    "design_picture_m": [
+      0.62,
+      0.71
+    ],
+    "outer_m": [
+      0.74,
+      0.83
+    ],
+    "title": "Spread with floral medallion pattern",
+    "date": "1700s",
+    "url": [
+      "https://clevelandart.org/art/1916.1359"
+    ],
+    "image": [
+      "https://openaccess-cdn.clevelandart.org/1916.1359/1916.1359_print.jpg"
+    ],
+    "licence": "CC0 1.0",
+    "culture": "Mughal India, Deccan, probably Goa",
+    "place": "Bedroom 2",
+    "museum": "Cleveland Museum of Art",
+    "modifications": "Fitted into the existing picture opening without mirroring, rotation or stretching.",
+    "texture_sha256": "f8cfe781e6603be7fdd2396de8345518f2bc9ab967e6deb926e2351a84c2b9fa"
+  },
+  {
+    "slot": "ducks",
+    "id": [
+      106705
+    ],
+    "file": "painting_ducks.jpg",
+    "opening_m": [
+      0.4636,
+      0.75
+    ],
+    "design_picture_m": [
+      0.47,
+      0.75
+    ],
+    "outer_m": [
+      0.59,
+      0.87
+    ],
+    "title": "Qur'an Manuscript Folio (Recto); Illuminated Page",
+    "date": "1500s",
+    "url": [
+      "https://clevelandart.org/art/1924.746.1.a"
+    ],
+    "image": [
+      "https://openaccess-cdn.clevelandart.org/1924.746.1.a/1924.746.1.a_print.jpg"
+    ],
+    "licence": "CC0 1.0",
+    "culture": "Afghanistan, Herat, Safavid period (1501–1722)",
+    "place": "Bedroom 3",
+    "museum": "Cleveland Museum of Art",
+    "modifications": "Fitted into the existing picture opening without mirroring, rotation or stretching.",
+    "texture_sha256": "5f44f2509532769480036057ad3ef4623eed569822ba6c2c9386689e769050eb"
+  },
+  {
+    "slot": "vines",
+    "id": [
+      157142
+    ],
+    "file": "painting_vines.jpg",
+    "opening_m": [
+      0.8,
+      0.5308
+    ],
+    "design_picture_m": [
+      0.8,
+      0.59
+    ],
+    "outer_m": [
+      0.92,
+      0.71
+    ],
+    "title": "Page from a Qur'an (recto)",
+    "date": "800s",
+    "url": [
+      "https://clevelandart.org/art/1993.39.1.a"
+    ],
+    "image": [
+      "https://openaccess-cdn.clevelandart.org/1993.39.1.a/1993.39.1.a_print.jpg"
+    ],
+    "licence": "CC0 1.0",
+    "culture": "North Africa, Aghlabid or Abbasid",
+    "place": "Hall, above the console",
+    "museum": "Cleveland Museum of Art",
+    "modifications": "Fitted into the existing picture opening without mirroring, rotation or stretching.",
+    "texture_sha256": "b8b059f207478571eec0fdbdf710ad454384021a0db7efedb5e2ca54dd78ad6a"
+  },
+  {
+    "slot": "elephant_drawing",
+    "id": [
+      114268
+    ],
+    "file": "painting_elephant_drawing.jpg",
+    "opening_m": [
+      0.8,
+      0.5312
+    ],
+    "design_picture_m": [
+      0.8,
+      0.56
+    ],
+    "outer_m": [
+      0.92,
+      0.68
+    ],
+    "title": "Qur'an Manuscript Folio (recto)",
+    "date": "800s–900s",
+    "url": [
+      "https://clevelandart.org/art/1933.494.a"
+    ],
+    "image": [
+      "https://openaccess-cdn.clevelandart.org/1933.494.a/1933.494.a_print.jpg"
+    ],
+    "licence": "CC0 1.0",
+    "culture": "Iraq or Iran, Abbasid period, 9th–10th century",
+    "place": "Stair landing",
+    "museum": "Cleveland Museum of Art",
+    "modifications": "Fitted into the existing picture opening without mirroring, rotation or stretching.",
+    "texture_sha256": "75a9bec92b4024d8b6039958d42ad1f095003420c018f6c298c1b3de843af491"
+  },
+  {
+    "slot": "deer",
+    "id": [
+      114237
+    ],
+    "file": "painting_deer.jpg",
+    "opening_m": [
+      0.57,
+      0.692
+    ],
+    "design_picture_m": [
+      0.57,
+      0.7
+    ],
+    "outer_m": [
+      0.69,
+      0.82
+    ],
+    "title": "Qur'an Manuscript Folio (verso)",
+    "date": "1300s",
+    "url": [
+      "https://clevelandart.org/art/1933.480.b"
+    ],
+    "image": [
+      "https://openaccess-cdn.clevelandart.org/1933.480.b/1933.480.b_print.jpg"
+    ],
+    "licence": "CC0 1.0",
+    "culture": "Egypt, Mamluk sultanate (1250–1517)",
+    "place": "Upper landing",
+    "museum": "Cleveland Museum of Art",
+    "modifications": "Fitted into the existing picture opening without mirroring, rotation or stretching.",
+    "texture_sha256": "03a4223c4d8615859546e4b484c87ac85cb6fe2b9ac91cf151dfb0a72b746728"
+  },
+  {
+    "slot": "falcon",
+    "id": [
+      146123
+    ],
+    "file": "painting_falcon.jpg",
+    "opening_m": [
+      0.5189,
+      0.75
+    ],
+    "design_picture_m": [
+      0.53,
+      0.75
+    ],
+    "outer_m": [
+      0.65,
+      0.87
+    ],
+    "title": "Calligraphy, Persian Verses (verso)",
+    "date": "c. 1440–1520",
+    "url": [
+      "https://clevelandart.org/art/1971.305.b"
+    ],
+    "image": [
+      "https://openaccess-cdn.clevelandart.org/1971.305.b/1971.305.b_print.jpg"
+    ],
+    "licence": "CC0 1.0",
+    "culture": "Afghanistan, Herat, Timurid period (1370–1501)",
+    "place": "Upper bedroom",
+    "museum": "Cleveland Museum of Art",
+    "modifications": "Fitted into the existing picture opening without mirroring, rotation or stretching.",
+    "texture_sha256": "77af880546400a5dbec508193e8558febe056e8d241fee78aba7a86b4cf728c6"
+  },
+  {
+    "slot": "musicians",
+    "id": [
+      124003,
+      124007
+    ],
+    "file": "painting_musicians.jpg",
+    "opening_m": [
+      0.95,
+      0.7803
+    ],
+    "design_picture_m": [
+      0.95,
+      0.79
+    ],
+    "outer_m": [
+      1.07,
+      0.91
+    ],
+    "title": "Calligraphy, Persian Verses (verso) / Persian Couplets (recto), Calligraphy, Persian Verses; Single Page Manuscript",
+    "date": "1400s / late 1500s–early 1600s",
+    "url": [
+      "https://clevelandart.org/art/1944.490.b",
+      "https://clevelandart.org/art/1944.494.a"
+    ],
+    "image": [
+      "https://openaccess-cdn.clevelandart.org/1944.490.b/1944.490.b_print.jpg",
+      "https://openaccess-cdn.clevelandart.org/1944.494.a/1944.494.a_print.jpg"
+    ],
+    "licence": "CC0 1.0",
+    "culture": "Iran, Timurid period (1370-1501)",
+    "place": "Home theater, back wall",
+    "museum": "Cleveland Museum of Art",
+    "modifications": "Fitted into the existing picture opening without mirroring, rotation or stretching.",
+    "texture_sha256": "004b831fe9d3cf14dee07c8eb750e7b779ebb79b4118eca966d94e9e8292e462"
+  }
+]

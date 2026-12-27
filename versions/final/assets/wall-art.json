@@ -1,0 +1,231 @@
+{
+  "revision": "2b",
+  "units": "metres; plan x east, y north; height above level floor",
+  "frame_depth": 0.028,
+  "frame_margin": 0.035,
+  "mount_margin": 0.045,
+  "paintings": [
+    {
+      "id": "living-elephant",
+      "pack": "F4-Living",
+      "art": 95129,
+      "wall": "E",
+      "center": [
+        12.53,
+        5.675,
+        1.5
+      ],
+      "picture": [
+        0.9,
+        0.87
+      ],
+      "center_rule": "flat wall piece",
+      "wall_span": [
+        4.75,
+        6.6
+      ],
+      "frame": [
+        1.06,
+        1.03,
+        0.028
+      ],
+      "title": "Wall Tiles",
+      "source": "https://clevelandart.org/art/1915.651",
+      "sources": [
+        "https://clevelandart.org/art/1915.651"
+      ],
+      "source_ids": [
+        95129
+      ]
+    },
+    {
+      "id": "master-parrot",
+      "pack": "F4-Master-bed",
+      "art": 124003,
+      "wall": "N",
+      "center": [
+        3.05,
+        4.03,
+        1.5
+      ],
+      "picture": [
+        0.5,
+        0.65
+      ],
+      "center_rule": "flat accent wall piece",
+      "wall_span": [
+        2.18,
+        3.92
+      ],
+      "wall_face": 4.05,
+      "surface_thickness": 0.02,
+      "frame": [
+        0.66,
+        0.81,
+        0.028
+      ],
+      "title": "Calligraphy, Persian Verses (verso)",
+      "source": "https://clevelandart.org/art/1944.490.b",
+      "sources": [
+        "https://clevelandart.org/art/1944.490.b"
+      ],
+      "source_ids": [
+        124003
+      ]
+    },
+    {
+      "id": "bed-2-horse",
+      "pack": "F4-Bed-2",
+      "art": 95648,
+      "wall": "N",
+      "center": [
+        3.8,
+        10.43,
+        1.76
+      ],
+      "picture": [
+        0.62,
+        0.71
+      ],
+      "center_rule": "bed",
+      "wall_span": [
+        2.95,
+        4.9
+      ],
+      "wall_face": 10.45,
+      "surface_thickness": 0.02,
+      "frame": [
+        0.78,
+        0.87,
+        0.028
+      ],
+      "title": "Spread with floral medallion pattern",
+      "source": "https://clevelandart.org/art/1916.1359",
+      "sources": [
+        "https://clevelandart.org/art/1916.1359"
+      ],
+      "source_ids": [
+        95648
+      ]
+    },
+    {
+      "id": "bed-3-ducks",
+      "pack": "F4-Bed-3",
+      "art": 106705,
+      "wall": "N",
+      "center": [
+        14.35,
+        10.43,
+        1.78
+      ],
+      "picture": [
+        0.47,
+        0.75
+      ],
+      "center_rule": "bed",
+      "wall_span": [
+        13.8,
+        16.55
+      ],
+      "wall_face": 10.45,
+      "surface_thickness": 0.02,
+      "frame": [
+        0.63,
+        0.91,
+        0.028
+      ],
+      "title": "Qur'an Manuscript Folio (Recto); Illuminated Page",
+      "source": "https://clevelandart.org/art/1924.746.1.a",
+      "sources": [
+        "https://clevelandart.org/art/1924.746.1.a"
+      ],
+      "source_ids": [
+        106705
+      ]
+    },
+    {
+      "id": "upper-falcon",
+      "pack": "F5-Upper-bedroom",
+      "art": 146123,
+      "wall": "N",
+      "center": [
+        15.49,
+        10.43,
+        1.78
+      ],
+      "picture": [
+        0.53,
+        0.75
+      ],
+      "center_rule": "flat accent wall piece",
+      "wall_span": [
+        14.48,
+        16.5
+      ],
+      "wall_face": 10.45,
+      "surface_thickness": 0.02,
+      "frame": [
+        0.6900000000000001,
+        0.91,
+        0.028
+      ],
+      "title": "Calligraphy, Persian Verses (verso)",
+      "source": "https://clevelandart.org/art/1971.305.b",
+      "sources": [
+        "https://clevelandart.org/art/1971.305.b"
+      ],
+      "source_ids": [
+        146123
+      ]
+    },
+    {
+      "id": "bath-flowers",
+      "pack": "F4-Master-bath",
+      "art": 106704,
+      "wall": "E",
+      "center": [
+        5.0,
+        5.385,
+        1.5
+      ],
+      "picture": [
+        0.5,
+        0.65
+      ],
+      "center_rule": "flat wall piece",
+      "wall_span": [
+        4.17,
+        6.6
+      ],
+      "frame": [
+        0.66,
+        0.81,
+        0.028
+      ],
+      "title": "Qur'an Manuscript Folio",
+      "source": "https://clevelandart.org/art/1924.746",
+      "sources": [
+        "https://clevelandart.org/art/1924.746"
+      ],
+      "source_ids": [
+        106704
+      ]
+    }
+  ],
+  "affected_packs": [
+    "F4-Living",
+    "F4-Master-bed",
+    "F4-Bed-2",
+    "F4-Bed-3",
+    "F5-Upper-bedroom",
+    "F4-Master-bath",
+    "F4-Bath-2"
+  ],
+  "notes": [
+    "Six existing pictures replaced; not the twelve-picture future Indian scheme.",
+    "Approved CC0 selections used now; north-wall bedroom positions remain compatible with the current furniture. Future Indian revision may move them.",
+    "Frame back contacts the real accent panel surface where present, rather than being sunk into its wall.",
+    "Above-headboard full-frame bottom is 1.325 m, giving 0.15 m over the measured 1.175 m exported headboard top.",
+    "The legacy bath mirror from details.py is removed in Master bath and Bath 2; native basin mirrors remain. Other bathroom packs are unchanged."
+  ]
+}

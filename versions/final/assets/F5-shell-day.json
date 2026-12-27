@@ -1,0 +1,22 @@
+{
+  "pack": "F5-shell",
+  "group": "day",
+  "resolution": 1024,
+  "samples": 64,
+  "seconds": 93.69,
+  "max_linear_radiance": 3.261140823364258,
+  "fingerprint": "25dd47aed2cf346c1ab832ab2bbc836262c2b84ae03a2a30dbb1ae85d1e78969",
+  "physical_fingerprint": "25dd47aed2cf346c1ab832ab2bbc836262c2b84ae03a2a30dbb1ae85d1e78969",
+  "encoding": "RGBM",
+  "rgbm_range": 32,
+  "mean_linear_irradiance": [
+    0.4209933578968048,
+    0.40649867057800293,
+    0.39056557416915894
+  ],
+  "uv_hash": "d190a155a8c9ca71d59ea4f02e7295ef907e2cbefe235a8b2f6b5c759ad1f7eb",
+  "raw_rgbm_range": 32,
+  "max_denoised_linear_radiance": 3.3348729610443115,
+  "denoised": "Blender compositor OpenImageDenoise HDR; matching albedo/world-normal guides; six-texel coverage and original bake margins",
+  "denoise_seconds": 1.18
+}

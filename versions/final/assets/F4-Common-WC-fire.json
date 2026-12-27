@@ -1,0 +1,22 @@
+{
+  "pack": "F4-Common-WC",
+  "group": "fire",
+  "resolution": 512,
+  "samples": 64,
+  "seconds": 24.03,
+  "max_linear_radiance": 5.185264308238402e-05,
+  "fingerprint": "609e4c20b063c7e116b9ac66e92d185efc2b59fae917620545f976058cfe29df",
+  "physical_fingerprint": "609e4c20b063c7e116b9ac66e92d185efc2b59fae917620545f976058cfe29df",
+  "encoding": "RGBM",
+  "rgbm_range": 32,
+  "mean_linear_irradiance": [
+    3.4323351428611204e-05,
+    2.4500175641151145e-05,
+    1.3058303011348471e-05
+  ],
+  "uv_hash": "4c454ac9989ea28f4083556b77e1ab670c5051e8eb36827b6fb6a441170bdec9",
+  "raw_rgbm_range": 32,
+  "max_denoised_linear_radiance": 0.04185664653778076,
+  "denoised": "Blender compositor OpenImageDenoise HDR; matching albedo/world-normal guides; six-texel coverage and original bake margins",
+  "denoise_seconds": 1.46
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "asset": "Continuous quartz surface",
+    "author": "Project procedural scripts",
+    "license": "Original project texture",
+    "repeat_m": [
+      1.5,
+      1.5
+    ]
+  },
+  {
+    "asset": "oak_veneer_01",
+    "url": "https://polyhaven.com/a/oak_veneer_01",
+    "license": "CC0",
+    "repeat_m": [
+      1.8300000429153442,
+      1.8300000429153442
+    ]
+  },
+  {
+    "asset": "herringbone_parquet",
+    "url": "https://polyhaven.com/a/herringbone_parquet",
+    "license": "CC0",
+    "repeat_m": [
+      3.4000000953674316,
+      3.4000000953674316
+    ]
+  },
+  {
+    "asset": "marble_tiles",
+    "url": "https://polyhaven.com/a/marble_tiles",
+    "license": "CC0",
+    "repeat_m": [
+      2.0,
+      2.0
+    ]
+  },
+  {
+    "asset": "long_white_tiles",
+    "url": "https://polyhaven.com/a/long_white_tiles",
+    "license": "CC0",
+    "repeat_m": [
+      1.2699999809265137,
+      1.2699999809265137
+    ]
+  }
+]

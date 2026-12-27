@@ -1,0 +1,22 @@
+{
+  "pack": "terrace",
+  "group": "day",
+  "resolution": 2048,
+  "samples": 64,
+  "seconds": 295.85,
+  "max_linear_radiance": 1.7220243215560913,
+  "fingerprint": "37e137bcd8f7079a93102d251cbe7d9584e26e3d1788c3e4ba152d8445fcc35c",
+  "physical_fingerprint": "37e137bcd8f7079a93102d251cbe7d9584e26e3d1788c3e4ba152d8445fcc35c",
+  "encoding": "RGBM",
+  "rgbm_range": 32,
+  "mean_linear_irradiance": [
+    0.5647623538970947,
+    0.5430335998535156,
+    0.5254310965538025
+  ],
+  "uv_hash": "d7857fe133b7660cb3daad447715cf60b9e58912b6cbff920892b7c5f534c8c6",
+  "raw_rgbm_range": 32,
+  "max_denoised_linear_radiance": 1.694022536277771,
+  "denoised": "Blender compositor OpenImageDenoise HDR; matching albedo/world-normal guides; six-texel coverage and original bake margins",
+  "denoise_seconds": 4.34
+}
