@@ -1,0 +1,93 @@
+[
+  {
+    "pack": "F4-Living",
+    "original_bytes": 1661056,
+    "compressed_bytes": 17592,
+    "position_bits": 18,
+    "uv_bits": 20
+  },
+  {
+    "pack": "F4-Hall",
+    "original_bytes": 925936,
+    "compressed_bytes": 8696,
+    "position_bits": 18,
+    "uv_bits": 20
+  },
+  {
+    "pack": "F4-Landing",
+    "original_bytes": 725572,
+    "compressed_bytes": 4476,
+    "position_bits": 18,
+    "uv_bits": 20
+  },
+  {
+    "pack": "F4-Open-lounge",
+    "original_bytes": 1013012,
+    "compressed_bytes": 10140,
+    "position_bits": 18,
+    "uv_bits": 20
+  },
+  {
+    "pack": "F4-Master-bed",
+    "original_bytes": 2749012,
+    "compressed_bytes": 22900,
+    "position_bits": 18,
+    "uv_bits": 20
+  },
+  {
+    "pack": "F4-Bed-2",
+    "original_bytes": 2617296,
+    "compressed_bytes": 21100,
+    "position_bits": 18,
+    "uv_bits": 20
+  },
+  {
+    "pack": "F4-Bed-3",
+    "original_bytes": 2642932,
+    "compressed_bytes": 20344,
+    "position_bits": 18,
+    "uv_bits": 20
+  },
+  {
+    "pack": "F4-Master-bath",
+    "original_bytes": 1407548,
+    "compressed_bytes": 13316,
+    "position_bits": 18,
+    "uv_bits": 20
+  },
+  {
+    "pack": "F4-Bath-2",
+    "original_bytes": 1396196,
+    "compressed_bytes": 13280,
+    "position_bits": 18,
+    "uv_bits": 20
+  },
+  {
+    "pack": "F4-Common-WC",
+    "original_bytes": 1393088,
+    "compressed_bytes": 13416,
+    "position_bits": 18,
+    "uv_bits": 20
+  },
+  {
+    "pack": "F4-Closet",
+    "original_bytes": 1580652,
+    "compressed_bytes": 8244,
+    "position_bits": 18,
+    "uv_bits": 20
+  },
+  {
+    "pack": "F4-shell",
+    "original_bytes": 2230976,
+    "compressed_bytes": 13732,
+    "position_bits": 18,
+    "uv_bits": 20
+  },
+  {
+    "pack": "F5-shell",
+    "original_bytes": 66164,
+    "compressed_bytes": 23140,
+    "position_bits": 18,
+    "uv_bits": 20
+  }
+]

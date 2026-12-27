@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<base href="./versions/guided/">
+<base href="./versions/family/">
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex">
   <title>RT Nagar | The duplex</title>
@@ -24,13 +24,13 @@
   <div id="crosshair" hidden>+</div>
   <div id="prompt" role="status"></div>
   <div id="notice" role="status"></div>
-  <footer id="help" hidden><span>WASD <i>walk</i> &middot; Shift <i>run</i> &middot; arrows / drag <i>look</i> &middot; click <i>mouse look</i> &middot; Esc <i>release</i> &middot; Space <i>jump</i> &middot; E / Enter <i>use</i> &middot; F <i>sit</i> &middot; P <i>pause movie</i> &middot; V <i>camera</i></span><span id="fps"></span></footer>
+  <footer id="help" hidden><span>WASD <i>walk</i> &middot; Shift <i>run</i> &middot; arrows / drag <i>look</i> &middot; click <i>mouse look</i> &middot; Esc <i>release</i> &middot; Space <i>jump</i> &middot; E / Enter <i>use, or switch to someone near</i> &middot; F <i>sit</i> &middot; P <i>pause movie</i> &middot; V <i>camera</i></span><span id="fps"></span></footer>
   <aside id="menu" hidden>
     <div class="menu-heading"><p class="eyebrow">MAKE YOURSELF AT HOME</p><button id="close-menu" aria-label="Close menu">&times;</button></div>
     <h2>Your visit</h2>
     <p>WASD walks; Shift runs; Space jumps where headroom permits (not on stairs).
       All four arrows or hold-and-drag turn and tilt the camera. Click the scene
-      for mouse look; Esc releases. E or Enter uses objects, F sits or stands, P pauses or resumes the theater movie,
+      for mouse look; Esc releases. E or Enter uses objects, F sits or stands. You start as the father: walk up to the mother, the son or the daughter and press E to continue as them. P pauses or resumes the theater movie,
       V changes camera. Approach seats from the open side; F walks to a clear
       front point before sitting. Pull dining chairs with E from outside their
       moving sweep. Board the swing only when stopped; F stops it before standing.
@@ -41,9 +41,10 @@
     <label>Mouse speed<input id="mouse-speed" type="range" min=".5" max="3" step=".1" value="1.2"></label>
     <label class="inline">Sound <input id="sound" type="checkbox"></label>
     <button id="photo">Save a photo</button>
-    <details><summary>About this preview &amp; credits</summary><p>The duplex only: floor 4, private stair, floor 5 and terrace. Shared core is closed. All duplex rooms and the terrace are furnished and lit. Fine furniture and reflections remain simpler than the reference; parity is not claimed.</p><p>Fire beneath the gazebo is a visual concept, not a safe-use proposal. Fire, smoke, canopy materials and cushion clearances require professional review.</p><p>    Character and recorded motion: Microsoft Rocketbox, Business Male 05, MIT (assets/ROCKETBOX-LICENSE.md). Original house, furnishings and procedural animation. Selected parquet, wood and tile maps: Poly Haven, CC0 (assets/surfaces/credits.json). Three.js, MIT. three-mesh-bvh, MIT (<a href="./vendor/three-mesh-bvh/LICENSE">licence</a>). Draco decoder, Apache-2.0 (vendor/draco/LICENSE.txt). No reference author's assets or code.</p><p>Six paintings: Cleveland Museum of Art Open Access, CC0. Teak and brass frames are original. <a href="./assets/wall-art-credits.json" target="_blank" rel="noopener">Painting titles, sources and modifications</a>.</p><p>Home theater movie: Big Buck Bunny, (c) copyright 2008, Blender Foundation / www.bigbuckbunny.org, Creative Commons Attribution 3.0 (creativecommons.org/licenses/by/3.0). Re-encoded to 720p; content unchanged.</p></details>
+    <details><summary>About this preview &amp; credits</summary><p>The duplex only: floor 4, private stair, floor 5 and terrace. Outside the front door, the shared lobby, lift and building stairs lead down to the ground floor; the walk ends at the parking. In the lift, 4, 3, 2, 1 and G choose a floor. This is a concept: a real building needs a fire door at the stairs, ventilation, a lift shaft design and the fire authority's rules, all checked by an architect. All duplex rooms and the terrace are furnished and lit. Fine furniture and reflections remain simpler than the reference; parity is not claimed.</p><p>Fire beneath the gazebo is a visual concept, not a safe-use proposal. Fire, smoke, canopy materials and cushion clearances require professional review.</p><p>    People: <a href="https://github.com/microsoft/Microsoft-Rocketbox" target="_blank" rel="noopener">Microsoft Rocketbox avatars and motions</a>, <a href="./assets/ROCKETBOX-LICENSE.md" target="_blank" rel="noopener">MIT licence</a>; faces, clothes and hair adapted, with kurta, sadri, kameez, dupatta, kurti, plait, sandals and thread work made for this home. Original house, furnishings and procedural animation. Selected parquet, wood and tile maps: Poly Haven, CC0 (assets/surfaces/credits.json). Three.js, MIT. three-mesh-bvh, MIT (<a href="./vendor/three-mesh-bvh/LICENSE">licence</a>). Draco decoder, Apache-2.0 (vendor/draco/LICENSE.txt). No reference author's assets or code.</p><p>Six paintings: Cleveland Museum of Art Open Access, CC0. Teak and brass frames are original. <a href="./assets/wall-art-credits.json" target="_blank" rel="noopener">Painting titles, sources and modifications</a>.</p><p>Home theater movie and television cartoon: Big Buck Bunny, (c) copyright 2008, Blender Foundation / www.bigbuckbunny.org, Creative Commons Attribution 3.0 (creativecommons.org/licenses/by/3.0). Re-encoded to 720p; content unchanged.</p>
+    <p>Parking daylight sky: adapted from <a href="https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky" target="_blank" rel="noopener">kloofendal_48d_partly_cloudy_puresky</a> by Greg Zaal and Jarod Guest, Poly Haven, CC0. The evening sky uses this site's dusk sky.</p></details>
   </aside>
-  <nav id="touch" aria-label="Touch movement" hidden><button data-key="KeyW" aria-label="Forward">&#8593;</button><div><button data-key="KeyA" aria-label="Left">&#8592;</button><button data-key="KeyS" aria-label="Back">&#8595;</button><button data-key="KeyD" aria-label="Right">&#8594;</button></div><div><button id="touch-e">E</button><button id="touch-f">F</button><button id="touch-p" aria-label="Pause or resume the movie">P</button></div></nav>
+  <nav id="touch" aria-label="Touch movement" hidden><button data-key="KeyW" aria-label="Forward">&#8593;</button><div><button data-key="KeyA" aria-label="Left">&#8592;</button><button data-key="KeyS" aria-label="Back">&#8595;</button><button data-key="KeyD" aria-label="Right">&#8594;</button></div><div><button id="touch-e">E</button><button id="touch-f">F</button><button id="touch-p" aria-label="Pause or resume the movie">P</button><button id="touch-r" aria-label="Recline or raise the seat" style="display:none">R</button><button id="touch-t" aria-label="Fold the tray out or away" style="display:none">T</button></div></nav>
   <script type="module" src="./app-next.mjs"></script>
 </body>
 </html>

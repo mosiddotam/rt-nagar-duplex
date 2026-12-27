@@ -1,0 +1,67 @@
+{
+ "clips": {
+  "idle": {
+   "first": 1,
+   "last": 81,
+   "duration": 2.6666666666666665,
+   "travel_m": 0.0,
+   "speed_mps": 0.0
+  },
+  "walk": {
+   "first": 1,
+   "last": 37,
+   "duration": 1.2,
+   "travel_m": 1.0677899005918396,
+   "speed_mps": 0.8898249171598664
+  },
+  "run": {
+   "first": 1,
+   "last": 24,
+   "duration": 0.7666666666666667,
+   "travel_m": 1.6359270358708236,
+   "speed_mps": 2.133817872874987
+  },
+  "start": {
+   "first": 1,
+   "last": 29,
+   "duration": 0.9333333333333333,
+   "travel_m": 0.5615357019989105,
+   "speed_mps": 0.6016453949988326
+  },
+  "stop": {
+   "first": 1,
+   "last": 54,
+   "duration": 1.7666666666666666,
+   "travel_m": 0.4954668798459244,
+   "speed_mps": 0.28045295085618366
+  },
+  "seated": {
+   "first": 1,
+   "last": 998,
+   "duration": 33.233333333333334,
+   "travel_m": 0.0,
+   "speed_mps": 0.0
+  },
+  "sit": {
+   "first": 1,
+   "last": 148,
+   "duration": 4.9,
+   "travel_m": 0.331419194831902,
+   "speed_mps": 0.06763657037385755
+  },
+  "turnLeft": {
+   "first": 1,
+   "last": 35,
+   "duration": 1.1333333333333333,
+   "travel_m": 0.07454464405823447,
+   "speed_mps": 0.0657746859337363
+  },
+  "turnRight": {
+   "first": 1,
+   "last": 41,
+   "duration": 1.3333333333333333,
+   "travel_m": 0.0528803880512074,
+   "speed_mps": 0.03966029103840555
+  }
+ }
+}

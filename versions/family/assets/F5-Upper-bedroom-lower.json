@@ -1,0 +1,22 @@
+{
+  "pack": "F5-Upper-bedroom",
+  "group": "lower",
+  "resolution": 1024,
+  "samples": 128,
+  "seconds": 24.43,
+  "max_linear_radiance": 0.07132835686206818,
+  "fingerprint": "111e6b05fca820bb4ae27a729c63391cf9da1ca0dd1c6fc8605f7600ac6de53c",
+  "physical_fingerprint": "111e6b05fca820bb4ae27a729c63391cf9da1ca0dd1c6fc8605f7600ac6de53c",
+  "encoding": "RGBM",
+  "rgbm_range": 32,
+  "mean_linear_irradiance": [
+    0.002734121633693576,
+    0.0022059744223952293,
+    0.0016718300757929683
+  ],
+  "uv_hash": "cae55172fc0a59e2bf804493ac5589dd0cf4460e0cd290e308ed69c42ca3458b",
+  "raw_rgbm_range": 32,
+  "max_denoised_linear_radiance": 0.06528003513813019,
+  "denoised": "Blender compositor OpenImageDenoise HDR; matching albedo/world-normal guides",
+  "denoise_seconds": 0.65
+}
