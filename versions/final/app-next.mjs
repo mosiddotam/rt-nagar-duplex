@@ -24,6 +24,51 @@ import {cachedRoomLoad,retryRoomAsset,createFrameQueue} from "./room-loading.mjs
 import {renderCubeFace} from "./reflections.mjs";
 import {PEOPLE,createFamily} from "./family.mjs";
 
+// BEGIN release asset revisions
+const RELEASE_ASSET_HASHES=Object.freeze({
+  "assets/F4-Landing-day.png": "d9f71987d17663ebf53e20265d80f5b391ccd3afbb80ee804bd23434d5903cc9",
+  "assets/F4-Landing-lower.png": "90a129c116db6f23c55a2f36fe58007dcab50098bba49eb1b64032f3257a7d0c",
+  "assets/F4-Landing-upper.png": "ff75a9c22b4b862cc9d4c38c00a14ea71ff28689b00f9eef67cb58b991b6c544",
+  "assets/F4-shell-day.png": "f47ab2b27a96c8853bf80a3c45a524f31285d33014edcb6a3a9aa952f646fda9",
+  "assets/F4-shell-lower.png": "a1b7f7f0da4f83ebb46fb4015f942683335412fda9d6b248df28ffafdd730b13",
+  "assets/F4-shell-upper.png": "faae940dcd558880b5ac8a2b03953fbd6164c86468f01c522d22089086162aed",
+  "assets/F5-Arrival-landing-day.png": "e2ecfe57f3916dfe3be9afbd91988f21e3bca781aebf3167ec3b63d5388c5f3f",
+  "assets/F5-Arrival-landing-upper.png": "4b21c22c7b00923ba5637f8daaaee287869e6933c05ca2213e5cb928b76abc12",
+  "assets/F5-shell-day.png": "0a0609cfa1b500d4bff72953699f6968fe3660c117bd6c64d7796319a388a45d",
+  "assets/F5-shell-lower.png": "68aba1fb05bdb994475800dee2950ad0df49e0698a83769212f9961105decadd",
+  "assets/F5-shell-upper.png": "0d1c26b55f6e83c44722cd2dafacf6b3422463c047003be2e51bdc9e4a8c1f91",
+  "assets/indian-parts.json": "845a5a27bfe3c80943c74cebb2043e4ec36f5ae8c404b0dc45aaa9df19d7c6ae",
+  "assets/previews/F4-Landing-day-entry.png": "cce6843ab53b3d605ac1bb3b0c7dbc5754b67cfd0b2ea71c88c1db9039333aa7",
+  "assets/previews/F4-Landing-day.png": "e1f0e209e389c501f55aca715c6a294b276336082e5a7cdcbbec5b224c5c828b",
+  "assets/previews/F4-Landing-lower-entry.png": "a19330a84b201ae888d8ac22498ae89f4416f8d332d336e73f5cde164f266d96",
+  "assets/previews/F4-Landing-lower.png": "2cb4c3e6b13867639f5e272fb51002b93b67724ca7c714205a4f2f0f6d2132a1",
+  "assets/previews/F4-Landing-upper-entry.png": "37bccd7e5b5d33a1cc1cd57c7b8f017a49ce3ef072a8207c3351b372b69036a2",
+  "assets/previews/F4-Landing-upper.png": "438cf2974935506de9c6ef7c0c23b624024cb26055857767405ccc870c1a9e4c",
+  "assets/previews/F4-shell-day-entry.png": "4791e5c88abe77f612cb8d9d3fbeb3c0ca69bfb8b1a5d1ee36edb4b3bfe5cdcc",
+  "assets/previews/F4-shell-day.png": "0c41a868f55f0dbbed8c101cb397de85ab70ea2e1b64fbd16e479a352a6e1561",
+  "assets/previews/F4-shell-lower-entry.png": "aeeeb29c3c1eef3b07040de2396a1555d9052151689482d538da81b3f34b189f",
+  "assets/previews/F4-shell-lower.png": "5eb1b4d7c0b7e8fe152dad4ffa8da7a8f031a8a7bbe98ce350e82ca1c4a4f069",
+  "assets/previews/F4-shell-upper-entry.png": "2f1f98fb5a804ca13b90e3ffefa3bf568a9afcd5ebcdb02b74accd627d88d304",
+  "assets/previews/F4-shell-upper.png": "c0726da88b9a7868729b7be133ddb6a401221d456483f393a7c5fe3398db4bf3",
+  "assets/previews/F5-Arrival-landing-day.png": "d6f492c397036a5d3b01b0fb64fed08e5918900dd65f4a3786bd959927e623fc",
+  "assets/previews/F5-Arrival-landing-upper.png": "6296f469a228527d9c2991f9c92a4f3fd9eac90d6ec950c46f1c480802a3957c",
+  "assets/previews/F5-shell-day.png": "fa74b20a3550539d3c4bb33f9032422d8797218fa93b144a2c034265ea73b229",
+  "assets/previews/F5-shell-lower.png": "9ffa7e4ab0bacd2d0a123b238a407f495558009795205e631c429aab92ff50b0",
+  "assets/previews/F5-shell-upper.png": "e311e78af7273ca2cbb72eb1bfd9dc9498c90ed0846c47775b5a39fdaab77ddf"
+});
+function releaseAssetURL(path){
+  const root=new URL(".",document.baseURI),url=new URL(path,document.baseURI);
+  if(url.origin===root.origin&&url.pathname.startsWith(root.pathname)){
+    const key=decodeURIComponent(url.pathname.slice(root.pathname.length));
+    if(Object.hasOwn(RELEASE_ASSET_HASHES,key)){
+      url.searchParams.set("v",RELEASE_ASSET_HASHES[key]);return url.href;
+    }
+  }
+  return path;
+}
+// END release asset revisions
+
+
 const $=id=>document.getElementById(id);
 performance.setResourceTimingBufferSize(4096);
 const indianMaterials=createIndianMaterials(THREE);
@@ -692,7 +737,7 @@ function loadPack(definition){
 async function performLoadPack(definition,preview=false,entry=false){
   const name=definition.id,model=roomModels.get(name).model;
   const encoded=await Promise.all(["day","lower","upper","fire"].map(async group=>{
-    const url=`./assets/${preview?"previews/":""}${name}-${group}${entry?"-entry":""}.png`;
+    const url=releaseAssetURL(`./assets/${preview?"previews/":""}${name}-${group}${entry?"-entry":""}.png`);
     return retryRoomAsset(()=>loadLightmap(url),url);
   }));
   const size=preview?(entry?512:128):definition.resolution;
@@ -1020,7 +1065,7 @@ async function load(){
     const nativeFloor=metadata.pack_manifest.filter(pack=>pack.floor==="F4");
     // A floor's new doors, seats and lamps come in once all its rooms have the new furniture.
     const furnished=["F4","F5"].filter(floor=>metadata.pack_manifest.every(pack=>pack.floor!==floor||pack.indian));
-    const indianParts=await loadIndianParts("./assets/indian-parts.json",metadata,furnished);
+    const indianParts=await loadIndianParts(releaseAssetURL("./assets/indian-parts.json"),metadata,furnished);
     indian=createIndianInteractions({parts:indianParts,
       scene,state,doorItems,packs,roomModels,motion:()=>recordedMotion,theater:()=>theater,notify,audio(){ensureAudio();return audio;}});
     addNativeFurnitureBounds();
@@ -1065,6 +1110,7 @@ async function load(){
       doorItems.push({...item,object,aimLocal,rest:object.quaternion.clone(),origin:object.position.clone(),progress:0,target:0});
       if(item.solid!==false)object.traverse(part=>{if(part.isMesh)solidMeshes.push(part);});
     }
+    pairLeaves();
     controls.push(...(metadata.controls||[]).filter(c=>c.kind==="light"&&!roomModels.get(c.room)?.definition.clay).map(c=>({...c,on:true})));
     setupLightMenu();
     const waterControls=(metadata.controls||[]).filter(c=>c.kind==="water");
@@ -1201,6 +1247,24 @@ function setupPlaces(){
   if(metadata.pack_manifest.some(pack=>pack.id==="F4-Kitchen"&&pack.indian)){
     // The native hood is hollow. Camera-only bottom/side margins keep the shoulder view in front, not under or beside it.
     cameraBounds.push(new THREE.Box3(v(12.9285-.3,3.4300,1.9004-.2),v(13.7715+.3,2.9285,2.6590)));
+  }
+  // Native picture-light strips are thin and their brass shades project back
+  // towards the wall. Lower camera-only envelopes stop the view in front of them.
+  const pictureLights=[
+    ["F4-Living",12.373,1.9395,-5.716,12.387,1.943,-5.384],
+    ["F4-Bed-2",1.394,2.0855,-10.307,1.726,2.089,-10.293],
+    ["F4-Bed-3",12.793,2.0855,-9.366,12.807,2.089,-9.034],
+    ["F4-Master-bath",3.834,2.0825,-6.457,4.166,2.086,-6.443],
+    ["F4-Master-bed",2.234,1.9715,-.3571,2.5661,1.975,-.343],
+    ["F4-Open-lounge",7.394,1.9655,-8.1571,7.726,1.969,-8.143],
+    ["F4-Open-lounge",6.674,1.9655,-8.1571,7.0061,1.969,-8.143],
+    ["F4-shell",9.234,3.4554,-10.3071,9.5661,3.459,-10.293],
+    ["F5-Upper-bedroom",12.793,4.9724,-9.2661,12.807,4.976,-8.934],
+  ];
+  for(const [id,x0,y0,z0,x1,y1,z1] of pictureLights){
+    if(!metadata.pack_manifest.some(pack=>pack.id===id&&pack.indian))continue;
+    cameraBounds.push(new THREE.Box3(new THREE.Vector3(x0-.18,y0-.30,z0-.18),
+      new THREE.Vector3(x1+.18,y1+.07,z1+.18)));
   }
   for(const wall of metadata.colliders.filter(c=>/^F[45] wall\d/.test(c.name))){
     interactionWalls.push(new THREE.Box3(v(wall.rect[0],wall.rect[3],wall.z0),v(wall.rect[2],wall.rect[1],wall.z1)));
@@ -1466,6 +1530,7 @@ function interact(){
     notify("Sit on the stopped swing, or step outside its sweep before moving it.");return;
   }
   for(const member of item.pair?doorItems.filter(d=>d.pair===item.pair):[item])member.target=target;
+  if(item.rival&&target)item.rival.target=0;
   if(item.tone!=="none")tone(item.tone||"door");
 }
 function recline(){indian?.recliners.recline();}
@@ -1547,6 +1612,7 @@ let roomCulling;
 // while he still stands in its way; otherwise two half-open leaves could shut him in. One that had hardly started
 // goes back by itself.
 function wouldMove(item){
+  if(item.short===item.target)return 0;
   if(item.halted==null||item.target!==item.progress||item.progress<=0||item.progress>=1)return item.target>.5?0:1;
   for(let p=item.progress;p!==item.halted;){
     p=item.halted>p?Math.min(1,p+.02):Math.max(0,p-.02);
@@ -1554,9 +1620,64 @@ function wouldMove(item){
   }
   return item.halted;
 }
+// A bathroom's door and the door of its washbasin cabinet swing over the same floor. The bathroom's door goes first: it
+// waits while an open cabinet door in its way shuts. The cabinet's door stops short of it. How far the cabinet can open is
+// noted for every position of the bathroom's door.
+// The fridge and the kitchen cabinet beside it can't stand open together: whichever he opens waits while the other shuts,
+// and then opens all the way.
+const LEAF_STEPS=50;
+function leafCorners({rect,pivot,angle},progress){
+  const c=Math.cos(angle*progress),s=Math.sin(angle*progress);
+  return [[0,1],[2,1],[2,3],[0,3]].map(([i,j])=>{
+    const x=rect[i]-pivot[0],y=rect[j]-pivot[1];return [pivot[0]+x*c-y*s,pivot[1]+x*s+y*c];
+  });
+}
+function leavesMeet(a,b){
+  return ![a,b].some(leaf=>[0,1].some(i=>{
+    const x=leaf[i+1][0]-leaf[i][0],y=leaf[i+1][1]-leaf[i][1],gap=.01*Math.hypot(x,y);
+    const along=corners=>corners.map(p=>p[0]*x+p[1]*y),one=along(a),other=along(b);
+    return Math.max(...one)+gap<Math.min(...other)||Math.max(...other)+gap<Math.min(...one);
+  }));
+}
+function pairLeaves(){
+  const leaves=doorItems.filter(d=>d.pack&&d.kind==="door"&&d.solid!==false),steps=[...Array(LEAF_STEPS+1).keys()].map(i=>i/LEAF_STEPS);
+  // How far flap can open for every position of door.
+  const freeBeside=(door,flap)=>{
+    const flaps=steps.map(p=>leafCorners(flap,p));
+    return steps.map(p=>{
+      const leaf=leafCorners(door,p),met=flaps.findIndex(corners=>leavesMeet(leaf,corners));
+      return met<0?1:Math.max(0,met-1)/LEAF_STEPS;
+    });
+  };
+  for(const flap of leaves.filter(d=>d.subtype==="cabinet"))for(const door of leaves.filter(d=>(!d.subtype||d.subtype==="fridge")&&!d.machine&&d.floor===flap.floor)){
+    if(Math.hypot(door.pivot[0]-flap.pivot[0],door.pivot[1]-flap.pivot[1])>2||door.z0>=flap.z1||flap.z0>=door.z1)continue;
+    const free=freeBeside(door,flap);
+    if(free.every(p=>p===1))continue;
+    (door.flaps??=[]).push({flap,free});
+    if(door.subtype==="fridge"){(flap.flaps??=[]).push({flap:door,free:freeBeside(flap,door)});door.rival=flap;flap.rival=door;}
+    else flap.beside={door,free};
+  }
+}
+const leastFree=(free,{progress:a,target:b})=>Math.min(...free.slice(Math.floor(Math.min(a,b)*LEAF_STEPS),Math.ceil(Math.max(a,b)*LEAF_STEPS)+1));
+function givesWay(item){
+  if(item.target===item.progress){item.asked=null;return false;}
+  for(const {flap,free} of item.flaps||[]){
+    if(flap.progress<=leastFree(free,item)){if(item.asked===flap)item.asked=null;continue;}
+    if(item.asked!==flap){item.asked=flap;flap.target=0;notify(plainName(flap).replace(/^t/,"T")+" closes first.");}
+    // It was stopped or opened again: so this door stays as it is.
+    else if(flap.target!==0)item.target=item.progress;
+    item.v=0;return true;
+  }
+  if(!item.beside||item.target<item.progress)return false;
+  const {door,free}=item.beside,most=leastFree(free,door);
+  if(item.target<=most)return false;
+  if(door.target!==door.progress){item.v=0;return true;}
+  item.target=item.short=Math.max(item.progress,most);
+  return false;
+}
 function updateDoors(dt){
   for(const item of doorItems){
-    if(indian.moves(item,dt))continue;
+    if(indian.moves(item,dt)||givesWay(item))continue;
     const carried=state.sitting?.carrier===(item.node||item.id);
     if(carried&&!item.pack&&Math.abs(item.target-item.progress)>.001){
       item.target=item.progress;notify("Stand up before moving the chair.");
@@ -1802,12 +1923,13 @@ function indexSolids(most=Infinity){
   }
 }
 // Distance to the first solid between near and far along the ray set in cast, or Infinity.
-function solidDistance(near,far){
+function solidDistance(near,far,meshes=solidMeshes){
   if(state.ready)indexSolids(1);
   cast.near=near;cast.far=far;cast.firstHitOnly=true;
   let distance=Infinity;
-  for(const mesh of solidMeshes){
-    if(!mesh.geometry)continue;
+  for(let i=0;i<meshes.length;i++){
+    const mesh=meshes[i],ball=meshes.balls?.[i];
+    if(!mesh.geometry||ball&&(cast.ray.distanceSqToPoint(ball.center)>ball.radius**2||ball.center.distanceTo(cast.ray.origin)>ball.radius+cast.far))continue;
     const hits=[];acceleratedRaycast.call(mesh,cast,hits);
     for(const hit of hits)if(hit.distance<distance)cast.far=distance=hit.distance;
   }
@@ -1833,50 +1955,145 @@ function solidBelow(points,depth,part=null){
     return best;
   });
 }
+// The solids that touch a ball round center: the camera looks round him many times a frame, and most of the home is too far
+// away. "balls" are the spheres round them, for solidDistance to leave out what a line misses.
+function solidsNear(center,radius){
+  const near=[];near.balls=[];
+  for(const mesh of solidMeshes){
+    const {geometry,isInstancedMesh,matrixWorld}=mesh;let ball=null;
+    if(!geometry)continue;
+    if(!isInstancedMesh){
+      if(!geometry.boundingSphere)geometry.computeBoundingSphere();
+      ball=geometry.boundingSphere.clone().applyMatrix4(matrixWorld);
+      if(ball.center.distanceTo(center)>=ball.radius+radius)continue;
+    }
+    near.push(mesh);near.balls.push(ball);
+  }
+  return near;
+}
 // How far the camera can go from his head along offset before a wall, a window or furniture is in the way.
-function openBehind(head,offset){
+function openBehind(head,offset,meshes,seen){
   const reach=offset.length();cast.set(head,offset.clone().normalize());
-  const solid=solidDistance(.025,reach);
+  const solid=solidDistance(.025,reach,meshes);
   let distance=solid<Infinity?Math.max(.12,solid-.12):reach;
   for(const box of cameraBounds){
     const hit=cast.ray.intersectBox(box,new THREE.Vector3());
     if(hit)distance=Math.min(distance,Math.max(.12,hit.distanceTo(head)-.12));
   }
+  if(seen&&distance<reach-.001)seen.push({age:0,at:cast.ray.at(distance+.12,new THREE.Vector3())});
   return distance;
 }
-// The camera's place behind him. It is eased from room to room, slides in behind him where a door frame would come
-// between them, comes closer before a wall does, and moves back out slowly.
-const behind={head:null,back:0,side:0,up:0,fov:0,share:1,far:0,yaw:0,turn:0};
+// The camera's place behind him: "at" is where it is eased to from room to room, "rate" how fast that changes. It slides
+// in behind him where a door frame would come between them, and moves back out slowly. SOON are the next moments, in
+// seconds: he goes on walking and turning as he does now, so the camera already comes closer, at PULL metres a second,
+// for the wall that will be behind him then, and is there in time.
+const behind={head:null,at:{back:0,side:0,up:0,fov:0,share:1},rate:{back:0,side:0,up:0,fov:0,share:0},far:0,goal:0,speed:0,yaw:0,turn:0,lobby:false,seen:[]};
+const SOON=[.05,.1,.16,.23,.31,.4,.5],PULL=2.4,CLOSE=.55;
+// Edges beside the line from his head to the camera, by angle: each lets the camera out by SLOPE metres a radian. So it is
+// already coming in while an edge swings towards the line, and not only when it gets there.
+const BESIDE=[.08,.17,.28,.42,.6,.85],SLOPE=2.6;
+function roomBeside(head,way,meshes,dt,slope){
+  const reach=way.length(),up=THREE.Object3D.DEFAULT_UP,across=way.clone().cross(up).normalize();
+  behind.seen=behind.seen.filter(point=>(point.age+=dt)<.4);
+  for(const angle of BESIDE)for(const side of [-angle,angle])openBehind(head,way.clone().applyAxisAngle(up,side),meshes,behind.seen);
+  for(const angle of [-.4,-.18,.18,.4])openBehind(head,way.clone().applyAxisAngle(across,angle),meshes,behind.seen);
+  let room=reach;const to=new THREE.Vector3();
+  for(const {at} of behind.seen){to.subVectors(at,head);room=Math.min(room,to.length()-.12+slope*to.angleTo(way));}
+  return Math.max(.12,room);
+}
+// Where key will be after t seconds on its way to want, and how fast it is then: a start and an end without a jolt.
+function eased(key,want,t){
+  const pace=key==="share"?9:7,from=behind.at[key]-want,push=behind.rate[key]+pace*from,left=Math.exp(-pace*t);
+  return [want+(from+push*t)*left,(push-pace*(from+push*t))*left];
+}
 function placeBehind(head,forward,want,dt){
   const moved=behind.head?head.clone().sub(behind.head):null,cut=!moved||moved.length()>.8;
-  const near=(value,target,speed)=>cut?target:THREE.MathUtils.damp(value,target,speed,dt);
-  for(const key of ["back","side","up","fov"])behind[key]=near(behind[key],want[key],5);
-  const right=new THREE.Vector3(Math.cos(state.yaw),0,Math.sin(state.yaw)).multiplyScalar(Math.min(1,camera.aspect));
-  const offset=share=>{
-    const result=forward.clone().multiplyScalar(-behind.back).addScaledVector(right,behind.side*share);result.y+=behind.up;return result;
+  const ease=(key,to)=>{[behind.at[key],behind.rate[key]]=cut?[to,0]:eased(key,to,dt);};
+  for(const key of ["back","side","up","fov"])ease(key,want[key]);
+  const up=THREE.Object3D.DEFAULT_UP,right=new THREE.Vector3(Math.cos(state.yaw),0,Math.sin(state.yaw)).multiplyScalar(Math.min(1,camera.aspect));
+  const offset=(share,after=0,turn=0)=>{
+    const [back,side,rise]=["back","side","up"].map(key=>eased(key,want[key],after)[0]);
+    const result=forward.clone().multiplyScalar(-back).addScaledVector(right,side*share);result.y+=rise;return result.applyAxisAngle(up,-turn);
   };
-  // Looking a third of a second ahead lets the camera be there before the frame is.
-  const walks=!state.sitting&&!state.avatarTransition,ahead=walks&&!cut&&dt>0?head.clone().addScaledVector(moved.setY(0),Math.min(24,.35/dt)):null;
-  behind.turn=ahead?near(behind.turn,Math.atan2(Math.sin(state.yaw-behind.yaw),Math.cos(state.yaw-behind.yaw))/dt,12):0;behind.yaw=state.yaw;
+  const walks=!state.sitting&&!state.avatarTransition,meshes=solidsNear(head,4.4),soon=[];
+  behind.turn=!cut&&dt>0?THREE.MathUtils.damp(behind.turn,Math.atan2(Math.sin(state.yaw-behind.yaw),Math.cos(state.yaw-behind.yaw))/dt,30,dt):0;behind.yaw=state.yaw;
+  if(walks&&!cut&&dt>0){
+    const pace=moved.setY(0).divideScalar(dt),stairs=onStairs(),spot=head.clone();let stopped=pace.length()<.05;
+    for(const t of SOON){
+      const turn=behind.turn*.5*(1-Math.exp(-t/.5));
+      if(!stopped){
+        const next=pace.clone().applyAxisAngle(up,-turn/2).multiplyScalar(t).add(head),point=[next.x,-next.z,state.position[2]];
+        if(stairs)next.y+=(point[2]=stairHeight(point[0],point[1],state.position[2]))-state.position[2];
+        stopped=blocked(point,metadata.colliders,WALK_RADIUS*.9)||doorsBlock(point);
+        if(!stopped)spot.copy(next);
+      }
+      soon.push({t,turn,head:spot.clone()});
+    }
+  }
   let share=1;
   if(walks){
     let best=0;
-    for(const option of [1,.7,.4]){
-      const way=offset(option),reach=way.length();
-      const open=Math.min(openBehind(head,way),ahead?openBehind(ahead,way):reach)/reach+(Math.abs(option-behind.share)<.16?.06:0);
+    for(const option of [1,.6,.2,-.2]){
+      let open=1;
+      for(const {t,turn,head:spot} of [{t:0,turn:0,head},soon[3],soon[6]].filter(Boolean)){
+        const way=offset(option,t,turn);open=Math.min(open,openBehind(spot,way,meshes)/way.length());
+      }
+      if(Math.abs(option-behind.at.share)<.16)open+=.06;
       if(open>best+.04){best=open;share=option;}
       if(open>.97)break;
     }
   }
-  behind.share=near(behind.share,share,7);(behind.head||=new THREE.Vector3()).copy(head);
-  const way=offset(behind.share),open=openBehind(head,way);
-  // While he turns, the camera comes in before the wall it is swinging towards.
-  const swing=THREE.MathUtils.clamp(behind.turn*.35,-.6,.6);
-  const goal=Math.abs(swing)>.1?Math.min(open,openBehind(head,way.clone().applyAxisAngle(THREE.Object3D.DEFAULT_UP,-swing))):open;
-  behind.far=Math.min(open,near(behind.far,goal,goal<behind.far?12:4));
-  if(Math.abs(camera.fov-behind.fov)>.02){camera.fov=behind.fov;camera.updateProjectionMatrix();}
+  ease("share",share);(behind.head||=new THREE.Vector3()).copy(head);
+  if(cut)behind.seen=[];
+  const way=offset(behind.at.share),open=openBehind(head,way,meshes,behind.seen);
+  // hurry: the speed at which it is there in time for what comes next. least: how far in that takes it, and no further.
+  let hurry=0,least=Infinity;
+  for(const {t,turn,head:spot} of soon){
+    const later=offset(eased("share",share,t)[0],t,turn),room=openBehind(spot,later,meshes,behind.seen);
+    if(room>later.length()-.001)continue;
+    const stop=Math.max(CLOSE,room),haste=(behind.far-stop)/t;
+    hurry=Math.max(hurry,haste);if(haste>PULL)least=Math.min(least,stop);
+  }
+  // While he sits and looks one way, nothing swings towards the line.
+  const goal=Math.min(open,Math.max(CLOSE,roomBeside(head,way,meshes,dt,walks?SLOPE:SLOPE+30*Math.exp(-6*Math.abs(behind.turn)))));
+  if(cut){behind.far=open;behind.speed=0;}
+  else if(dt>0){
+    let speed=THREE.MathUtils.clamp(goal<behind.far?(goal-behind.far)*14+Math.min(0,(goal-behind.goal)/dt):(goal-behind.far)*4,-(hurry>0?9:5),2.6);
+    if(hurry>PULL)speed=Math.min(speed,-hurry);
+    behind.speed=THREE.MathUtils.damp(behind.speed,speed,speed<0||behind.speed<0?(hurry>PULL?80:30):9,dt);
+    const next=behind.far+behind.speed*dt,stop=Math.min(behind.far,goal,least);
+    behind.far=Math.max(next,stop);if(next<stop)behind.speed=0;
+  }
+  if(behind.far>open){behind.far=open;behind.speed=Math.min(0,behind.speed);}
+  behind.goal=goal;
+  if(Math.abs(camera.fov-behind.at.fov)>.02){camera.fov=behind.at.fov;camera.updateProjectionMatrix();}
   camera.position.copy(head).add(way.setLength(behind.far));
   return behind.far;
+}
+// From the lobby's camera back to this one: it starts where the other one left the view.
+function takeOver(from,forward){
+  const level=Math.cos(state.pitch)||1,back=-(from.x*forward.x+from.z*forward.z)/level**2;
+  Object.assign(behind.at,{back,side:(from.x*Math.cos(state.yaw)+from.z*Math.sin(state.yaw))/Math.min(1,camera.aspect),up:from.y+back*forward.y,fov:camera.fov,share:1});
+  for(const key in behind.rate)behind.rate[key]=0;
+  behind.far=from.length();behind.speed=behind.turn=0;behind.yaw=state.yaw;
+}
+// The camera slides round the others of the family, or over them, and never through them.
+function keepOffPeople(){
+  const UP=THREE.Object3D.DEFAULT_UP,out=new THREE.Vector3();
+  for(const person of family?.people||[]){
+    if(person===family.current)continue;
+    const {size}=person.body.state,at=person.head.matrixWorld.elements,near=.3*size,far=.6*size,place=camera.position;
+    out.set(place.x-at[12],Math.max(0,place.y-at[13]),place.z-at[14]);
+    const apart=out.length();
+    if(apart>=far||place.y<at[13]-1.7*size)continue;
+    if(apart<.01)out.copy(UP);else out.divideScalar(apart);
+    const step=(near+(far-near)*apart/far)-apart;
+    for(const way of [out,UP,out.clone().negate()]){
+      const most=way===out||way===UP?step:step+2*apart;
+      cast.set(place,way);if(solidDistance(.001,most+.1)<Infinity)continue;
+      place.addScaledVector(way,most);break;
+    }
+  }
 }
 function updateCamera(dt=1/60){
   state.cameraGround=state.cameraGround==null?state.position[2]:
@@ -1891,7 +2108,9 @@ function updateCamera(dt=1/60){
     if(camera.fov!==55){camera.fov=55;camera.updateProjectionMatrix();}
     behind.head=null;camera.position.copy(head);camera.lookAt(head.clone().add(forward));return;
   }
-  if(core?.thirdPerson(dt,head)){behind.head=null;return;}
+  const from=behind.head&&behind.head.distanceTo(head)<.8?camera.position.clone().sub(behind.head):null;
+  if(core?.thirdPerson(dt,head,from)){(behind.head||=new THREE.Vector3()).copy(head);behind.lobby=true;keepOffPeople();return;}
+  if(behind.lobby){behind.lobby=false;if(from)takeOver(from,forward);else behind.head=null;}
   const lying=indian?.recliners.leaned,leaned=lying||seatedGaze?.leaned,shift=lying?indian.recliners.shift:seatedGaze?.shift;
   if(leaned)head.sub(shift);
   const level=metadata?.layout.levels.find(l=>l.id===(state.position[2]>=2?"F5":"F4"));
@@ -1918,7 +2137,7 @@ function updateCamera(dt=1/60){
     distance=face.distanceTo(camera.position);
   }
   if(state.avatar)state.avatar.visible=distance>.45;
-  camera.lookAt(head);
+  keepOffPeople();camera.lookAt(head);
 }
 function onStairs(){
   if(core?.onStairs())return true;

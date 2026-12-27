@@ -31,7 +31,7 @@ export function presetLightWeights(preset, fire, definition, disabled = false, s
     night: [0, .18, .24, fire ? 2 : 0],
   }[preset];
   if (!settings) throw Error("Unknown lighting preset: " + preset);
-  const terrace = definition.id === "terrace" || (preset !== "night" && definition.id === "F5-shell");
+  const terrace = definition.id === "terrace";
   const lowerDay = definition.floor === "F4" && preset === "day";
   const nativeDay = definition.indian && preset === "day";
   const enclosed = ["F4-Bath-2", "F4-Common-WC", "F4-Closet", "F4-Master-bath", "F5-Bathroom"].includes(definition.id);
@@ -39,6 +39,7 @@ export function presetLightWeights(preset, fire, definition, disabled = false, s
     if (index === 0 && preset === "night" && moonlitRoom(definition))
       value = (definition.indian ? 6.3 : .7) * .04;
     if (index === 0 && preset === "evening" && definition.id === "F4-shell") value = .16;
+    if (index === 0 && preset === "evening" && definition.id === "F5-shell") value = .13; // between F4-shell and the landing: one wall, no step
     if (terrace) value *= index === 0 ? definition.indian ? 1 : 2.4 : index === 2 ? 1.6 : 1;
     if (nativeDay && index === 0) value = 6.3;
     else if (lowerDay && index === 0) value *= 1.5;

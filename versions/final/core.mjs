@@ -612,9 +612,13 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
     if(!open()||a[2]<-.5)test([12.4,3.85,a[2]-4,12.65,4.85,a[2]+2]);
     return best;
   }
-  const seen={side:null,offset:null,aim:null};
-  function thirdPerson(dt,head){
+  const seen={side:null,offset:null,aim:null,age:9,yaw:0,turn:0,head:new THREE.Vector3()},later=new THREE.Vector3();
+  // from: where the view was, seen from his head, when he comes in from the home. This camera sets out from there.
+  function thirdPerson(dt,head,from=null){
     if(!inside()){seen.offset=seen.aim=null;return false;}
+    const enters=from&&!seen.offset,cut=!from;
+    if(enters){seen.offset=from.clone();seen.aim=new THREE.Vector3();seen.side=null;seen.age=0;}
+    seen.age+=dt;
     const a=[head.x,-head.z,head.y],riding=inCar(),stairs=inStair();
     const forward=[Math.sin(state.yaw)*Math.cos(state.pitch),Math.cos(state.yaw)*Math.cos(state.pitch),-Math.sin(state.pitch)];
     const [back,up]=riding?[1.0,.34]:stairs?[2.0,1.0]:[1.3,.34],level=Math.hypot(forward[0],forward[1])||1;
@@ -628,12 +632,26 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
     }
     seen.side=best.side;
     offset.set(best.d[0],best.d[2],-best.d[1]).multiplyScalar(best.far);
-    seen.offset=seen.offset?seen.offset.lerp(offset,1-Math.exp(-9*dt)):offset.clone();
+    const was=seen.offset?.length(),pace=Math.min(9,2+14*seen.age);
+    seen.offset=seen.offset?seen.offset.lerp(offset,1-Math.exp(-pace*dt)):offset.clone();
     const length=Math.max(1e-4,seen.offset.length());ray.copy(seen.offset).divideScalar(length);
     let distance=reach(a,[ray.x,-ray.z,ray.y],length);
+    // A wall edge that the view will swing behind in the next moments: it already comes closer, and is there in time.
+    const walked=later.subVectors(head,seen.head).divideScalar(dt||1),walks=walked.length()<4?[walked.x,-walked.z]:[0,0];
+    seen.turn=!cut&&dt>0?THREE.MathUtils.damp(seen.turn,Math.atan2(Math.sin(state.yaw-seen.yaw),Math.cos(state.yaw-seen.yaw))/dt,30,dt):0;seen.yaw=state.yaw;seen.head.copy(head);
+    if(was&&!cut&&!riding&&dt>0){
+      let hurry=0,least=Infinity;
+      for(const t of [.05,.1,.16,.23,.31,.4]){
+        later.copy(offset).applyAxisAngle(THREE.Object3D.DEFAULT_UP,-seen.turn*.5*(1-Math.exp(-t/.5)));later.lerpVectors(seen.offset,later,1-Math.exp(-pace*t));
+        const size=Math.max(1e-4,later.length()),room=reach([a[0]+walks[0]*t,a[1]+walks[1]*t,a[2]],[later.x/size,-later.z/size,later.y/size],size);
+        if(room>size-.001)continue;
+        const stop=Math.max(.55,room),haste=(was-stop)/t;hurry=Math.max(hurry,haste);if(haste>1.5)least=Math.min(least,stop);
+      }
+      if(hurry>1.5)distance=Math.min(distance,Math.max(least,was-hurry*dt));
+    }
     if(!riding&&open()&&a[2]>-.5&&a[0]<14.1)distance=Math.min(distance,Math.max(.12,solidDistance(head,ray,length)-.1));
     if(distance<length)seen.offset.setLength(Math.max(distance,.02));
-    const fov=riding?86:80;if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix();}
+    const fov=cut?riding?86:80:THREE.MathUtils.damp(camera.fov,riding?86:80,5,dt);if(Math.abs(camera.fov-fov)>.001){camera.fov=fov;camera.updateProjectionMatrix();}
     camera.position.copy(head).addScaledVector(ray,distance);
     if(state.avatar)state.avatar.visible=distance>.45;
     // On the stairs he looks down the flight, so the picture shows the steps in front of him, not only his back.
