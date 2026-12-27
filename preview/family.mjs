@@ -19,7 +19,7 @@ const wrap=angle=>Math.atan2(Math.sin(angle),Math.cos(angle)),gap=(a,b)=>Math.hy
 const level=(a,b)=>Math.abs(a[2]-b[2])<1.2,random=(from,to)=>from+Math.random()*(to-from);
 const world=bone=>bone.getWorldPosition(new THREE.Vector3()),turned=bone=>bone.getWorldQuaternion(new THREE.Quaternion());
 
-export function createFamily({state,keys,scene,camera,metadata,indian,doorItems,theater,as,animate,free,doorsBlock,open,notify}){
+export function createFamily({state,keys,scene,camera,metadata,indian,doorItems,theater,as,animate,free,doorsBlock,open,notify,surface}){
   const people=[];let current=null;
   const find=id=>people.find(person=>person.id===id),itemOf=node=>doorItems.find(item=>item.node===node);
   const own=person=>person===current?state:person.body.state;
@@ -264,6 +264,7 @@ export function createFamily({state,keys,scene,camera,metadata,indian,doorItems,
     if(!current)return;
     current.at=state.position;current.body.state.position=state.position;
     talk(dt);cartoon.update(dt);
+    for(const person of people)shades.update(person,own(person),dt);
     const wish=wayWanted();
     frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
     for(const person of others()){
@@ -304,6 +305,7 @@ export function createFamily({state,keys,scene,camera,metadata,indian,doorItems,
   }
   const forbids=entry=>Boolean(current?.child)&&(entry?.type==="fire"||Boolean(entry?.item)&&FIRE.test([entry.item.id,entry.item.node,entry.item.label].join(" ")));
 
+  const shades=createSeatShades(surface,sitting=>sitting.recliner?indian.object({node:sitting.recliner.replace("#","/seat#")}):null);
   const cartoon=createCartoon({state,scene,television:()=>metadata.layout.family===false?null:television(),theater,open,notify});
   return {people,add,start,alone,update,near,become,blocks,holds,clearSpot,forbids,keepSeats,
     get current(){return current;},
@@ -311,6 +313,62 @@ export function createFamily({state,keys,scene,camera,metadata,indian,doorItems,
     others:()=>others().map(({body:{state:{avatar,position,sitting}}})=>({avatar,position,sitting})),
     get status(){return {current:current?.id,talking:speech.who?.id||null,television:cartoon.status,
       people:people.map(person=>({id:person.id,position:[...own(person).position],yaw:own(person).avatarYaw,sitting:own(person).sitting?.id||null,steps:Boolean(person.path),passable:person.passable>0}))};}};
+}
+
+// ---- Shadow on the seat -----------------------------------------------------------------------------------------------
+// A soft dark plane under whoever sits. It is laid over the cushion once and then belongs to the seat, so that it moves
+// with a chair, the swing or a recliner. It multiplies, so that it can only darken, also on a dark seat. surface(points,depth,part) gives the first solid below each point: {y,object} or null;
+// partOf(seat) the part to look at where the seat isn't among the solids.
+function createSeatShades(surface,partOf){
+  const WIDE=.72,LONG=.70,AHEAD=.05,N=12,DARK=.67,canvas=document.createElement("canvas");canvas.width=canvas.height=128;
+  const pen=canvas.getContext("2d"),gradient=pen.createRadialGradient(64,64,4,64,64,63);
+  for(const [at,a] of [[0,.9],[.4,.8],[.58,.5],[.76,.18],[.9,.04],[1,0]])gradient.addColorStop(at,`rgba(140,112,87,${a})`);
+  pen.fillStyle=gradient;pen.fillRect(0,0,128,128);
+  const map=new THREE.CanvasTexture(canvas),shades=new Map();map.colorSpace=THREE.SRGBColorSpace;
+  function create(){
+    const geometry=new THREE.PlaneGeometry(1,1,N,N),mesh=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({map,vertexColors:true,transparent:true,
+      opacity:0,depthWrite:false,blending:THREE.MultiplyBlending,premultipliedAlpha:true,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
+    geometry.setAttribute("color",new THREE.BufferAttribute(new Float32Array((N+1)**2*4).fill(1),4));
+    // The app gives everything in a room its light map and reflections. They would turn the shadow grey.
+    for(const key of ["envMap","lightMap"])Object.defineProperty(mesh.material,key,{get:()=>null,set(){}});
+    mesh.name="Seat shadow";mesh.renderOrder=2;mesh.userData.reflectionVisitor=true;mesh.raycast=()=>{};
+    return {mesh,hip:new THREE.Vector3(),yaw:0,wait:0};
+  }
+  // Lays the plane over the seat. Where the seat ends or something stands on it, it is clear.
+  function lay(shade,hip,{avatarYaw,size,sitting}){
+    const {mesh}=shade,{position,color,uv}=mesh.geometry.attributes,ahead=[Math.sin(avatarYaw),-Math.cos(avatarYaw)],top=sitting.position[2]+sitting.height;
+    const points=[...Array(position.count).keys()].map(i=>{
+      const side=(uv.getX(i)-.5)*WIDE*size,far=((uv.getY(i)-.5)*LONG+AHEAD)*size;
+      return new THREE.Vector3(hip.x+ahead[0]*far-ahead[1]*side,top+.2,hip.z+ahead[1]*far+ahead[0]*side);
+    });
+    const hits=surface(points,.34,partOf(sitting));if(!hits)return null;const near=hits.map((hit,i)=>({hit,far:Math.hypot(uv.getX(i)-.5,uv.getY(i)-.5)})).filter(({hit})=>hit).sort((a,b)=>a.far-b.far)[0]?.hit;
+    if(!near)return false;
+    mesh.removeFromParent();near.object.updateWorldMatrix(true,false);
+    const inverse=near.object.matrixWorld.clone().invert();
+    points.forEach((point,i)=>{
+      const hit=hits[i],on=hit&&Math.abs(hit.y-near.y)<.07;
+      point.y=(on?hit.y:near.y)+.004;point.applyMatrix4(inverse);position.setXYZ(i,point.x,point.y,point.z);color.setW(i,on?1:0);
+    });
+    position.needsUpdate=color.needsUpdate=true;mesh.geometry.computeBoundingSphere();
+    near.object.add(mesh);mesh.updateMatrixWorld(true);
+    shade.hip.copy(hip).applyMatrix4(inverse);shade.yaw=avatarYaw;return true;
+  }
+  return {update(person,state,dt){
+    const {motion,bones}=person.body,rests=Boolean(state.sitting)&&!state.seatStandPending&&(motion.name==="seated"||motion.name==="sit"&&motion.elapsed>1.5);
+    let shade=shades.get(person);
+    if(!shade){if(!rests)return;shades.set(person,shade=create());shade.pelvis=boneOf(bones,"Pelvis");}
+    const {mesh}=shade;shade.wait-=dt;
+    if(rests&&shade.wait<=0){
+      shade.wait=.3;
+      const hip=world(shade.pelvis),moved=!mesh.parent||Math.abs(wrap(state.avatarYaw-shade.yaw))>.12||
+        mesh.parent.localToWorld(shade.hip.clone()).setY(hip.y).distanceTo(hip)>.04;
+      if(moved){const laid=lay(shade,hip,state);if(!laid)shade.wait=laid===null?.05:2;}
+    }
+    if(!mesh.parent)return;
+    mesh.material.opacity=THREE.MathUtils.clamp(mesh.material.opacity+(rests?dt/.6:-dt/.35)*DARK,0,DARK);
+    mesh.visible=mesh.material.opacity>.01;
+    if(!rests&&!mesh.visible){mesh.removeFromParent();shade.wait=0;}
+  }};
 }
 
 // ---- Television ------------------------------------------------------------------------------------------------------

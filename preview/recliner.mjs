@@ -127,6 +127,7 @@ export function createRecliners({list,nodeOf,state,motion}) {
 
 // Lays his body along the chair: hips on the seat, back on the back, legs on the footrest, head on the headrest, hands
 // on the arms.
+const APART=.07;   // metres from the middle to an ankle, at the visitor's size
 class RecliningBody {
   constructor(avatar,bones,build) {
     this.build=build;this.avatar=avatar;this.spine=["Pelvis","Spine","Spine1","Spine2","Neck"].map(name=>boneOf(bones,name));this.head=boneOf(bones,"Head");
@@ -195,7 +196,11 @@ class RecliningBody {
       placeHand(arm,{target:way,turn:was.slerp(lay,w),bend:bend.lerp(own(arm.out*.75,-.35,-.55),w)},w);
     });
     const lifted=smooth(clamp(r/BODY.taken,0,1)),flat=(degrees,x)=>own(x,Math.sin(degrees*RAD),Math.cos(degrees*RAD)).normalize();
+    // Each foot stays on its own side: some recordings hold the ankles so close that the legs would cross here.
+    const middle=place(legs[0].thigh).lerp(place(legs[1].thigh),.5),least=APART*(this.build?.size||1);
     legs.forEach((leg,i)=>{
+      const apart=feet[i].at.clone().sub(middle).dot(left)*leg.out;
+      if(apart<least)feet[i].at.addScaledVector(left,leg.out*(least-apart)*w);
       const hip=place(leg.thigh),solved=twoBoneKnee(hip.toArray(),feet[i].at.toArray(),leg.upper,leg.lower,own(0,0,1).toArray());
       const knee=V(...solved.knee),ankle=V(...solved.ankle);
       const aimed=(bone,child,to)=>Q().setFromUnitVectors(place(child).sub(place(bone)).normalize(),to).multiply(turn(bone));

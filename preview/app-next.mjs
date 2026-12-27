@@ -198,6 +198,7 @@ function roomShade(definition){
   return indian?.shade?indian.shade(definition.blind_room||definition.room):0;
 }
 function blendLights(only=null){
+  renderer.toneMappingExposure=state.preset==="day"?.75:1.2;
   if(!only)environmentRevision++;
   for(const pack of packs){
     if(only&&!only.has(pack.name))continue;
@@ -911,7 +912,7 @@ async function loadFamily(){
     fetch("./assets/"+motion).then(r=>{if(!r.ok)throw Error("Missing motions: "+motion);return r.json();})]));
   for(const file of files)file.catch(()=>{});
   family=createFamily({state,keys,scene,camera,metadata,indian,doorItems,theater:()=>theater,as,animate:animateAvatar,doorsBlock,notify,
-    free:p=>!core?.place(p)&&!blocked(p,metadata.colliders,WALK_RADIUS)&&!doorsBlock(p),open:clearView});
+    free:p=>!core?.place(p)&&!blocked(p,metadata.colliders,WALK_RADIUS)&&!doorsBlock(p),open:clearView,surface:solidBelow});
   for(const [i,person] of members.entries()){
     try{
       const [visitor,receipt]=await files[i],before=i?takeOff():null;
@@ -990,7 +991,8 @@ async function load(){
     const lit=metadata.pack_manifest.filter(p=>!p.clay);
     const heroIds=new Set(["F4-Living","F4-Dining","F4-Kitchen","F4-Landing","F4-shell"]);
     const heroes=lit.filter(p=>heroIds.has(p.id));
-    for(const definition of heroes)await loadIndianRoom(definition);
+    // Baked contact shadows must not be exposed before their owning furniture exists.
+    for(const definition of lit.filter(p=>p.floor==="F4"||heroIds.has(p.id)))await loadIndianRoom(definition);
     for(const definition of lit)await performLoadPack(definition,true);
     for(const definition of heroes)await performLoadPack(definition,true,true);
     progress(55,"Opening the textured living space...");
@@ -1202,7 +1204,10 @@ function setupPlaces(){
     for(const room of level.rooms){
       if(["Lift","Core lobby","Building stair","Hall"].includes(room.name))continue;
       const r=room.rect,swapped=level.id==="F4"&&metadata.layout.room_labels;
-      const preferred=swapped&&({Living:[10.25,6.1],Dining:[7.8,3.0]})[room.name];
+      const bathroom=room.use==="bath";
+      const preferred=(bathroom?({ "Master bath":[4.1,5.25],"Bath 2":[6.95,8.95],
+        "Common WC":[11.4,8.6],Bathroom:[11.4,8.2]})[room.name]:null)||
+        (swapped&&({Living:[10.25,6.1],Dining:[7.8,3.0]})[room.name]);
       const center=preferred?[...preferred,level.elevation]:[room.name==="Dining"?7.75:room.name==="Kitchen"?13.1:
         room.name==="Closet"?r[2]-.4:(r[0]+r[2])/2,
         room.name==="Dining"?2.7:room.name==="Kitchen"?1.3:
@@ -1219,6 +1224,7 @@ function setupPlaces(){
         const fixture=(room.name==="Home theater"?fixtures.find(f=>f.type==="tv"):null)||fixtures.find(f=>f.type==="basin")||fixtures[0];
         const target=fixture?(fixture.rect?[(fixture.rect[0]+fixture.rect[2])/2,(fixture.rect[1]+fixture.rect[3])/2]:[...fixture.at]):
           room.name==="Open lounge"?[8.2,5]:[(r[0]+r[2])/2,r[3]];
+        if(bathroom){target[0]=(r[0]+r[2])/2;target[1]=r[3]-.35;}
         if(room.name==="Kitchen"){target[0]=13.35;target[1]=2.95;}
         if(room.name==="Home theater"){target[0]=13.70;target[1]=.62;}
         if(room.name==="Closet"){target[0]=position[0];target[1]=r[1]+.15;}
@@ -1230,14 +1236,14 @@ function setupPlaces(){
           ({basin:1.35,wc:.65,shower:1.4,bed:.8,sofa:.85,kitchen:1.1,wardrobe:1.25,dining_table:1.0,tv:1.5}[fixture?.type]??1.4);
         places.push({label:level.id+" / "+placeLabel(metadata.layout,room.name),roomKey:room.name,position,
           yaw:Math.atan2(target[0]-position[0],target[1]-position[1]),
-          pitch:THREE.MathUtils.clamp(Math.atan2(EYE_HEIGHT-height,1.4+Math.hypot(target[0]-position[0],target[1]-position[1])),.08,.4)});
+          pitch:bathroom?.08:THREE.MathUtils.clamp(Math.atan2(EYE_HEIGHT-height,1.4+Math.hypot(target[0]-position[0],target[1]-position[1])),.08,.4)});
       }
     }
   }
   places.push(...CORE_PLACES);
   places.push({label:"Terrace / swing",position:[2.8,4.6,3],yaw:Math.PI,pitch:.04},
-    {label:"Terrace / gazebo",position:[4.8,7.3,3],yaw:-.25,pitch:.20},
-    {label:"Terrace / BBQ",position:[8.65,1.25,3],yaw:Math.atan2(-.05,-.78),pitch:.45});
+    {label:"Terrace / gazebo",position:[4.8,6.45,3],yaw:-.25,pitch:.08},
+    {label:"Terrace / BBQ",position:[8.65,1.25,3],yaw:Math.atan2(-.05,-.78),pitch:.08});
   places.forEach((p,i)=>{const option=document.createElement("option");option.value=String(i);option.textContent=p.label;$("go-to").append(option);});
   for(const level of metadata.layout.levels)for(const op of level.openings){
     if(op.type!=="window")continue;
@@ -1446,7 +1452,7 @@ function interact(){
   if(item.locked&&core?.wants(item))return;
   if(item.locked){notify("Shared building core: outside this duplex walkthrough.");return;}
   if(indian.use(item))return;
-  const target=item.target>.5?0:1;
+  const target=wouldMove(item);
   if(item.kind==="swing"&&target&&!state.sitting?.swingAnchor&&
     circleRect(state.position[0],state.position[1],item.sweep||metadata.layout.amenities.swing.sweep_rect,WALK_RADIUS)){
     notify("Sit on the stopped swing, or step outside its sweep before moving it.");return;
@@ -1457,6 +1463,7 @@ function interact(){
 function recline(){indian?.recliners.recline();}
 function foldTray(){indian?.recliners.tray();}
 function plainName(item){
+  if(item.subtype==="chair")return "the dining chair";
   const readable=name=>name.replace(/\b(?:Living|Dining)\b/ig,word=>{
     const label=placeLabel(metadata.layout,word[0].toUpperCase()+word.slice(1).toLowerCase());
     return word===word.toLowerCase()?label.toLowerCase():label;
@@ -1527,6 +1534,17 @@ function settleSeat(seat){
   }
 }
 let roomCulling;
+// Where the next E sends a door or drawer. One that stopped against him goes on once he has stepped clear, and back
+// while he still stands in its way; otherwise two half-open leaves could shut him in. One that had hardly started
+// goes back by itself.
+function wouldMove(item){
+  if(item.halted==null||item.target!==item.progress||item.progress<=0||item.progress>=1)return item.target>.5?0:1;
+  for(let p=item.progress;p!==item.halted;){
+    p=item.halted>p?Math.min(1,p+.02):Math.max(0,p-.02);
+    if(interactionCollision(state.position,item,p,WALK_RADIUS))return 1-item.halted;
+  }
+  return item.halted;
+}
 function updateDoors(dt){
   for(const item of doorItems){
     if(indian.moves(item,dt))continue;
@@ -1536,7 +1554,7 @@ function updateDoors(dt){
     }
     const next=indian.next(item,dt);
     if(item.kind!=="swing"&&!carried&&interactionCollision(state.position,item,next,WALK_RADIUS)&&!interactionCollision(state.position,item,item.progress,WALK_RADIUS)){
-      item.target=item.progress;item.v=0;notify("Step clear of the moving door or drawer, then press E again.");continue;
+      item.halted=item.target>.5?1:0;item.target=Math.abs(item.progress+item.halted-1)<.12?1-item.halted:item.progress;item.v=0;notify("Step clear of the moving door or drawer, then press E again.");continue;
     }
     if(item.kind!=="swing"&&item.solid!==false&&next!==item.progress&&family.holds(item)){item.v=0;continue;}
     item.progress=next;
@@ -1786,6 +1804,26 @@ function solidDistance(near,far){
   }
   return distance;
 }
+// The first solid, or the first mesh of "part", at most depth below each point: {y,object} or null. Null instead of the list: not yet. The points are close together.
+function solidBelow(points,depth,part=null){
+  const area=new THREE.Box3().setFromPoints(points),box=new THREE.Box3(),down=new THREE.Vector3(0,-1,0);area.min.y-=depth;
+  const own=[];part?.traverse(mesh=>{if(mesh.isMesh&&mesh.name!=="Seat shadow"){own.push(mesh);mesh.geometry.boundsTree??=new MeshBVH(mesh.geometry,{indirect:true});}});
+  const near=part?own:solidMeshes.filter(mesh=>{
+    if(!mesh.geometry||mesh.isInstancedMesh)return Boolean(mesh.geometry);
+    if(!mesh.geometry.boundingBox)mesh.geometry.computeBoundingBox();
+    mesh.updateWorldMatrix(true,false);return box.copy(mesh.geometry.boundingBox).applyMatrix4(mesh.matrixWorld).intersectsBox(area);
+  });
+  // Without its search tree a large mesh takes far too long: indexSolids builds one a frame, so ask again a little later.
+  if(near.some(({geometry})=>!geometry.boundsTree&&(geometry.index??geometry.attributes.position).count>=300)){indexSolids(1);return null;}
+  return points.map(point=>{
+    cast.set(point,down);cast.near=0;cast.far=depth;cast.firstHitOnly=true;let best=null;
+    for(const mesh of near){
+      const hits=[];acceleratedRaycast.call(mesh,cast,hits);
+      for(const hit of hits)if(!best||hit.distance<best.distance){best={distance:hit.distance,y:hit.point.y,object:mesh};cast.far=hit.distance;}
+    }
+    return best;
+  });
+}
 // How far the camera can go from his head along offset before a wall, a window or furniture is in the way.
 function openBehind(head,offset){
   const reach=offset.length();cast.set(head,offset.clone().normalize());
@@ -1850,10 +1888,13 @@ function updateCamera(dt=1/60){
   const level=metadata?.layout.levels.find(l=>l.id===(state.position[2]>=2?"F5":"F4"));
   const room=level?.rooms.find(r=>state.position[0]>r.rect[0]&&state.position[0]<r.rect[2]&&state.position[1]>r.rect[1]&&state.position[1]<r.rect[3]);
   const area=room?(room.rect[2]-room.rect[0])*(room.rect[3]-room.rect[1]):100;
-  const stair=onStairs(),kitchen=room?.name==="Kitchen";
+  const stair=onStairs(),kitchen=room?.name==="Kitchen",bathroom=room?.use==="bath";
+  const [x,y,z]=state.position,within=r=>r&&x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3];
+  const covered=z>=2&&(within(metadata.layout.amenities.gazebo.roof_rect)||within(metadata.layout.bbq_roof?.roof));
   scene.updateMatrixWorld(true);
-  let distance=placeBehind(head,forward,{back:stair?1.5:kitchen?1.65:area<8?1.05:2.65,side:stair?-.25:kitchen?.7:-1,
-    up:stair?0:.25,fov:stair?85:area<15?80:65},dt);
+  let distance=placeBehind(head,forward,{back:stair?1.5:bathroom?.75:covered?1.4:kitchen?1.65:area<8?1.05:2.65,
+    side:stair?-.25:bathroom||covered?-.25:kitchen?.7:-1,
+    up:stair||bathroom||covered?0:.25,fov:stair?85:area<15?80:65},dt);
   if(leaned){
     // Where a wall leaves no room behind his seat, the camera moves to his side, or looks over him.
     const face=head.clone().add(shift),left=new THREE.Vector3(-Math.cos(state.yaw),0,-Math.sin(state.yaw));
@@ -1941,9 +1982,9 @@ function frame(now){
       nearest?.type==="light"?"E  Turn "+(nearest.item.on?"off ":"on ")+nearest.item.label:
       nearest?.item?.locked?"E  Open the front door":
       nearest?"E  "+(nearest.item.kind==="swing"?(nearest.item.target>.5?"Stop ":"Move "):
-        nearest.item.verbs?nearest.item.verbs[+(nearest.item.target>.5)]:
-        nearest.item.subtype==="chair"?(nearest.item.target>.5?"Push in ":"Pull out "):
-        nearest.item.target>.5?"Close ":"Open ")+plainName(nearest.item):theater?.prompt||"";
+        nearest.item.verbs?nearest.item.verbs[1-wouldMove(nearest.item)]:
+        nearest.item.subtype==="chair"?(wouldMove(nearest.item)?"Pull out ":"Push in "):
+        wouldMove(nearest.item)?"Open ":"Close ")+plainName(nearest.item):theater?.prompt||"";
     const prompt=state.seatStandPending?(state.sitting?.carrier?"Moving the chair back...":state.sitting?.recliner?"Bringing the seat upright...":"Stopping the swing before standing..."):
       state.seatApproach?"Approaching the open side · F  Cancel":
       state.avatarTransition?.kind==="stand"?"Standing up...":

@@ -26,6 +26,7 @@ export function placeName(layout, position) {
 }
 
 export function placeLabel(layout, name) {
+  if (name === "Open lounge") return "Gallery";
   return layout?.room_labels?.[name] ?? name;
 }
 
