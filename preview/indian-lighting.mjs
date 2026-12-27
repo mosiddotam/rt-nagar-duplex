@@ -65,6 +65,23 @@ export function createIndianMaterials(THREE) {
     return roomWeights.get(room);
   }
   const diffuse = "iblIrradiance += getIBLIrradiance( geometryNormal );";
+  // Fine lines on baked surfaces broke into dashes. Two causes, two cures:
+  // the light map was read past the rim of a triangle (centroid keeps the place inside it), and the narrow grooves
+  // between the marble tiles mirrored single bright points. Where a pixel spans several texels, a groove is too thin
+  // to be seen as a groove: its steep tilt is held down there, the gentle waves of the stone stay.
+  function steadyEdges(shader) {
+    const swap = (part, name, from, to) => {
+      const include = `#include <${name}>`, chunk = THREE.ShaderChunk[name];
+      if (!shader[part].includes(include) || !chunk.includes(from))
+        throw Error("The installed shader cannot steady baked edges: " + name);
+      shader[part] = shader[part].replace(include, () => chunk.replaceAll(from, to));
+    };
+    swap("vertexShader", "uv_pars_vertex", "varying vec2 vLightMapUv;", "centroid varying vec2 vLightMapUv;");
+    swap("fragmentShader", "uv_pars_fragment", "varying vec2 vLightMapUv;", "centroid varying vec2 vLightMapUv;");
+    swap("fragmentShader", "normal_fragment_maps", "mapN.xy *= normalScale;",
+      `float grooveSpan = length(fwidth(vNormalMapUv) * vec2(textureSize(normalMap, 0)));
+      mapN.xy *= normalScale * min(1., mix(1., .008, smoothstep(1.5, 4., grooveSpan)) / max(length(mapN.xy), 1e-4));`);
+  }
   function get(source, room, mode) {
     if (!room || !source.name.startsWith("IND ") || !source.isMeshStandardMaterial)
       throw Error("Indian furniture requires a named room and its original standard material");
@@ -84,6 +101,8 @@ export function createIndianMaterials(THREE) {
     const thin = material.transparent || material.alphaTest > 0 ||
       /fabric|curtain|foliage|leaves|leaf/i.test(material.name);
     material.side = thin ? source.side : THREE.FrontSide;
+    if (mode === "baked" && material.normalMap) // as in the furniture: floors are seen at a flat angle
+      material.normalMap.anisotropy = Math.max(material.normalMap.anisotropy, 4);
     const probe = {value: new THREE.Color(0, 0, 0)}, available = {value: 0};
     if (mode === "probe") {
       material.userData.unbakedAccessory = true;
@@ -107,8 +126,9 @@ export function createIndianMaterials(THREE) {
       }
       shader.fragmentShader = shader.fragmentShader.replace(
         "#include <lights_fragment_maps>", lighting);
+      if (mode === "baked") steadyEdges(shader);
     };
-    material.customProgramCacheKey = () => "indian-room-diffuse-v2-" + mode + "-" + Number(artwork);
+    material.customProgramCacheKey = () => "indian-room-diffuse-v4-" + mode + "-" + Number(artwork);
     materials.set(key, material);
     return material;
   }

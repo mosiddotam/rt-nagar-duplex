@@ -1,3 +1,4 @@
+import {createOutside} from "./outside.mjs";
 import * as THREE from "three";
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
 import {DRACOLoader} from "three/addons/loaders/DRACOLoader.js";
@@ -91,7 +92,7 @@ async function roomLoadBudget(definition){
 state.avatarYaw=state.yaw;
 state.jump={height:0,velocity:0,active:false};
 state.touchWalk=[0,0];
-let metadata, noticeTimer, nearest, drag=null, audio, currentEnvironment, skyMaterial, ambience;
+let metadata, noticeTimer, nearest, drag=null, audio, currentEnvironment, ambience;
 let theater,indian,core,family,glide=null;
 let environmentRevision=0;
 // The body of the person who is moved now. The others keep theirs in family.people: takeOff() and putOn() change it.
@@ -112,7 +113,8 @@ function as(person,run){
 }
 const solidMeshes=[],windowBounds=[],mirrorChecks=[];
 const bakedAccessoryProbes=[];
-const exteriorMaterials=[];
+let outside=null;
+let outsideRequested=null,outsideRequest=0,outsideReveal=0,outsideFade=null;
 let wallArtChecks=[];
 const cast=new THREE.Raycaster();
 const interactionWalls=[],interactionRay=new THREE.Ray(),interactionHit=new THREE.Vector3();
@@ -240,15 +242,7 @@ function blendLights(only=null){
   }
   indian?.lights();core?.lights();
   if(only)return;
-  const exteriorTint=new THREE.Color({day:"#ffffff",evening:"#7e94bf",night:"#23364e"}[state.preset]);
-  for(const {material,base} of exteriorMaterials)material.color.copy(base).multiply(exteriorTint);
-  scene.background.set(state.preset==="day"?"#a0bac7":state.preset==="evening"?"#637786":"#182635");
-  if(skyMaterial){
-    const shades={day:["#648eb6","#e0dcd2"],evening:["#293a5d","#aab4c7"],night:["#080f22","#394155"]}[state.preset];
-    skyMaterial.uniforms.zenith.value.set(shades[0]);skyMaterial.uniforms.horizon.value.set(shades[1]);
-    skyMaterial.uniforms.useDusk.value=Number(Boolean(skyMaterial.uniforms.duskMap.value)&&state.preset!=="day");
-    skyMaterial.uniforms.duskIntensity.value=state.preset==="night"?.35:1;
-  }
+  updateOutside();
   if(state.flames)state.flames.visible=state.fire;
   $("fire").checked=state.fire;
   document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.preset===state.preset)));
@@ -854,54 +848,46 @@ function terraceProbePlace(){
 function sceneLightCount(){
   let count=0;scene.traverse(object=>{if(object.isLight)count++;});return count;
 }
-function backdrop(){
-  skyMaterial=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,
-    uniforms:{zenith:{value:new THREE.Color("#293a5d")},horizon:{value:new THREE.Color("#aab4c7")},
-      duskMap:{value:null},useDusk:{value:0},duskIntensity:{value:1}},
-    vertexShader:"varying vec3 p;varying vec2 skyUv;void main(){p=position;skyUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
-    fragmentShader:`varying vec3 p;varying vec2 skyUv;uniform vec3 zenith,horizon;
-      uniform sampler2D duskMap;uniform float useDusk,duskIntensity;void main(){
-      float t=smoothstep(-.12,.35,normalize(p).y);
-      vec3 colour=useDusk>.5?texture2D(duskMap,skyUv).rgb*duskIntensity:mix(horizon,zenith,t);
-      gl_FragColor=vec4(colour,1.);
-      #include <tonemapping_fragment>
-      #include <colorspace_fragment>
-    }`});
-  const sky=new THREE.Mesh(new THREE.SphereGeometry(100,32,16),skyMaterial);scene.add(sky);
-  const exterior=material=>{
-    exteriorMaterials.push({material,base:material.color.clone()});return material;
-  };
-  const ground=new THREE.Mesh(new THREE.PlaneGeometry(140,140),exterior(new THREE.MeshBasicMaterial({color:"#55534d"})));
-  ground.name="Exterior ground";
-  ground.rotation.x=-Math.PI/2;ground.position.y=-12;scene.add(ground);
-  for(const [x,y,w,d,h,c] of [[-20,24,9,12,18,"#a8b0b8"],[31,4,9,14,14,"#c4bdad"],[5,-32,12,8,13,"#a0aab0"],[32,-24,8,9,17,"#b8b7aa"]]){
-    const geometry=new THREE.BoxGeometry(w,h,d),base=new THREE.Color(c),colours=[];
-    for(let i=0;i<geometry.attributes.normal.count;i++){
-      const normal=new THREE.Vector3().fromBufferAttribute(geometry.attributes.normal,i);
-      const shade=normal.y>.5?1.05:normal.y<-.5?.6:normal.x>.5?.96:normal.x<-.5?.78:normal.z>.5?.87:.74;
-      colours.push(base.r*shade,base.g*shade,base.b*shade);
+async function backdrop(){
+  outside=await createOutside({THREE,loader,renderer,base:"./assets/outside/",time:state.preset});
+  scene.add(outside.group);
+  await updateOutside();
+}
+function fadeOutside(to,duration){
+  outsideFade?.resolve();
+  return new Promise(resolve=>{
+    outsideFade={from:outsideReveal,to,duration,start:performance.now(),resolve};
+  });
+}
+function tickOutside(now){
+  outside?.tick(now*.001);
+  if(!outsideFade)return;
+  const fade=outsideFade,t=Math.min(1,(now-fade.start)/fade.duration);
+  outsideReveal=THREE.MathUtils.lerp(fade.from,fade.to,t*t*(3-2*t));
+  outside.reveal(outsideReveal);
+  if(t===1){outsideFade=null;fade.resolve();}
+}
+async function updateOutside(){
+  if(!outside||outsideRequested===state.preset)return;
+  const time=state.preset,request=++outsideRequest;
+  outsideRequested=time;
+  try{
+    await outside.prepare(time);
+    if(request!==outsideRequest)return;
+    if(outside.time!==time){
+      await fadeOutside(0,200);
+      if(request!==outsideRequest)return;
+      await outside.set(time);
+      if(request!==outsideRequest)return;
     }
-    geometry.setAttribute("color",new THREE.Float32BufferAttribute(colours,3));
-    const building=new THREE.Mesh(geometry,exterior(new THREE.MeshBasicMaterial({vertexColors:true})));
-    building.name="Exterior building "+x+","+y;
-    building.position.set(x,h/2-12,-y);scene.add(building);
-    const rows=Math.floor(h/2.55),columns=4;
-    const windows=new THREE.InstancedMesh(new THREE.PlaneGeometry(.8,1.25),exterior(new THREE.MeshBasicMaterial()),rows*columns*4);
-    windows.name="Exterior windows "+x+","+y;
-    const dummy=new THREE.Object3D();
-    let index=0;
-    for(let face=0;face<4;face++)for(let row=0;row<rows;row++)for(let column=0;column<columns;column++){
-      const across=(column-(columns-1)/2)/columns,height=-10.4+row*2.55;
-      const positions=[[x+across*w,height,-y+d/2+.015,0],
-        [x+w/2+.015,height,-y+across*d,Math.PI/2],
-        [x+across*w,height,-y-d/2-.015,Math.PI],
-        [x-w/2-.015,height,-y+across*d,-Math.PI/2]];
-      const [wx,wy,wz,rotation]=positions[face];
-      dummy.position.set(wx,wy,wz);dummy.rotation.set(0,rotation,0);dummy.updateMatrix();
-      windows.setMatrixAt(index,dummy.matrix);
-      windows.setColorAt(index,new THREE.Color(index%7===0?"#ccb687":"#657588"));index++;
+    await fadeOutside(1,650);
+    if(request===outsideRequest)environmentRevision++;
+  }catch(error){
+    if(request===outsideRequest){
+      outsideFade?.resolve();outsideFade=null;outsideReveal=0;outside.reveal(0);
+      environmentRevision++;
     }
-    scene.add(windows);
+    console.error("The outside view could not load: "+time,error);
   }
 }
 // Everybody's model and motions. The others never go out of the home: outside only the person who is moved is drawn.
@@ -980,12 +966,7 @@ async function load(){
       scene,state,doorItems,packs,roomModels,motion:()=>recordedMotion,theater:()=>theater,notify,audio(){ensureAudio();return audio;}});
     addNativeFurnitureBounds();
     progress(8,"Opening the lower level...");
-    await loadSurfaces();backdrop();
-    if(nativeFloor.some(pack=>pack.indian)){
-      const dusk=await new THREE.TextureLoader().loadAsync("./assets/dusk_sky.jpg");
-      dusk.colorSpace=THREE.SRGBColorSpace;
-      skyMaterial.uniforms.duskMap.value=dusk;
-    }
+    await loadSurfaces();
     for(const definition of metadata.pack_manifest)await loadModel(definition);
     await loadIndianFurniture();
     wallArtChecks=await loadWallArt({loader,metadata,roomModels,basic,probes:bakedAccessoryProbes});
@@ -1085,6 +1066,7 @@ async function load(){
       audio(){ensureAudio();return audio;},culling:()=>roomCulling,solidDistance(from,direction,far){cast.set(from,direction);return solidDistance(.025,far);}});
     addFloors(core.height);
     progress(100,"Your duplex is ready.");$("enter").disabled=false;
+    backdrop().catch(error=>console.error("The outside view could not load; keeping the sky.",error));
     await entered;
     const priority=["F4-Living","F4-Kitchen","F4-Dining","F4-Landing","F4-shell","F5-shell","terrace"];
     const rank=p=>priority.includes(p.id)?priority.indexOf(p.id):priority.length;
@@ -1963,7 +1945,7 @@ function frame(now){
   if(state.flames)state.flames.material.uniforms.clock.value=now*.001;
   for(const control of controls.filter(c=>c.kind==="water"&&c.on))
     control.object.traverse(obj=>{if(obj.isMesh)obj.material.uniforms.clock.value=now*.001;});
-  updateCamera(dt);theater?.update(dt);glideView(dt);renderer.render(scene,camera);
+  updateCamera(dt);theater?.update(dt);glideView(dt);tickOutside(now);renderer.render(scene,camera);
   if(state.ready&&!state.menu){state.frameCount++;state.seconds+=elapsed;}
   frames++;
   if(now-fpsStart>1000){state.fps=frames*1000/(now-fpsStart);$("fps").textContent=Math.round(state.fps)+" FPS";frames=0;fpsStart=now;}
