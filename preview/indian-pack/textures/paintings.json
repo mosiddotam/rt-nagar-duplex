@@ -1,0 +1,242 @@
+{
+ "kufic_gold": {
+  "id": [
+   157142
+  ],
+  "file": "art_kufic_gold.jpg",
+  "opening_m": [
+   0.9,
+   0.5968
+  ],
+  "design_picture_m": [
+   0.9,
+   0.6
+  ],
+  "outer_m": [
+   0.936,
+   0.633
+  ],
+  "title": "Page from a Qur'an (recto)",
+  "date": "800s",
+  "url": [
+   "https://clevelandart.org/art/1993.39.1.a"
+  ],
+  "image": [
+   "https://openaccess-cdn.clevelandart.org/1993.39.1.a/1993.39.1.a_print.jpg"
+  ],
+  "licence": "CC0 1.0",
+  "culture": "North Africa, Aghlabid or Abbasid",
+  "place": "Hall, above the console",
+  "design_name": "vines"
+ },
+ "page_right": {
+  "id": [
+   106704
+  ],
+  "file": "art_page_right.jpg",
+  "opening_m": [
+   0.4951,
+   0.65
+  ],
+  "design_picture_m": [
+   0.5,
+   0.65
+  ],
+  "outer_m": [
+   0.531,
+   0.686
+  ],
+  "title": "Qur'an Manuscript Folio",
+  "date": "1500s",
+  "url": [
+   "https://clevelandart.org/art/1924.746"
+  ],
+  "image": [
+   "https://openaccess-cdn.clevelandart.org/1924.746/1924.746_print.jpg"
+  ],
+  "licence": "CC0 1.0",
+  "culture": "Afghanistan, Herat, Safavid period (1501–1722)",
+  "place": "Dining, west wall, left of the pair",
+  "design_name": "vase"
+ },
+ "page_left": {
+  "id": [
+   106707
+  ],
+  "file": "art_page_left.jpg",
+  "opening_m": [
+   0.4792,
+   0.65
+  ],
+  "design_picture_m": [
+   0.5,
+   0.65
+  ],
+  "outer_m": [
+   0.515,
+   0.686
+  ],
+  "title": "Qur'an Manuscript Folio (Recto); Left Folio of Double-Page Illuminated Frontispiece",
+  "date": "1500s",
+  "url": [
+   "https://clevelandart.org/art/1924.746.2.a"
+  ],
+  "image": [
+   "https://openaccess-cdn.clevelandart.org/1924.746.2.a/1924.746.2.a_print.jpg"
+  ],
+  "licence": "CC0 1.0",
+  "culture": "Afghanistan, Herat, Safavid period (1501–1722)",
+  "place": "Dining, west wall, right of the pair",
+  "design_name": "bouquet"
+ },
+ "verses_blue": {
+  "id": [
+   124003
+  ],
+  "file": "art_verses_blue.jpg",
+  "opening_m": [
+   0.5,
+   0.6424
+  ],
+  "design_picture_m": [
+   0.5,
+   0.65
+  ],
+  "outer_m": [
+   0.536,
+   0.678
+  ],
+  "title": "Calligraphy, Persian Verses (verso)",
+  "date": "1400s",
+  "url": [
+   "https://clevelandart.org/art/1944.490.b"
+  ],
+  "image": [
+   "https://openaccess-cdn.clevelandart.org/1944.490.b/1944.490.b_print.jpg"
+  ],
+  "licence": "CC0 1.0",
+  "culture": "Iran, Timurid period (1370-1501)",
+  "place": "Master bedroom",
+  "design_name": "parrot"
+ },
+ "verses_coral": {
+  "id": [
+   146123
+  ],
+  "file": "art_verses_coral.jpg",
+  "opening_m": [
+   0.5186,
+   0.75
+  ],
+  "design_picture_m": [
+   0.53,
+   0.75
+  ],
+  "outer_m": [
+   0.555,
+   0.786
+  ],
+  "title": "Calligraphy, Persian Verses (verso)",
+  "date": "c. 1440–1520",
+  "url": [
+   "https://clevelandart.org/art/1971.305.b"
+  ],
+  "image": [
+   "https://openaccess-cdn.clevelandart.org/1971.305.b/1971.305.b_print.jpg"
+  ],
+  "licence": "CC0 1.0",
+  "culture": "Afghanistan, Herat, Timurid period (1370–1501)",
+  "place": "Upper bedroom",
+  "design_name": "falcon"
+ },
+ "gold_medallion": {
+  "id": [
+   106705
+  ],
+  "file": "art_gold_medallion.jpg",
+  "opening_m": [
+   0.4636,
+   0.75
+  ],
+  "design_picture_m": [
+   0.47,
+   0.75
+  ],
+  "outer_m": [
+   0.5,
+   0.786
+  ],
+  "title": "Qur'an Manuscript Folio (Recto); Illuminated Page",
+  "date": "1500s",
+  "url": [
+   "https://clevelandart.org/art/1924.746.1.a"
+  ],
+  "image": [
+   "https://openaccess-cdn.clevelandart.org/1924.746.1.a/1924.746.1.a_print.jpg"
+  ],
+  "licence": "CC0 1.0",
+  "culture": "Afghanistan, Herat, Safavid period (1501–1722)",
+  "place": "Bedroom 3",
+  "design_name": "ducks"
+ },
+ "kufic_brown": {
+  "id": [
+   114268
+  ],
+  "file": "art_kufic_brown.jpg",
+  "opening_m": [
+   0.8,
+   0.5312
+  ],
+  "design_picture_m": [
+   0.8,
+   0.56
+  ],
+  "outer_m": [
+   0.836,
+   0.567
+  ],
+  "title": "Qur'an Manuscript Folio (recto)",
+  "date": "800s–900s",
+  "url": [
+   "https://clevelandart.org/art/1933.494.a"
+  ],
+  "image": [
+   "https://openaccess-cdn.clevelandart.org/1933.494.a/1933.494.a_print.jpg"
+  ],
+  "licence": "CC0 1.0",
+  "culture": "Iraq or Iran, Abbasid period, 9th–10th century",
+  "place": "Stair landing",
+  "design_name": "elephant_drawing"
+ },
+ "mamluk_page": {
+  "id": [
+   114237
+  ],
+  "file": "art_mamluk_page.jpg",
+  "opening_m": [
+   0.53,
+   0.6438
+  ],
+  "design_picture_m": [
+   0.53,
+   0.68
+  ],
+  "outer_m": [
+   0.566,
+   0.68
+  ],
+  "title": "Qur'an Manuscript Folio (verso)",
+  "date": "1300s",
+  "url": [
+   "https://clevelandart.org/art/1933.480.b"
+  ],
+  "image": [
+   "https://openaccess-cdn.clevelandart.org/1933.480.b/1933.480.b_print.jpg"
+  ],
+  "licence": "CC0 1.0",
+  "culture": "Egypt, Mamluk sultanate (1250–1517)",
+  "place": "Upper landing",
+  "design_name": "deer"
+ }
+}

@@ -1,0 +1,22 @@
+{
+  "pack": "F5-Home-theater",
+  "group": "upper",
+  "resolution": 2048,
+  "samples": 64,
+  "seconds": 284.52,
+  "max_linear_radiance": 16.785890579223633,
+  "fingerprint": "9613098fb7c79daf975733fa753f6b89686cd273e93bf7f29af7ef1897220098",
+  "physical_fingerprint": "9613098fb7c79daf975733fa753f6b89686cd273e93bf7f29af7ef1897220098",
+  "encoding": "RGBM",
+  "rgbm_range": 32,
+  "mean_linear_irradiance": [
+    0.6875582337379456,
+    0.6551063060760498,
+    0.6112431287765503
+  ],
+  "uv_hash": "74c6341f8b6cfeb561e6d04e536a6d7d991f0a35cd136a34e5d7ac5a1dcbb395",
+  "raw_rgbm_range": 32,
+  "max_denoised_linear_radiance": 12.802793502807617,
+  "denoised": "Blender compositor OpenImageDenoise HDR; matching albedo/world-normal guides; six-texel coverage and original bake margins",
+  "denoise_seconds": 4.3
+}

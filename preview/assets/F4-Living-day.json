@@ -1,0 +1,22 @@
+{
+  "pack": "F4-Living",
+  "group": "day",
+  "resolution": 2048,
+  "samples": 64,
+  "seconds": 723.44,
+  "max_linear_radiance": 1.0552494525909424,
+  "fingerprint": "96d5569726e5ec7218f6d9f27567709af18f7fa6071aae220cf1af97271827d0",
+  "physical_fingerprint": "96d5569726e5ec7218f6d9f27567709af18f7fa6071aae220cf1af97271827d0",
+  "encoding": "RGBM",
+  "rgbm_range": 32,
+  "mean_linear_irradiance": [
+    0.22825638949871063,
+    0.19788403809070587,
+    0.1625312864780426
+  ],
+  "uv_hash": "5bc2b874c81b32fc9534d209af2cd0162f8dcb176719ffba02367b69ceafc484",
+  "raw_rgbm_range": 32,
+  "max_denoised_linear_radiance": 1.4919445514678955,
+  "denoised": "Blender compositor OpenImageDenoise HDR; matching albedo/world-normal guides; six-texel coverage and original bake margins",
+  "denoise_seconds": 14.06
+}

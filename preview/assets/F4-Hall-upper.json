@@ -1,0 +1,22 @@
+{
+  "pack": "F4-Hall",
+  "group": "upper",
+  "resolution": 1024,
+  "samples": 64,
+  "seconds": 119.54,
+  "max_linear_radiance": 0.5406129956245422,
+  "fingerprint": "4174b2d886b88540fa61bc481472190078ee739dd8b5dd7daf5733c1aa529437",
+  "physical_fingerprint": "4174b2d886b88540fa61bc481472190078ee739dd8b5dd7daf5733c1aa529437",
+  "encoding": "RGBM",
+  "rgbm_range": 32,
+  "mean_linear_irradiance": [
+    0.014402144588530064,
+    0.008632330223917961,
+    0.004163140896707773
+  ],
+  "uv_hash": "1e64048769b056716908c996211e08adacb525ba9c78c1ab45675f75c6ce6c2b",
+  "raw_rgbm_range": 32,
+  "max_denoised_linear_radiance": 0.18127453327178955,
+  "denoised": "Blender compositor OpenImageDenoise HDR; matching albedo/world-normal guides; six-texel coverage and original bake margins",
+  "denoise_seconds": 7.67
+}
