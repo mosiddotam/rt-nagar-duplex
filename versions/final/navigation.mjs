@@ -1,3 +1,5 @@
+import {floorOf} from "./storeys.mjs";
+
 export const LOOK_LIMIT = 77 * Math.PI / 180;
 export const TURN_SPEED = 1.8;
 export const WALK_SPEED = 1.3;
@@ -7,12 +9,13 @@ export function placeName(layout, position) {
   if (!layout) return "Loading";
   const inside = rect => position[0] >= rect[0] && position[0] <= rect[2] &&
     position[1] >= rect[1] && position[1] <= rect[3];
-  const upper = position[2] >= 2, level = layout.levels.find(level => level.id === (upper ? "F5" : "F4"));
+  const floor = floorOf(position[2]), upper = floor === "F5", level = layout.levels.find(level => level.id === floor);
   const room = level?.rooms.find(room => inside(room.rect) && !room.cutouts?.some(inside));
   if (room) return room.name;
   const stair = layout.terrace?.required_stair_opening_m;
-  if (stair && inside(stair)) return "Stairs";
+  if (stair && (upper || floor === "F4") && inside(stair)) return "Stairs";
   if (upper) return "Terrace";
+  if (floor === "G") return "Circulation";
   for (const pocket of layout.terrace?.covered_outdoor_pockets || []) {
     if (inside(pocket.rect)) return pocket.name;
   }

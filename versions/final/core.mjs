@@ -40,10 +40,10 @@ function stairAt(x,y,near){
 }
 
 // ---- What he can't walk through. Heights as in physics.mjs: z0 and z1 are absolute ------------------------------------
-function walls(){
+function walls(typicalHomes=false){
   const all=(rect,z0=BOTTOM-.5,z1=2.7)=>({name:"Core wall",rect,z0,z1}),out=[
     all([12.65,3.43,16.55,3.55]),all([14.05,6.6,16.55,6.72]),all([16.55,3.43,16.75,6.72]),all([13.93,4.45,14.05,6.72]),
-    all([12.53,3.43,12.65,3.85],BOTTOM-.5,-.3),all([12.53,4.85,12.65,6.6],BOTTOM-.5,-.3),all(FRONT,BOTTOM-.5,-.8),
+    all([12.53,3.43,12.65,3.85],BOTTOM-.5,-.3),all([12.53,4.85,12.65,6.6],BOTTOM-.5,-.3),all(FRONT,BOTTOM-.5,typicalHomes?BOTTOM+CEILING:-.8),
     all([12.65,5.03,DOOR[0],5.25]),all([DOOR[1],5.03,13.93,5.25]),all([12.65,5.25,12.74,6.6]),all([13.84,5.25,13.93,6.6]),all([12.65,6.5,13.93,6.72]),
     {name:"Core guard",rect:[15,3.55,15.05,4.45],z0:-.1,z1:1.2},{name:"Core stair foot",rect:[14.05,4.45,15.05,4.57],z0:BOTTOM-.5,z1:BOTTOM+1.6}];
   for(let top=0;top>BOTTOM;top-=STOREY)for(const [rect,z0,z1] of [[[15,4.4,15.05,5.75],-1,1.2],[[15,5.7,15.6,5.75],-1.5,.2],[[15.55,4.4,15.6,5.75],-2.5,-.3],[[15,4.4,15.6,4.45],-3,-1.3]])
@@ -80,12 +80,17 @@ function picture(width,height){
   return {ctx:canvas.getContext("2d"),texture,material:new THREE.MeshBasicMaterial({map:texture,transparent:true,depthWrite:false,toneMapped:false})};
 }
 
-export function createCore({scene,camera,renderer,state,metadata,doorItems,solidMeshes,roomModels,indianPack,indianMaterials,notify,audio,culling,solidDistance,doorsBlock,url="./indian-pack/core/core.glb"}){
+export function createCore({scene,camera,renderer,state,metadata,doorItems,solidMeshes,roomModels,indianPack,indianMaterials,notify,audio,culling,solidDistance,doorsBlock,typicalHomes=false,url="./indian-pack/core/core.glb"}){
   const group=new THREE.Group();group.name="Shared core";group.visible=false;group.userData.alwaysDraw=true;
   const car=new THREE.Group();car.name="Lift car";group.add(car);
   const lift={z:0,v:0,doors:0,open:false,calls:new Set(),target:null,way:0,rest:0};
   const placed=[],glows=[],environments=new Map(),AIR={};
-  let loading=null,ready=false,front=null,wantsOut=false,weights=null,stale=[],mirror=null,dummy=null,leaf=null,rooms=null;
+  let loading=null,ready=false,front=null,wantsOut=false,pendingFront=null,weights=null,stale=[],mirror=null,dummy=null,leaf=null,rooms=null;
+  function homeFront(z=state.position[2]){
+    const key=levelAt(z).key;
+    if(!typicalHomes||key==="4")return front;
+    return doorItems.find(item=>item.id===`F${key} entrance_door/entrance_leaf#0`)||null;
+  }
 
   // ---- Where he is ---------------------------------------------------------------------------------------------------
   const inCar=(p=state.position)=>within(p[0],p[1],[12.6,5.12,13.98,6.6])&&Math.abs(p[2]-lift.z)<.8;
@@ -270,9 +275,13 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
       if(!here)for(const [at,bonus] of [[[13.862,5.02,base+1.06],.05],[[13.29,5.02,base+1.25],0]])
         add(at,waiting?{prompt:"The lift is on its way",act(){}}:{prompt:"E  Call the lift",act:()=>call(level)},1.7,bonus,NORTH);
       if(base===BOTTOM)add([12.6,4.35,base+1.3],{prompt:"Parking, not part of this tour",act:()=>notify("Parking, not part of this tour.")},1.7,.35,WEST);
-      else if(base<0)add([12.62,4.35,base+1.25],{prompt:"The neighbours' door is locked",act:()=>notify("The neighbours' door is locked.")},1.5,0,WEST);
+      else if(base<0&&!typicalHomes)add([12.62,4.35,base+1.25],{prompt:"The neighbours' door is locked",act:()=>notify("The neighbours' door is locked.")},1.5,0,WEST);
       // Open, the door stands inside the home: he can close it by looking at it or through the doorway.
-      else for(const at of open()?[[12.6,4.35,1.2],[12.05,4.85,1.2]]:[[12.6,4.35,1.2]])add(at,{type:"door",item:front},1.9,0,WEST);
+      else {
+        const entrance=homeFront(base);
+        if(entrance)for(const at of open(base)?[[12.6,4.35,base+1.2],[12.05,4.85,base+1.2]]:[[12.6,4.35,base+1.2]])add(at,{type:"door",item:entrance},1.9,0,WEST);
+        else add([12.62,4.35,base+1.25],{prompt:"This apartment is not loaded yet",act:()=>notify("This apartment is not loaded yet.")},1.5,0,WEST);
+      }
     }
     return found.sort((a,b)=>a.score-b.score)[0]||null;
   }
@@ -331,7 +340,7 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
     front=doorItems.find(item=>item.floor==="F4"&&item.kind==="door"&&within(12.59,4.3,item.rect,.06));
     if(!front)throw Error("The front door is missing");
     front.locked=false;front.label="the front door";
-    metadata.colliders=metadata.colliders.flatMap(c=>c.z0>1.5||c.z1<-.5?[c]:without(c.rect,BOX).map(rect=>({...c,rect}))).concat(walls());
+    metadata.colliders=metadata.colliders.flatMap(c=>c.z0>1.5||!typicalHomes&&c.z1<-.5?[c]:without(c.rect,BOX).map(rect=>({...c,rect}))).concat(walls(typicalHomes));
     hookRendering();
     ready=true;lights();
     group.visible=true;for(const room of rooms)reflect(room);
@@ -339,7 +348,7 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
     const shown=placed.map(q=>q.object.visible);for(const q of placed)q.object.visible=true;
     await renderer.compileAsync(group,camera,scene);
     placed.forEach((q,i)=>{q.object.visible=shown[i];});group.visible=false;
-    if(wantsOut){wantsOut=false;front.target=1;notify("The front door is open.",2500);}
+    if(wantsOut){wantsOut=false;(pendingFront||front).target=1;pendingFront=null;notify("The front door is open.",2500);}
     return core;
   }
   const ringShape=new THREE.RingGeometry(.0185,.0222,40);
@@ -348,14 +357,16 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
   // it belongs to neighbouring rooms, and rooms can arrive after the core, so each mesh is looked at once, when it is there.
   const looked=new WeakSet(),point=new THREE.Vector3(),around=new THREE.Box3();
   function clearHome(){
-    for(const item of [...doorItems])if(item.floor==="F4"&&within((item.rect[0]+item.rect[2])/2,(item.rect[1]+item.rect[3])/2,[12.7,3.6,16.5,6.55])){
+    const covered=floor=>floor==="F4"||typicalHomes&&/^F[1-3]$/.test(floor);
+    for(const item of [...doorItems])if(covered(item.floor)&&within((item.rect[0]+item.rect[2])/2,(item.rect[1]+item.rect[3])/2,[12.7,3.6,16.5,6.55])){
       doorItems.splice(doorItems.indexOf(item),1);item.object.visible=false;
       item.object.traverse(part=>{const i=solidMeshes.indexOf(part);if(i>=0)solidMeshes.splice(i,1);});
     }
-    for(const [id,{definition,model}] of roomModels)if(definition.floor==="F4"){
+    for(const [id,{definition,model}] of roomModels)if(covered(definition.floor)){
       // The moulding of the front door stands on the lobby's wall. It belongs to the living room and stays.
-      const west=id==="F4-shell"?BOX[0]-.006:BOX[0]+.12,e=.006;
-      const inBox=p=>p.x>west&&p.x<BOX[2]+e&&-p.z>BOX[1]-e&&-p.z<BOX[3]+e&&p.y>-.35&&p.y<2.95;
+      const base=(Number(definition.floor.slice(1))-4)*STOREY;
+      const west=id.endsWith("-shell")?BOX[0]-.006:BOX[0]+.12,e=.006;
+      const inBox=p=>p.x>west&&p.x<BOX[2]+e&&-p.z>BOX[1]-e&&-p.z<BOX[3]+e&&p.y>base-.35&&p.y<base+2.95;
       model.traverse(object=>{
         if(!object.isMesh||object.isInstancedMesh||object.isSkinnedMesh||object.isReflector||!object.geometry||looked.has(object))return;
         looked.add(object);object.updateWorldMatrix(true,false);
@@ -393,6 +404,7 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
       drawn=state.frameCount;
       // The mirror sees the lobby in front of it and, past the doorway, one landing. The rest of the stairs is left out.
       const shown=state.avatar?.visible,at=levelAt(lift.z).z,aside=placed.filter(q=>q.object.visible&&(q.open!==undefined?!q.car||lift.doors===1:/stair/.test(q.kind)?!(q.at===at||q.at===at+3):q.at!==at));
+      if(typicalHomes)for(const {definition,model} of roomModels.values())if(model?.visible&&(definition.floor!==`F${levelAt(lift.z).key}`||!open(lift.z)))aside.push({object:model});
       for(const q of placed)if(q.bare&&q.object.visible&&/stair/.test(q.kind))aside.push(...q.bare.map(object=>({object})));
       for(const q of aside)q.object.visible=false;
       if(state.avatar)state.avatar.visible=true;
@@ -402,12 +414,12 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
 
   // ---- What is drawn -----------------------------------------------------------------------------------------------------
   // At home with the front door shut: nothing of this. Out here with the door shut: nothing of the home.
-  const open=()=>front&&(front.progress>1e-4||front.target>.5);
+  const open=(z=state.position[2])=>{const door=homeFront(z);return door&&(door.progress>1e-4||door.target>.5);};
   let homeShown=true;
   function choose(){
     const p=state.position,here=inside();
     if(!here&&!(open()&&p[2]<1.5)){group.visible=false;homeShown=true;return;}
-    group.visible=true;homeShown=!here||open()&&p[2]>-2.3;
+    group.visible=true;homeShown=!here||open()&&(typicalHomes?Math.abs(p[2]-levelAt(p[2]).z)<2.3:p[2]>-2.3);
     const at=levelAt(p[2]).z,riding=inCar(),shut=riding&&lift.doors===0,stair=here&&!riding&&p[0]>13.9;
     // From a landing the storeys further down are seen only through the well. If that is not in the picture, they are left out.
     const deep=z=>at-z>3.1&&!wellInView(z);
@@ -681,8 +693,8 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
     // The front door while the core is still on its way: it opens as soon as everything is there.
     wants(item){
       if(ready||!within(12.59,4.3,item.rect,.06))return false;
-      wantsOut=true;notify("Opening the front door. One moment.");
-      load().catch(error=>{wantsOut=false;notify("The lobby could not load. Press E to try again. "+error.message,15000);console.error(error);});
+      wantsOut=true;pendingFront=item;notify("Opening the front door. One moment.");
+      load().catch(error=>{wantsOut=false;pendingFront=null;notify("The lobby could not load. Press E to try again. "+error.message,15000);console.error(error);});
       return true;
     },
     key:event=>!event.repeat&&KEYS[event.code]!==undefined&&press(KEYS[event.code]),

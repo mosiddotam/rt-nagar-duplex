@@ -17,44 +17,176 @@ import {SeatedGaze} from "./gaze.mjs";
 import {seatFrame,seatApproach,seatedFootTarget} from "./seating.mjs";
 import {createTheater,LAYOUTS} from "./theater/theater.mjs";
 import {createCore,CORE_PLACES} from "./core.mjs";
+import {floorOf,floorZ} from "./storeys.mjs";
+import {createTypicalHomes,loadTypicalHomes} from "./typical-homes.mjs";
 import {createIndianMaterials,presetLightWeights,presetDayCeiling,daylightScale,moonlitRoom,DAYLIGHT_GLSL} from "./indian-lighting.mjs";
 import {loadIndianParts,createIndianInteractions} from "./indian-interactions.mjs";
 import {IndianPack} from "./indian-pack/indian-pack.mjs";
 import {cachedRoomLoad,retryRoomAsset,createFrameQueue} from "./room-loading.mjs";
+import {createPeopleField} from "./people-lighting.mjs";
 import {renderCubeFace} from "./reflections.mjs";
 import {PEOPLE,createFamily} from "./family.mjs";
 
 // BEGIN release asset revisions
 const RELEASE_ASSET_HASHES=Object.freeze({
-  "assets/F4-Landing-day.png": "d9f71987d17663ebf53e20265d80f5b391ccd3afbb80ee804bd23434d5903cc9",
-  "assets/F4-Landing-lower.png": "90a129c116db6f23c55a2f36fe58007dcab50098bba49eb1b64032f3257a7d0c",
-  "assets/F4-Landing-upper.png": "ff75a9c22b4b862cc9d4c38c00a14ea71ff28689b00f9eef67cb58b991b6c544",
-  "assets/F4-shell-day.png": "f47ab2b27a96c8853bf80a3c45a524f31285d33014edcb6a3a9aa952f646fda9",
-  "assets/F4-shell-lower.png": "a1b7f7f0da4f83ebb46fb4015f942683335412fda9d6b248df28ffafdd730b13",
-  "assets/F4-shell-upper.png": "faae940dcd558880b5ac8a2b03953fbd6164c86468f01c522d22089086162aed",
-  "assets/F5-Arrival-landing-day.png": "e2ecfe57f3916dfe3be9afbd91988f21e3bca781aebf3167ec3b63d5388c5f3f",
-  "assets/F5-Arrival-landing-upper.png": "4b21c22c7b00923ba5637f8daaaee287869e6933c05ca2213e5cb928b76abc12",
-  "assets/F5-shell-day.png": "0a0609cfa1b500d4bff72953699f6968fe3660c117bd6c64d7796319a388a45d",
-  "assets/F5-shell-lower.png": "68aba1fb05bdb994475800dee2950ad0df49e0698a83769212f9961105decadd",
-  "assets/F5-shell-upper.png": "0d1c26b55f6e83c44722cd2dafacf6b3422463c047003be2e51bdc9e4a8c1f91",
-  "assets/indian-parts.json": "845a5a27bfe3c80943c74cebb2043e4ec36f5ae8c404b0dc45aaa9df19d7c6ae",
-  "assets/previews/F4-Landing-day-entry.png": "cce6843ab53b3d605ac1bb3b0c7dbc5754b67cfd0b2ea71c88c1db9039333aa7",
-  "assets/previews/F4-Landing-day.png": "e1f0e209e389c501f55aca715c6a294b276336082e5a7cdcbbec5b224c5c828b",
-  "assets/previews/F4-Landing-lower-entry.png": "a19330a84b201ae888d8ac22498ae89f4416f8d332d336e73f5cde164f266d96",
-  "assets/previews/F4-Landing-lower.png": "2cb4c3e6b13867639f5e272fb51002b93b67724ca7c714205a4f2f0f6d2132a1",
-  "assets/previews/F4-Landing-upper-entry.png": "37bccd7e5b5d33a1cc1cd57c7b8f017a49ce3ef072a8207c3351b372b69036a2",
-  "assets/previews/F4-Landing-upper.png": "438cf2974935506de9c6ef7c0c23b624024cb26055857767405ccc870c1a9e4c",
-  "assets/previews/F4-shell-day-entry.png": "4791e5c88abe77f612cb8d9d3fbeb3c0ca69bfb8b1a5d1ee36edb4b3bfe5cdcc",
-  "assets/previews/F4-shell-day.png": "0c41a868f55f0dbbed8c101cb397de85ab70ea2e1b64fbd16e479a352a6e1561",
-  "assets/previews/F4-shell-lower-entry.png": "aeeeb29c3c1eef3b07040de2396a1555d9052151689482d538da81b3f34b189f",
-  "assets/previews/F4-shell-lower.png": "5eb1b4d7c0b7e8fe152dad4ffa8da7a8f031a8a7bbe98ce350e82ca1c4a4f069",
-  "assets/previews/F4-shell-upper-entry.png": "2f1f98fb5a804ca13b90e3ffefa3bf568a9afcd5ebcdb02b74accd627d88d304",
-  "assets/previews/F4-shell-upper.png": "c0726da88b9a7868729b7be133ddb6a401221d456483f393a7c5fe3398db4bf3",
-  "assets/previews/F5-Arrival-landing-day.png": "d6f492c397036a5d3b01b0fb64fed08e5918900dd65f4a3786bd959927e623fc",
-  "assets/previews/F5-Arrival-landing-upper.png": "6296f469a228527d9c2991f9c92a4f3fd9eac90d6ec950c46f1c480802a3957c",
-  "assets/previews/F5-shell-day.png": "fa74b20a3550539d3c4bb33f9032422d8797218fa93b144a2c034265ea73b229",
-  "assets/previews/F5-shell-lower.png": "9ffa7e4ab0bacd2d0a123b238a407f495558009795205e631c429aab92ff50b0",
-  "assets/previews/F5-shell-upper.png": "e311e78af7273ca2cbb72eb1bfd9dc9498c90ed0846c47775b5a39fdaab77ddf"
+  "assets/F4-Bath-2-day.png": "0cbb1d5651569cdaab8a728c0a394a2fc67912b1836eab642eb6b93a9ce517a6",
+  "assets/F4-Bed-2-day.png": "b9970a296583179ced8b68e806994d87e04e69a9f2ad9083f873bdc930e96aee",
+  "assets/F4-Bed-3-day.png": "b361691e7ccd726edd7548a743655c75aa66347a3c5013cf8dc88b8beeb64494",
+  "assets/F4-Common-WC-day.png": "7d285c92a16aac07c690f900054f768f903323ddff5260ca5827eed9c45b6e5e",
+  "assets/F4-Dining-day.png": "14b76e592239ce1b84a5a8b3feec399c52a18c5839ff00216ee16ba43c05323c",
+  "assets/F4-Dining-fire.png": "8c5f11149d57cf38ee7244c2d8f056e32c9f2485877b412e692b831d19d08cfc",
+  "assets/F4-Dining-lower.png": "6c34b3ba8f9b3d4e963a1963f8b5f9f42acdb4ed083ffd8265327027848903ad",
+  "assets/F4-Dining-upper.png": "ead5d0f5d3a33a9bb9d5ca924abdbc480608203b6767bd6255708baa104c8982",
+  "assets/F4-Hall-day.png": "b1c623da1d32b46b1fdf4e73a4c9a5fbf7ce0eafaabf765af1dcc5fe219c37f5",
+  "assets/F4-Hall-fire.png": "408ecf5a84dbd55b327d314e6c04305fde3c339b89b440e4a8fd147f4dad71d1",
+  "assets/F4-Hall-lower.png": "7c2dce30c2c9911f87d48314829b94a530c82c57e6193eeb12feda5080183816",
+  "assets/F4-Hall-upper.png": "59ad78b91d299d428883e78ad15a99ed15bac13381c5e17592ac3a189e657b96",
+  "assets/F4-Kitchen-day.png": "189832bfd823e52c7d087fd4dbc816caf08aa4834f9fff68ffb715bc4a5ff45a",
+  "assets/F4-Kitchen-fire.png": "408ecf5a84dbd55b327d314e6c04305fde3c339b89b440e4a8fd147f4dad71d1",
+  "assets/F4-Kitchen-lower.png": "1188980c6f6267650708668d22817b88aefc6fb37b454de302aeeb8cad1d65cf",
+  "assets/F4-Kitchen-upper.png": "ed715ebedea3d0b5d12af677294224ebba56fb3f0bee7318ad422f8fefd913e7",
+  "assets/F4-Landing-day.png": "ff278073d5472c433fa15732de0a192d2a641fbf3fbafad4b795ffe216f2a708",
+  "assets/F4-Landing-fire.png": "9c0bcbedd74aeb2de3c67c646b823597268380db20e7af03616e453cc7ebfc5b",
+  "assets/F4-Landing-lower.png": "29bac685b65307ef9b83a9d656d58845dc376b7286b0f6a76e73660d656c0863",
+  "assets/F4-Landing-upper.png": "3d422497fb6c96a5b07bd6da6bc2cd174b12bc97fdf5491b48c241bed31a66cc",
+  "assets/F4-Living-day.png": "81f0833564aba74ce0db7f761c7ff21468a3cf72cedac6afb4e9eb4aa814ecc5",
+  "assets/F4-Living-fire.png": "8c5f11149d57cf38ee7244c2d8f056e32c9f2485877b412e692b831d19d08cfc",
+  "assets/F4-Living-lower.png": "3eac220bf95957bea2d7dca91b9c30a6a14e415d5d675a5630cae6c301bd7c48",
+  "assets/F4-Living-upper.png": "44548a8a5f17081c12cb69c9400c69fe0e93ad937bb6ca1a38551eecfc93006e",
+  "assets/F4-Master-bath-day.png": "b187875ba6c728754f4dd184e93dd6639c29571ccbd3fa6d3782eec5cea45e14",
+  "assets/F4-Master-bed-day.png": "5b5639b6cfaf03f7e51d9305bd5192ca7c89c3a900690e2ee4f9679efb66628b",
+  "assets/F4-Open-lounge-day.png": "03e96208c35131e1cdea6ef2829533f8f97e7cff8e16519288a5ad18c847e89b",
+  "assets/F4-Open-lounge-fire.png": "408ecf5a84dbd55b327d314e6c04305fde3c339b89b440e4a8fd147f4dad71d1",
+  "assets/F4-Open-lounge-lower.png": "d461ba5f23a567abb4aa9a4a71d09867ab857cdc6a8eb42cef396577d266557a",
+  "assets/F4-Open-lounge-upper.png": "8e296e09ccc235bf8610a16e962c56bf801a6168949703cdd28d7a5cf35eabf9",
+  "assets/F4-shell-day.png": "2e4b0262af7d42a58dccb1523f4791c152581b4ac9d14ddee480b4bda0fbc93a",
+  "assets/F4-shell-fire.png": "1ef18590ca94b76a2c62b21044258f668867799bb019a52279506b7377a99112",
+  "assets/F4-shell-lower.png": "a884ca52facd1b4fbe280c735b1c42b90ce74c4b3a2ca7811d84c172f0188158",
+  "assets/F4-shell-upper.png": "de6123e019bcff57f0b7e2404b61d90186e99675e77c88cb7eeb3ca2d9119006",
+  "assets/F5-Arrival-landing-day.png": "aed32d91529c1ff228b1775bc0e6d5c3b45caf01bed2355d668845cf75620f30",
+  "assets/F5-Arrival-landing-fire.png": "f6ae0c10851ca38180de28232792a2f46b6acc894dd9ec5bbefca1e12f02aeb3",
+  "assets/F5-Arrival-landing-lower.png": "650c9eded4563d0ca8c7326c4e1419ccf44198d8b96e8e3187a39084a9fcd3f6",
+  "assets/F5-Arrival-landing-upper.png": "ddd0d9e63a39b5571c99b2e1f93bcccf276a9744210cd278c60c0338529fcc08",
+  "assets/F5-Bathroom-day.png": "eb5eee6f2df0637cb3f7ab96925979f0e53b67ea0fa6898e879121e0a68d6021",
+  "assets/F5-Home-theater-day.png": "9d00e10b9a7b20270af5c66be0cc6ab98dfeaddec6ea8f9aca129b3944f08658",
+  "assets/F5-Home-theater-upper.png": "5b7dc5cceda5bc3ed35303169b8b393348ddb8432e582529b30c7cb7d17cb4d9",
+  "assets/F5-Upper-bedroom-day.png": "39070e5e3371477f2d76bff8710536ac59d1c7cc9b840025e3a504e831c502f6",
+  "assets/F5-shell-day.png": "8e894f8b5bb98bb1efb75518506d5627fff0440bd951bb2e709feb6bb026db32",
+  "assets/F5-shell-fire.png": "b4291bb0715d513352779710e08c194b287f19b5deed36f67ed30133bd1da0b4",
+  "assets/F5-shell-lower.png": "cbc9187bbf0ef914b8b8cf8a4f243b6762976e735562d576ce65ca8203e79738",
+  "assets/F5-shell-upper.png": "a125513da576e0c2b233e536effb398843ad466f28ade4871aee8eaa4738d937",
+  "assets/family/daughter.glb": "875f35e178cbe060e37bb89ee2cf669e09ce6da6d3b51a2f7341b692696af341",
+  "assets/family/detail/daughter-hair-83852e79.webp": "83852e793d231672354d649dfb4eae5e690f5eb3186fb6b75ddd34eceb86d49f",
+  "assets/family/detail/daughter-hair-n-ccd2e3cf.webp": "ccd2e3cfd9decd58976ff072ecceb345b61000f86afe868f2db08abb6b854575",
+  "assets/family/detail/daughter-head-a38f70cf.webp": "a38f70cff07617e0beb04ee1814664f4f56232bb5263affbff21850603718e65",
+  "assets/family/detail/daughter-head-n-3b957227.webp": "3b957227c1e07509f61109bb64726a1458eb3be84e7093fb82f7a0c5297230d8",
+  "assets/family/detail/daughter-kurti-236a89b2.webp": "236a89b2bfbeacce8e2e841171bf7738f83d89fccd58332fcc2413a7d98da64e",
+  "assets/family/detail/daughter.json": "282c2ffc994e71dee08aed7cba8aa19855e68653a7347072ad79cf0d1ad11efc",
+  "assets/family/detail/mother-hair-m-48e6cd33.webp": "48e6cd332ae3a93d74680465015004ea317cdfdaf331d57d58c333307b1ab578",
+  "assets/family/detail/mother-hair-m-n-2c3223c5.webp": "2c3223c5ea62a7461998550c896f909933232835d50c1c89231a6278f06aaacc",
+  "assets/family/detail/mother-head-a247491e.webp": "a247491e5f9566523f45992563b0a2c7c46cfb671f93d444cae3d0f210b7f999",
+  "assets/family/detail/mother-head-n-5b605d85.webp": "5b605d8557fa7fb710ea360e2f8cce12fcee2cdb51aeb73a685455269c45033d",
+  "assets/family/detail/mother-kameez-80cd8715.webp": "80cd8715ceb04112b571a5ad0bf0f85f30dd13db0d81d249e4c22e893ab045dd",
+  "assets/family/detail/mother.json": "133ecb83b0dc91a208e45dcc416ffd183fb4db2be9a3cf18ae1e66558dd54e96",
+  "assets/family/detail/son-hair-s-512106ef.webp": "512106ef6866f76f7a032a8dc179b3b2cfe13725335f9d3fd649bf27399412f3",
+  "assets/family/detail/son-hair-s-n-3701fc09.webp": "3701fc09facb3a07464aeabdfcd9e0748597789981fb8e44513a798458c4e546",
+  "assets/family/detail/son-head-0158ce0e.webp": "0158ce0e0f8763c3404b4e78b598549eb63b19bf18a528ddbd78806ee0f83ce8",
+  "assets/family/detail/son-head-n-60683821.webp": "606838218e580918a971a0e8647a0f544cbf4325bed33fb55e4eedffbad6541c",
+  "assets/family/detail/son-kurta-060a6be8.webp": "060a6be85352ebf5d7b57cb2a4bb3acf48310f55cff827b0b3613159486b11eb",
+  "assets/family/detail/son.json": "61f6bc4c1ee600a6921056b60f6fd3f067405db195e2c37dbf30ca95dc64d67a",
+  "assets/family/mother.glb": "d6ce2888d591a5b46ae50937155a34412821e524be1a3ede83e604e2cfca5560",
+  "assets/family/son.glb": "3984ae36c26f854d5ae6a411fb401aa700e34549a8fe45c347bae71676306d02",
+  "assets/indian-parts.json": "11fbe6d1019c12e95f63f4641875ad8b72a53890fb43b1fb3ab76ed6b0ebf54e",
+  "assets/metadata.json": "ad2147646bfea23eb045b774157003bec75b222b707d966776205d91222815ae",
+  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-day-band.jpg": "afcb7392dcd724c0872a8b0e9983a505eaf9e0d3c4109452b1ae81c70c56310d",
+  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-day-top.jpg": "d99d4b65b3382203106d6f4fef17949245bd167e6cdaf26b721757016d365594",
+  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-evening-band.jpg": "30f92070783b85f9f3da3adc418f13a2f9c3c454df7989580aff1ad9d9bb2998",
+  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-evening-top.jpg": "ada3106fe0f30216460a4c9948f7b9e03cde17b446c96692b1c60318140b75c2",
+  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-leaves-shape.jpg": "4010b809bce1bc93f07535c701be9a65f899d16ae0c8a58531f298332db836c1",
+  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-leaves.jpg": "cdda37b2db9e6cf93a0201aaf8d34ebe4408266c8183241a40083b10a3a80863",
+  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-light-day.jpg": "294754c5a6862ee640e0ab692da4f7870d2a4ad22cf725e1284f8e939842c28f",
+  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-light-night.jpg": "c92d0791a0498731c40dc8a72afd95447fd45b416ac3c9a913698c4001405092",
+  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-night-band.jpg": "8ec79a699ff1ba8c40e1f2c6439e7a1e74dd9bec2cfa590b7656824309f41854",
+  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-night-top.jpg": "f338e5a2c82957aeee1e45494dce09a036cd159f224e590aeb619aeb9f1efa92",
+  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-surfaces.jpg": "cf1a3755541f1330d4bc99ccbca39ec73866b6f0157211a46bdcea3bdd676faf",
+  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-windows-glass.jpg": "9fbf77b77258de9839fb4dd4f80abbdbf46c143223e88d31ff67375fd8adc112",
+  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-windows-lit.jpg": "18942485bcfba3bbf798f753f05cf6b02017c670ab88da7641e2fe722e684966",
+  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-windows.jpg": "dc96b9446a091cff55f0f44e97d7466e070f681c0ddb574d2fa3e4f03088b55b",
+  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside.glb": "eb14b55aa5f2bbe289efeb140121136e1849e3e670f5b6693441ca86d088e140",
+  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside.json": "a5559649a587af5269520c53b1ebd93f3a980f440f2dc2a106d53a9818c8024c",
+  "assets/people-probes.json": "440a6989aa6933cd217f16d19e24226ff42120d889d69aa174d18747f976f808",
+  "assets/previews/F4-Bath-2-day.png": "ae443daf37c07137969389bf308539d2a9996e403e547853f51134eb64414854",
+  "assets/previews/F4-Bed-2-day.png": "0662f25eeb476e4db1458e8fad81f5461704f474af83314d9549b249d6cdefd9",
+  "assets/previews/F4-Bed-3-day.png": "930aee159550da30f187ab711254ba44d233d962b3af2c3e207d85f07a0750b8",
+  "assets/previews/F4-Common-WC-day.png": "9259ad4d6666c83a04a0dc361bb412b306e44ada1efe714def21716825760d1a",
+  "assets/previews/F4-Dining-day-entry.png": "08a310b1be4350b6e66f94d835330f311d6fed653e580aa51c8ee0e8b720674c",
+  "assets/previews/F4-Dining-day.png": "ed225dbc487b786b720f8c62213d75331599f36f13a9d6167b1de23291f4a2b4",
+  "assets/previews/F4-Dining-fire.png": "a37162d1ad434720de04ea1774d259f618b361ce58b5e20b489d88cfe26ca274",
+  "assets/previews/F4-Dining-lower-entry.png": "03edbab671e1f8a198d085253a1bc84c370758d807688410c61b2fa0bce543d3",
+  "assets/previews/F4-Dining-lower.png": "c788af36a271c86d8c588663a8059adc2fc56f908f0a077c6a490032e17bb0f5",
+  "assets/previews/F4-Dining-upper-entry.png": "697c2c6480a47aada699884c80ace5a836dd1924b8fc8695a488fb418ddcdd6b",
+  "assets/previews/F4-Dining-upper.png": "4306c4241bf3ec455147361a898107d888fb7073f2356de83368472f8b3e2f8c",
+  "assets/previews/F4-Hall-day.png": "3f5dc5b1e556386b718d0982e79f40b72de51de1deaaeb7dd1ebd099def838f0",
+  "assets/previews/F4-Hall-fire.png": "a37162d1ad434720de04ea1774d259f618b361ce58b5e20b489d88cfe26ca274",
+  "assets/previews/F4-Hall-lower.png": "3ddc3a7616d2df6d31458a42309bc4babad58dd1f94c4437e6265904c7aad10b",
+  "assets/previews/F4-Hall-upper.png": "b30ffc0b740d26855d90de50c8a54ec9ec41d52ba5e570cf8cf0713a0d5bfda8",
+  "assets/previews/F4-Kitchen-day-entry.png": "5172db96f8d8cdc8f781501481f617c60cc419cc4b177558e84afc57fec5769b",
+  "assets/previews/F4-Kitchen-day.png": "490f7a6e573b51aedd78ba644327a9267fbe6476456c3ba0f1d991d4aea4be14",
+  "assets/previews/F4-Kitchen-fire-entry.png": "0b7720031cc0c00b8380d291bbae6f9e8e8f304bd051a2fcbeed657728db4a2c",
+  "assets/previews/F4-Kitchen-fire.png": "a37162d1ad434720de04ea1774d259f618b361ce58b5e20b489d88cfe26ca274",
+  "assets/previews/F4-Kitchen-lower-entry.png": "da40aa4f2d0c05f0e236e638c6d8d709351582b31f813e46ce6881056da2eee1",
+  "assets/previews/F4-Kitchen-lower.png": "8cba5cd4b66369fae2cb6dccdcc2bba662375a6ef9e8e5805e1e807ca0557594",
+  "assets/previews/F4-Kitchen-upper-entry.png": "77f6abf21b395e6e35887a42d2f3c42b340c87293746723e7257b10fbbdfdcd5",
+  "assets/previews/F4-Kitchen-upper.png": "7a61e85b96a944d6ede34f8f4bfdf11cebb72d3dec638e057eb6c2dfeb22e0a0",
+  "assets/previews/F4-Landing-day-entry.png": "c578d2e3033ece0aa34fba107c80ecc499c532c860127c7eb1cbfeaf3a00cc95",
+  "assets/previews/F4-Landing-day.png": "a7cd521ebebde7feee7f32bc4382379f8bd029074f95873cf1d05bf7b7de0994",
+  "assets/previews/F4-Landing-lower-entry.png": "c9e7e124a99601051982031924a11afcc61ae444344bf5d66db2795d0b8fcb89",
+  "assets/previews/F4-Landing-lower.png": "180350c0a874d4c8510873e7cc88c2eb04c849abca2e7a47b199a24feef60d69",
+  "assets/previews/F4-Landing-upper-entry.png": "e1b8f39cbcada2ff5c19eb33243cad5a360adff6c3186365b5bf2b048616caa9",
+  "assets/previews/F4-Landing-upper.png": "68dc03aa227c3f09b6cc99602c6764b399e9cf9a8b7dc03b187d895c7e61a87f",
+  "assets/previews/F4-Living-day-entry.png": "94050ad7895de0bf1fdb24b2681c5ac3bd341ead9df8f672aed411a2971d85ca",
+  "assets/previews/F4-Living-day.png": "81b07699ea0b1d2a254fdcffbe68f9695ab170d695afaa16137dcc61eb1b8f5e",
+  "assets/previews/F4-Living-fire-entry.png": "910aed0fdc568f86578a8b347079f29367dc899d2813b907eebc0b0308fd2acc",
+  "assets/previews/F4-Living-fire.png": "a37162d1ad434720de04ea1774d259f618b361ce58b5e20b489d88cfe26ca274",
+  "assets/previews/F4-Living-lower-entry.png": "8bec95e1b0503e43b05451b712765c751c1c5f00d0cd0fd6b0be328e6f0b2c6b",
+  "assets/previews/F4-Living-lower.png": "4f403e0ecdf7f236cecbea826def5e86568a66b7074e5071589d64f81c040522",
+  "assets/previews/F4-Living-upper-entry.png": "263a0fccb0b3a0612561bb78ab8360cb219c71bca684ad064f2c55166173c75f",
+  "assets/previews/F4-Living-upper.png": "a720d36ab88293b993705994172e3b65550e4c2f7ce66e6e0bf4d310aa1115d5",
+  "assets/previews/F4-Master-bath-day.png": "849a3f5a75a22ef4c5d5ea4eb71263a0f9a1f2fca84e6aeef22accdbc720eecd",
+  "assets/previews/F4-Master-bed-day.png": "a9c7361c05707afa50b435d63fd97004e3c0a93ae2ad14012a06ef899d94b85b",
+  "assets/previews/F4-Open-lounge-day.png": "59d163b833a7129aab796f25624ec13a37cf01ffb4c7a67da5d584da03a9c72e",
+  "assets/previews/F4-Open-lounge-fire.png": "94fd925952b9fbe04b30fc2d54ac32ac990e40977a55a3662376c6994514b338",
+  "assets/previews/F4-Open-lounge-lower.png": "0698a34dc702b05a4199e53145284d817304e6e8412da58c287dbede7631d659",
+  "assets/previews/F4-Open-lounge-upper.png": "26b8f3673dcef7affe2e7a5d6a04b776a40748abb12e7622c32f09b15c591067",
+  "assets/previews/F4-shell-day-entry.png": "dccb67787d69addc202db55894c0d7bbda9ebe4a1d541131f47e575c557aeaf4",
+  "assets/previews/F4-shell-day.png": "c3eeaf7c6093a89bdc46847ca7621d9d9a59a8563b1816bf1bec21bcb7732a95",
+  "assets/previews/F4-shell-fire-entry.png": "0b7720031cc0c00b8380d291bbae6f9e8e8f304bd051a2fcbeed657728db4a2c",
+  "assets/previews/F4-shell-fire.png": "94fd925952b9fbe04b30fc2d54ac32ac990e40977a55a3662376c6994514b338",
+  "assets/previews/F4-shell-lower-entry.png": "c89315521a8290b017b4735acc89e4c37d84aa32764fdb53c31d5515abcae9c4",
+  "assets/previews/F4-shell-lower.png": "99e61cdcb5b0fd2a7c09e14d108b7ae015a295db2b56d7b4b55156e33ad924f7",
+  "assets/previews/F4-shell-upper-entry.png": "de050e0c8fe418a712b604f12d58e00dc70f7955b784ed255bcff3c9b30748eb",
+  "assets/previews/F4-shell-upper.png": "b8251a21be52a8474a0eaa84dc9106ad5d51350f3c34091b1a71fd9fdb441f50",
+  "assets/previews/F5-Arrival-landing-day.png": "85aca17a7dca26d7352529218983ad218bce953a47abf07ef7bf3dce31b3b75e",
+  "assets/previews/F5-Arrival-landing-fire.png": "b996d3b70fb591baa6cc245a0f797f19e6ed7323f7617c29139060f8042f818a",
+  "assets/previews/F5-Arrival-landing-lower.png": "93f4aefdc33835997d83782abc1f7fef1c58641847cb84867bb8719f3431ec10",
+  "assets/previews/F5-Arrival-landing-upper.png": "3865f956b526c237ebb31deab41a53b2bd03bfc78afcfa3b00eef2590eca7ee2",
+  "assets/previews/F5-Bathroom-day.png": "c6ca2c921356e126630cd9501ceb540d120ce59ab062b0a320b27929c6dc41f4",
+  "assets/previews/F5-Home-theater-day.png": "de6915ecd9a41f77aa0d4f8948ca315a5a4960d4a301b30a41940d1663784a93",
+  "assets/previews/F5-Home-theater-upper.png": "ffcd3bc191470488cef964e18b73767725d5f35908eaa741ab683f1a04ecd75e",
+  "assets/previews/F5-Upper-bedroom-day.png": "60fcf2fcd05812bf9a8eccd2b0d488baa7c9d65139e0a01dace2eb88b86a5c3f",
+  "assets/previews/F5-shell-day.png": "e74fedc1c702f327678550cd10db652b1215bc557124f9b0018dbc3d6911d44b",
+  "assets/previews/F5-shell-fire.png": "1b3f6758feea21edf87dc2c07c82b91232c2a90ced7254b62f534c997bb7e06e",
+  "assets/previews/F5-shell-lower.png": "99701394e698f87b56032129e5986dcdaff0352340f895cefe5835bf48e3bde0",
+  "assets/previews/F5-shell-upper.png": "86b3f51a6c9f8953ef5c6ec9bcfd4c8dbe218e8c401429e03d6c556e2bd45d51",
+  "assets/previews/terrace-day.png": "19e35ca6c76fd7eda1fbffa6363ab315d1b42a6465029039aae00912387d5680",
+  "assets/previews/terrace-fire.png": "b45890952c96ec4526241f8b59c46af596406f8bdfd645c47237ec3110aff05d",
+  "assets/previews/terrace-lower.png": "50ea17d4ccbe598f0b36561c21625e380367988d93bfdf35d791d165e439c332",
+  "assets/previews/terrace-upper.png": "2f3e9da2e3e98ae1613716f43e3b4dab22baf445efd216ba73c1dc2e0f1a79d4",
+  "assets/terrace-day.png": "89d2a73256343f79757eedaa6dcdc3306da8ef9f52d5864b3a74d1a58c93f4f1",
+  "assets/terrace-fire.png": "caef840d5b030368dd5f2c7311181e043924b17bf1de5022ade24c88f3d3e2b8",
+  "assets/terrace-lower.png": "d6b55e335cc9870f0a3c2f051fbcfe4a38ce0673628462c179bdde929c34609e",
+  "assets/terrace-upper.png": "3fa447244a5e05b7b0d3197f4e20c71cca477979669ecb1c6d3901ff546a20c3",
+  "assets/visitor.glb": "30b42c9f73226c8b8b811edbd3f30e56fcfa27059c13b6f1bf6cf4dd12104a40"
 });
 function releaseAssetURL(path){
   const root=new URL(".",document.baseURI),url=new URL(path,document.baseURI);
@@ -160,26 +292,46 @@ const atlasCamera=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
 const atlasQuad=new THREE.Mesh(new THREE.PlaneGeometry(2,2));
 atlasScene.add(atlasQuad);
 const packs=[], doorItems=[], controls=[], keys=new Set(), surfaceMaps={},roomModels=new Map(), nativeSeats=[];
+const entryRooms=new Set(["F4-Living","F4-Dining","F4-Kitchen","F4-Landing","F4-Hall","F4-Open-lounge","F4-shell",
+  "F5-shell","F5-Arrival-landing","F5-Home-theater"]);
+const urgentRooms=new Set(),requestedRooms=new Map(),roomPrefetchFailures=new Set(),roomPrefetching=new Set(),pendingDoors=new WeakSet(),pendingPeople=new WeakSet();
+let nativeEntry=false,lastRoomPrefetch=0,peopleField,entryOutsidePending=false;
+const peopleFieldWarnings=new Set();
 const WALK_RADIUS=.29;
+let homes;
 const state={position:[9.7,5.35,0],yaw:-Math.PI/2,pitch:0,mode:"third",
   entered:false,menu:false,sitting:null,preset:"evening",fire:true,sound:false,
   mouseSpeed:1.2,avatar:null,size:1,flames:null,frameCount:0,seconds:0,ready:false};
 let lastMovementAt=performance.now();
 async function roomLoadBudget(definition){
-  while(state.entered&&!state.menu){
+  while(state.entered){
+    if(requestedRooms.size?!requestedRooms.has(definition.id):
+      roomPrefetching.size&&!roomPrefetching.has(definition.id)){
+      await new Promise(resolve=>requestAnimationFrame(resolve));continue;
+    }
+    if(requestedRooms.has(definition.id)||urgentRooms.has(definition.id))return;
     const [x,y,z]=state.position,r=definition.rect;
     const own=Math.abs(z-definition.elevation)<2&&x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3];
     const idle=performance.now()-state.enteredAt>1000&&performance.now()-lastMovementAt>350&&
       !drag&&!keys.size&&!state.touchWalk.some(Boolean);
-    if(own||idle)return;
+    if(!state.menu&&performance.now()-state.enteredAt>1000&&(own||idle))return;
     await new Promise(resolve=>requestAnimationFrame(resolve));
   }
+}
+async function backgroundLoadBudget(){
+  while(state.entered&&(requestedRooms.size||roomPrefetching.size))
+    await new Promise(resolve=>requestAnimationFrame(resolve));
+}
+function roomDistance(definition,position=state.position){
+  const [x,y,z]=position,r=definition.rect;
+  return Math.hypot(Math.max(r[0]-x,0,x-r[2]),Math.max(r[1]-y,0,y-r[3]),z-definition.elevation);
 }
 state.avatarYaw=state.yaw;
 state.jump={height:0,velocity:0,active:false};
 state.touchWalk=[0,0];
 let metadata, noticeTimer, nearest, drag=null, audio, currentEnvironment, ambience;
 let theater,indian,core,family,glide=null;
+const familyDetails=new Map();
 let environmentRevision=0;
 // The body of the person who is moved now. The others keep theirs in family.people: takeOff() and putOn() change it.
 let bones=[],legs=[],footwearMeshes=[],recordedMotion,seatedGaze;
@@ -198,6 +350,9 @@ function as(person,run){
   try{run(person.body);}finally{person.body=takeOff();putOn(mine);}
 }
 const solidMeshes=[],cameraBounds=[],mirrorChecks=[];
+let mirrorFrame=0,mirrorUpdatedFrame=-1,mirrorFrustumFrame=-1;
+const mirrorFrustum=new THREE.Frustum(),mirrorProjection=new THREE.Matrix4();
+const mirrorEye=new THREE.Vector3(),mirrorPoint=new THREE.Vector3(),mirrorNormal=new THREE.Vector3();
 const bakedAccessoryProbes=[];
 let outside=null;
 let outsideRequested=null,outsideRequest=0,outsideReveal=0,outsideFade=null;
@@ -223,7 +378,7 @@ function basic(root,definition){
       const own=definition||roomModels.get(room)?.definition;
       if(!own?.id||room&&room!==own.id||!original.every(material=>material.name.startsWith("IND ")))
         throw Error("Indian furniture needs its owning room and unmixed source materials");
-      for(const name of ["_l0","_l1"]){
+      for(const name of light?.warmRange!=null||light?.warmTint!=null?["_l0","_l1","_l2"]:["_l0","_l1"]){
         const attribute=obj.geometry.getAttribute(name);
         if(!attribute||attribute.itemSize!==4||!attribute.normalized||!(attribute.array instanceof Uint8Array))
           throw Error("Indian furniture needs normalized byte VEC4 vertex lighting: "+obj.name+"/"+name);
@@ -249,8 +404,10 @@ function basic(root,definition){
         envMapIntensity:.8,emissive:m.emissive,emissiveMap:m.emissiveMap,emissiveIntensity:m.emissiveIntensity,
         transparent:glass||m.transparent,opacity:glass?.18:m.opacity,depthWrite:!glass,
         alphaTest:m.alphaTest,side:THREE.DoubleSide});
+      material.name=m.name;
       const probe={value:new THREE.Color(0,0,0)},available={value:0};
       material.normalScale.setScalar(metal?.04:wood?.3:cloth?.22:1);
+      if(obj.userData.familyMesh&&m.normalScale)material.normalScale.copy(m.normalScale);
       material.userData.roomProbe=probe;material.userData.roomProbeAvailable=available;
       material.onBeforeCompile=shader=>{
         shader.uniforms.bakedRoomIrradiance=probe;shader.uniforms.bakedRoomAvailable=available;
@@ -278,21 +435,30 @@ function color(kelvin){
   return new THREE.Color(1,1.08,1.22);
 }
 function groupColor(definition,index){
+  if(definition?.indian&&definition.id!=="terrace"&&state.preset==="day"&&index===0)
+    return new THREE.Color(1,1,1);
   if(index===0&&state.preset==="night"&&moonlitRoom(definition))return new THREE.Color(.65,.78,1);
   return definition?.indian&&(index===1||index===2)?new THREE.Color(1,1,1):
     color(index===0?5500:index===3?1800:3000);
 }
 const roomShades=new Map();
 function roomShade(definition){
-  return indian?.shade?indian.shade(definition.blind_room||definition.room):0;
+  return indian?.shade?indian.shade(definition.blind_room||definition.room,definition.floor):0;
+}
+function doorwayRoom(definition){
+  if(!definition?.doorway)return null;
+  const front=roomModels.get(definition.doorway.room)?.definition;
+  if(!front)throw Error("Missing room in front of the door: "+definition.id+"/"+definition.doorway.room);
+  return front;
 }
 function blendLights(only=null){
   renderer.toneMappingExposure=state.preset==="day"?.75:1.2;
+  scene.background.set({day:"#a0bac7",evening:"#4a4a68",night:"#10131f"}[state.preset]);
   if(!only)environmentRevision++;
   for(const pack of packs){
-    if(only&&!only.has(pack.name))continue;
-    const u=pack.blend.uniforms;
     const definition=roomModels.get(pack.name)?.definition;
+    const u=pack.blend.uniforms,front=u.doorRect?doorwayRoom(definition):null;
+    if(only&&!only.has(pack.name)&&!(front&&only.has(front.id)))continue;
     const shade=roomShade(definition);
     const settings=presetLightWeights(state.preset,state.fire,definition,pack.disabled,shade);
     roomShades.set(pack.name,shade);
@@ -300,6 +466,12 @@ function blendLights(only=null){
     u.dayCeiling.value=ceiling;
     for(let i=0;i<4;i++)u["c"+i].value.copy(groupColor(definition,i))
       .multiplyScalar(settings[i]);
+    if(front){
+      const frontShade=roomShade(front),off=controls.find(c=>c.kind==="light"&&c.room===front.id)?.on===false;
+      const frontSettings=presetLightWeights(state.preset,state.fire,front,off,frontShade);
+      u.doorCeiling.value=presetDayCeiling(state.preset,front,frontShade);
+      for(let i=0;i<4;i++)u["d"+i].value.copy(groupColor(front,i)).multiplyScalar(frontSettings[i]);
+    }
     indianMaterials.setWeights(pack.name,[0,1,2,3].map(i=>u["c"+i].value),ceiling);
     atlasQuad.material=pack.blend;
     renderer.setRenderTarget(pack.target);renderer.render(atlasScene,atlasCamera);
@@ -342,7 +514,7 @@ function refreshBlindLights(){
   if(changed.size)blendLights(changed);
 }
 async function loadSurfaces(){
-  for(const name of ["wood","fabric","stone","wall","metal","tile","parquet","marblefloor","tilefloor"]){
+  for(const name of nativeEntry?["wood","fabric","metal"]:["wood","fabric","stone","wall","metal","tile","parquet","marblefloor","tilefloor"]){
     const maps=await Promise.all(["albedo","normal","roughness"].map(async(kind)=>{
       const extension=["wood","parquet","marblefloor","tilefloor"].includes(name)?"jpg":"png";
       const map=await loadTexture(`./assets/surfaces/${name}-${kind}.${extension}`);
@@ -414,31 +586,64 @@ function addRoomMirror(model,source,definition){
     {textureWidth:1024,textureHeight:1024,clipBias:.003,color:0xbfc6ca,
       multisample:Math.min(4,renderer.capabilities.maxSamples)});
   mirror.position.copy(geometry.center);mirror.rotation.y=geometry.rotation;
-  mirrorChecks.push({room:definition.room,width:geometry.width,pieceWidth:geometry.pieceWidth,
+  const check={room:definition.room,width:geometry.width,pieceWidth:geometry.pieceWidth,
     wallDistance:geometry.wallDistance,sourcePieces:geometry.pieces,sourceSpan:geometry.sourceSpan,
     coveredPieces:geometry.coveredPieces,clippedToWall:geometry.clippedToWall,
     deferredCovers:[],
     artwork:[],
-    textureSize:1024});
+    textureSize:1024,updates:0,outsideUpdates:0,lastUpdateFrame:-1};
+  mirrorChecks.push(check);
   mirror.name="Room mirror";mirror.material.userData.unbakedAccessory=true;
+  // Other newly visible mirrors may wait one frame for the shared reflection budget.
+  const target=renderer.getRenderTarget(),color=renderer.getClearColor(new THREE.Color()),alpha=renderer.getClearAlpha();
+  try{
+    renderer.setRenderTarget(mirror.getRenderTarget());renderer.setClearColor(0xbfc6ca,1);renderer.clear();
+  }finally{renderer.setRenderTarget(target);renderer.setClearColor(color,alpha);}
   const update=mirror.onBeforeRender;
+  const samples=[new THREE.Vector3(),...[-1,1].flatMap(x=>[-1,1].map(y=>
+    new THREE.Vector3(x*geometry.width*.25,y*geometry.height*.25,0)))];
   let reflectedFrame=-1;
   mirror.onBeforeRender=function(gl,world,view,...args){
     const p=state.position;
-    if(view!==camera||reflectedFrame===state.frameCount||state.frameCount%4!==0||Math.abs(p[2]-definition.elevation)>.5||
-      p[0]<r[0]||p[0]>r[2]||p[1]<r[1]||p[1]>r[3])return;
-    reflectedFrame=state.frameCount;
+    const inside=p[0]>=r[0]&&p[0]<=r[2]&&p[1]>=r[1]&&p[1]<=r[3];
+    if(view!==camera||mirrorUpdatedFrame===mirrorFrame||Math.abs(p[2]-definition.elevation)>.5||
+      Math.hypot(p[0]-geometry.center.x,p[1]+geometry.center.z)>5||
+      reflectedFrame>=0&&(!state.ready||state.menu||mirrorFrame-reflectedFrame<(inside?4:8)))return;
+    view.getWorldPosition(mirrorEye);this.getWorldPosition(mirrorPoint);
+    mirrorNormal.set(0,0,1).transformDirection(this.matrixWorld);
+    if(mirrorPoint.sub(mirrorEye).dot(mirrorNormal)>=0)return;
+    if(mirrorFrustumFrame!==mirrorFrame){
+      mirrorProjection.multiplyMatrices(view.projectionMatrix,view.matrixWorldInverse);
+      mirrorFrustum.setFromProjectionMatrix(mirrorProjection);mirrorFrustumFrame=mirrorFrame;
+    }
+    const seen=samples.some(sample=>{
+      mirrorPoint.copy(sample).applyMatrix4(this.matrixWorld);
+      if(!mirrorFrustum.containsPoint(mirrorPoint))return false;
+      const distance=mirrorPoint.distanceTo(mirrorEye);
+      cast.set(mirrorEye,mirrorPoint.sub(mirrorEye).normalize());
+      return solidDistance(.025,distance-.025,solidsNear(mirrorEye,distance))===Infinity;
+    });
+    if(!seen)return;
+    mirrorUpdatedFrame=mirrorFrame;
     const visible=state.avatar?.visible;
     if(state.avatar)state.avatar.visible=true;
-    try{update.call(this,gl,world,view,...args);}
+    try{
+      update.call(this,gl,world,view,...args);reflectedFrame=mirrorFrame;
+      check.updates++;if(!inside)check.outsideUpdates++;check.lastUpdateFrame=mirrorFrame;
+    }
     finally{if(state.avatar)state.avatar.visible=visible;}
   };
   model.add(mirror);
   return geometry;
 }
 async function loadModel(definition){
-  const model=await (definition.indian?indianPack.loader:loader).loadAsync(
-    definition.model||`./assets/${definition.id}.glb`);
+  const own=roomModels.get(definition.id);
+  if(!own)throw Error("Missing room descriptor: "+definition.id);
+  return cachedRoomLoad(own,"modelLoading",()=>performLoadModel(definition,own));
+}
+async function performLoadModel(definition,own){
+  const url=definition.model||`./assets/${definition.id}.glb`;
+  const model=await retryRoomAsset(()=>(definition.indian?indianPack.loader:loader).loadAsync(url),url);
   model.scene.updateMatrixWorld(true);
   replaceOuterGuards(model.scene,definition);
   if(definition.clay){
@@ -450,7 +655,7 @@ async function loadModel(definition){
         solidMeshes.push(obj);
       }
     });
-    scene.add(model.scene);roomModels.set(definition.id,{definition,model:model.scene,loaded:false});
+    own.model.add(model.scene);own.modelReady=true;own.model.visible=true;own.presented=true;
     return;
   }
   const fallbackPalette={
@@ -631,7 +836,8 @@ async function loadModel(definition){
     }
   }
   if(definition.id==="F4-Dining"&&!definition.indian)replaceDiningGlasses(model.scene);
-  scene.add(model.scene);roomModels.set(definition.id,{definition,model:model.scene,loaded:false});
+  await warmRoomTextures(model.scene,definition);
+  own.model.add(model.scene);own.modelReady=true;
 }
 async function loadIndianRoom(definition){
   if(!definition.indian)return;
@@ -726,20 +932,39 @@ function loadPack(definition){
   const room=roomModels.get(definition.id);
   return cachedRoomLoad(room,"loading",async()=>{
     await roomLoadBudget(definition);
-    await loadIndianRoom(definition);
-    await performLoadPack(definition);
+    const inputs=await Promise.allSettled([loadModel(definition),loadIndianRoom(definition),loadPackTextures(definition)]);
+    const failed=inputs.find(result=>result.status==="rejected");
+    if(failed){
+      if(inputs[2].status==="fulfilled")disposeLightmaps(inputs[2].value);
+      throw failed.reason;
+    }
+    await roomLoadBudget(definition);
+    await performLoadPack(definition,false,false,inputs[2].value);
     if(room.furniture&&!room.furniture.visible){
       room.furniture.visible=true;
     }
     room.environmentPreset=null;
+    room.model.visible=true;room.presented=true;
+    if(state.ready)indexSolids();
   });
 }
-async function performLoadPack(definition,preview=false,entry=false){
-  const name=definition.id,model=roomModels.get(name).model;
-  const encoded=await Promise.all(["day","lower","upper","fire"].map(async group=>{
+function disposeLightmaps(textures){
+  for(const texture of textures){texture.image?.close();texture.dispose();}
+}
+async function loadPackTextures(definition,preview=false,entry=false){
+  const name=definition.id;
+  const results=await Promise.allSettled(["day","lower","upper","fire"].map(async group=>{
     const url=releaseAssetURL(`./assets/${preview?"previews/":""}${name}-${group}${entry?"-entry":""}.png`);
     return retryRoomAsset(()=>loadLightmap(url),url);
   }));
+  const encoded=results.filter(result=>result.status==="fulfilled").map(result=>result.value);
+  const failed=results.find(result=>result.status==="rejected");
+  if(failed){disposeLightmaps(encoded);throw failed.reason;}
+  return encoded;
+}
+async function performLoadPack(definition,preview=false,entry=false,prepared){
+  const name=definition.id,model=roomModels.get(name).model;
+  const encoded=prepared??await loadPackTextures(definition,preview,entry);
   const size=preview?(entry?512:128):definition.resolution;
   if(encoded.some(texture=>texture.image.width!==size||texture.image.height!==size))
     throw Error("Lightmap dimensions do not match the room bake: "+name);
@@ -758,13 +983,27 @@ async function performLoadPack(definition,preview=false,entry=false){
   target.texture.channel=1;
   const uniforms={ranges:{value:ranges},dayCeiling:{value:0}};
   encoded.forEach((t,i)=>{uniforms["t"+i]={value:t};uniforms["c"+i]={value:new THREE.Color()};});
+  const door=preview?null:definition.doorway;
+  if(door){
+    Object.assign(uniforms,{doorRect:{value:new THREE.Vector4(...door.rect)},doorAcross:{value:new THREE.Vector3(...door.across)},
+      doorFrom:{value:new THREE.Vector2(...door.from)},doorCeiling:{value:0}});
+    for(let i=0;i<4;i++)uniforms["d"+i]={value:new THREE.Color()};
+  }
   const blend=new THREE.ShaderMaterial({uniforms,
     vertexShader:"varying vec2 uv0; void main(){uv0=uv;gl_Position=vec4(position.xy,0.,1.);}",
     fragmentShader:`varying vec2 uv0;
       uniform sampler2D t0,t1,t2,t3;uniform vec3 c0,c1,c2,c3;uniform float ranges[4];uniform float dayCeiling;
       ${DAYLIGHT_GLSL}
-      vec3 hdr(sampler2D tex,float range){vec4 c=texture2D(tex,uv0);return c.rgb*c.a*range;}
-      void main(){vec3 light=compressedDaylight(hdr(t0,ranges[0])*c0,dayCeiling)+hdr(t1,ranges[1])*c1+hdr(t2,ranges[2])*c2+hdr(t3,ranges[3])*c3;
+      vec3 hdr(sampler2D tex,vec2 at,float range){vec4 c=texture2D(tex,at);return c.rgb*c.a*range;}
+      vec3 lit(vec2 at,vec3 w0,vec3 w1,vec3 w2,vec3 w3,float ceiling){return compressedDaylight(hdr(t0,at,ranges[0])*w0,ceiling)
+        +hdr(t1,at,ranges[1])*w1+hdr(t2,at,ranges[2])*w2+hdr(t3,at,ranges[3])*w3;}
+      ${door?"uniform vec4 doorRect;uniform vec3 doorAcross;uniform vec2 doorFrom;uniform float doorCeiling;uniform vec3 d0,d1,d2,d3;":""}
+      void main(){vec3 light=lit(uv0,c0,c1,c2,c3,dayCeiling);
+        ${door?`if(all(greaterThan(uv0,doorRect.xy))&&all(lessThan(uv0,doorRect.zw))){
+          float across=dot(doorAcross,vec3(uv0,1.));vec2 along=doorAcross.xy/dot(doorAcross.xy,doorAcross.xy);
+          light=mix(lit(uv0+along*(min(across,doorFrom.x)-across),d0,d1,d2,d3,doorCeiling),
+            lit(uv0+along*(doorFrom.y-across),c0,c1,c2,c3,dayCeiling),smoothstep(.6,1.,across));
+        }`:""}
         gl_FragColor=vec4(light,1.);}`});
   if(state.ready)await warmShaders(model,target.texture);
   model.traverse(obj=>{
@@ -782,6 +1021,10 @@ async function performLoadPack(definition,preview=false,entry=false){
   }
   packs.push({name,target,blend,encoded,preview,disabled:controls.find(c=>c.kind==="light"&&c.room===name)?.on===false});
   if(!preview)roomModels.get(name).loaded=true;
+  if(preview){
+    const room=roomModels.get(name);
+    room.model.visible=true;room.presented=!definition.indian||Boolean(room.furniture);
+  }
   blendLights(new Set([name]));
   for(const texture of encoded){texture.image.close();texture.image=null;}
 }
@@ -851,26 +1094,66 @@ function bakeReflection(definition){
   finishReflection(job);
 }
 function environmentFor(x,y,z){
-  const floor=z>=2?"F5":"F4";
+  const floor=floorOf(z);
   return [...roomModels.values()].find(r=>(r.loaded||r.environment)&&r.definition.floor===floor&&
     !r.definition.id.endsWith("shell")&&r.definition.id!=="terrace"&&
     x>=r.definition.rect[0]&&y>=r.definition.rect[1]&&x<=r.definition.rect[2]&&y<=r.definition.rect[3])||
-    roomModels.get(floor==="F5"?"terrace":"F4-shell");
+    roomModels.get(floor==="F5"?"terrace":floor+"-shell")||roomModels.get("F4-shell");
+}
+function hasRoomLight(room){
+  return ["day","lower","upper","fire"].some(group=>{
+    const rgb=room?.definition.irradiance?.[group];
+    return Array.isArray(rgb)&&rgb.length===3&&rgb.every(Number.isFinite);
+  });
+}
+function personLightRoom(position){
+  const candidates=[...roomModels.values()].filter(room=>room.definition.rect&&!room.definition.clay)
+    .sort((a,b)=>roomDistance(a.definition,position)-roomDistance(b.definition,position)||
+      Number(a.definition.id.endsWith("shell"))-Number(b.definition.id.endsWith("shell")));
+  const own=core?.room(position)||candidates[0];
+  if(hasRoomLight(own))return own;
+  const fallback=candidates.find(hasRoomLight);
+  if(!fallback)throw Error("No authored room light is available for the visitor");
+  const key="missing-light:"+own?.definition.id;
+  if(!peopleFieldWarnings.has(key)){
+    peopleFieldWarnings.add(key);
+    console.warn("Person's room light is unavailable; using the nearest authored room.",own?.definition.id,fallback.definition.id);
+  }
+  return fallback;
+}
+function roomProbeWeights(own){
+  const pack=packs.find(p=>p.name===own.definition.id);
+  if(pack)return [0,1,2,3].map(i=>pack.blend.uniforms["c"+i].value);
+  if(own.weights)return own.weights;
+  const definition=own.definition,shade=roomShade(definition);
+  const disabled=controls.find(c=>c.kind==="light"&&c.room===definition.id)?.on===false;
+  return presetLightWeights(state.preset,state.fire,definition,disabled,shade)
+    .map((weight,i)=>groupColor(definition,i).multiplyScalar(weight));
 }
 function applyEnvironment(){
   if(!state.avatar)return;
   const room=core?.room()||environmentFor(...state.position);
-  if(!room?.environment)return;
-  currentEnvironment=room.environment;
+  const nearestEnvironment=position=>[...roomModels.values()].filter(r=>r.environment)
+    .sort((a,b)=>roomDistance(a.definition,position)-roomDistance(b.definition,position))[0]?.environment;
+  const environment=room?.environment||nearestEnvironment(state.position)||null;
+  currentEnvironment=environment;
   const probes=new Map();
-  const set=(object,own,environment)=>{
+  const set=(object,own,environment,person=false)=>{
     const center=object.getWorldPosition(new THREE.Vector3()),pit=metadata.layout.amenities.firepit.center;
+    const size=person?family.people.find(p=>p.body.state.avatar===object)?.body.state.size??1:1;
+    const point=[center.x,center.y+1.4*size,center.z];
+    const sample=person&&peopleField?.sample(own.definition.id,point,(from,to)=>
+      clearView([from[0],-from[2],from[1]],[to[0],-to[2],to[1]]));
+    if(person&&peopleField?.has(own.definition.id)&&!sample&&!peopleFieldWarnings.has(own.definition.id)){
+      peopleFieldWarnings.add(own.definition.id);
+      console.warn("No visible people-light probe at this position; retaining room-mean lighting.",own.definition.id,point);
+    }
     const fire=own.definition.id==="terrace"?.35*Math.max(0,1-Math.hypot(center.x-pit[0],-center.z-pit[1])/3):1;
-    const probeKey=own.definition.id+"/"+fire.toFixed(2);
+    const probeKey=own.definition.id+"/"+fire.toFixed(2)+(sample?"/"+point.map(n=>n.toFixed(3)).join("/"):"");
     if(!probes.has(probeKey)){
-      const mean=new THREE.Color(0,0,0),pack=packs.find(p=>p.name===own.definition.id);
+      const mean=new THREE.Color(0,0,0),weights=roomProbeWeights(own);
       for(const [i,group] of ["day","lower","upper","fire"].entries()){
-        const rgb=own.definition.irradiance?.[group],weight=pack?.blend.uniforms["c"+i].value||own.weights?.[i];
+        const rgb=sample?.[group]||own.definition.irradiance?.[group],weight=weights[i];
         const factor=i===3?fire:i===0&&rgb&&weight?
           daylightScale([rgb[0]*weight.r,rgb[1]*weight.g,rgb[2]*weight.b],
             presetDayCeiling(state.preset,own.definition,roomShade(own.definition))):1;
@@ -886,9 +1169,10 @@ function applyEnvironment(){
       }
     }});
   };
-  set(state.avatar,room,room.environment);
+  set(state.avatar,personLightRoom(state.position),environment,true);
   for(const {avatar,position} of family?.others()||[]){
-    const own=environmentFor(...position);if(own?.environment)set(avatar,own,own.environment);
+    const own=personLightRoom(position);
+    set(avatar,own,own.environment||nearestEnvironment(position)||environment,true);
   }
   for(const item of doorItems){
     const r=item.rect,x=(r[0]+r[2])/2,y=(r[1]+r[3])/2;
@@ -896,9 +1180,9 @@ function applyEnvironment(){
       !p.definition.id.endsWith("shell")&&p.definition.id!=="terrace");
     const distance=p=>{const a=p.definition.rect;return Math.hypot(x-THREE.MathUtils.clamp(x,a[0],a[2]),y-THREE.MathUtils.clamp(y,a[1],a[3]));};
     const own=indian.room(item)||candidates.sort((a,b)=>distance(a)-distance(b))[0]||
-      environmentFor(x,y,item.floor==="F4"?0:3);
-    const environment=own?.environment||roomModels.get(item.floor+"-shell")?.environment||room.environment;
-    if(environment)set(item.object,own||room,environment);
+      environmentFor(x,y,floorZ(item.floor));
+    const reflected=own?.environment||roomModels.get(item.floor+"-shell")?.environment||environment;
+    if(reflected)set(item.object,own||room,reflected);
   }
 }
 function refreshReflections(){
@@ -939,7 +1223,8 @@ function sceneLightCount(){
   let count=0;scene.traverse(object=>{if(object.isLight)count++;});return count;
 }
 async function backdrop(){
-  const prepared=await createOutside({THREE,loader,renderer,base:"./assets/outside/",time:state.preset});
+  await backgroundLoadBudget();
+  const prepared=await createOutside({THREE,loader,renderer,base:"./assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/",time:state.preset});
   const maps=new Set();
   prepared.group.traverse(object=>{
     if(!object.isMesh)return;
@@ -947,9 +1232,10 @@ async function backdrop(){
       for(const uniform of Object.values(material.uniforms||{}))
         if(uniform.value?.isTexture)maps.add(uniform.value);
   });
-  for(const map of maps)await uploadTexture(map);
+  for(const map of maps){await backgroundLoadBudget();await uploadTexture(map);}
   for(const reveal of [0,1]){
     prepared.reveal(reveal);
+    await backgroundLoadBudget();
     await warmShaders(prepared.group);
   }
   prepared.reveal(0);
@@ -999,7 +1285,7 @@ async function updateOutside(){
 // metadata's layout he is alone and the visit starts as it did before them.
 async function loadFamily(){
   const members=metadata.layout.family===false?PEOPLE.slice(0,1):PEOPLE;
-  const files=members.map(({model,motion})=>Promise.all([loader.loadAsync("./assets/"+model),
+  const files=members.map(({model,motion})=>Promise.all([loader.loadAsync(releaseAssetURL("./assets/"+model)),
     fetch("./assets/"+motion).then(r=>{if(!r.ok)throw Error("Missing motions: "+motion);return r.json();})]));
   for(const file of files)file.catch(()=>{});
   family=createFamily({state,keys,scene,camera,metadata,indian,doorItems,theater:()=>theater,as,animate:animateAvatar,doorsBlock,notify,
@@ -1007,11 +1293,46 @@ async function loadFamily(){
   for(const [i,person] of members.entries()){
     try{
       const [visitor,receipt]=await files[i],before=i?takeOff():null;
-      try{family.add({...person},dress(person,visitor,receipt));}
+      try{
+        const detail=metadata.family_detail?.[person.id];
+        if(detail){
+          if(!["mother","son","daughter"].includes(person.id)||detail!==`./assets/family/detail/${person.id}.json`)
+            throw Error("Invalid family detail location: "+person.id);
+          visitor.scene.traverse(mesh=>{
+            if(!mesh.isMesh)return;
+            const binding=visitor.parser.associations.get(mesh);
+            if(binding?.meshes==null||binding.primitives==null)
+              throw Error("Missing family primitive association: "+mesh.name);
+            mesh.userData.familyMesh=visitor.parser.json.meshes[binding.meshes].name;
+            mesh.userData.familyPrimitive=binding.primitives;
+          });
+        }
+        const body=dress(person,visitor,receipt);
+        family.add({...person},body);
+        if(detail)familyDetails.set(person.id,{avatar:body.state.avatar,
+          url:releaseAssetURL(detail),status:"entry"});
+      }
       finally{if(before)putOn(before);}
     }catch(error){
       if(!i)throw error;
       console.error(person.name+" could not be loaded",error);
+    }
+  }
+}
+async function startFamilyDetails(){
+  if(!familyDetails.size)return;
+  const {upgradeFamilyTextures}=await import("./family-textures.mjs");
+  for(const [person,detail] of familyDetails){
+    detail.status="preparing";
+    try{
+      detail.result=await upgradeFamilyTextures({THREE,avatar:detail.avatar,scene,person,url:detail.url,
+        async upload(texture){await backgroundLoadBudget();await roomLoadBudget(roomModels.get("F4-Living").definition);await uploadTexture(texture);},
+        async warm(root){await backgroundLoadBudget();await roomLoadBudget(roomModels.get("F4-Living").definition);await warmShaders(root);}});
+      detail.status="full";
+    }catch(error){
+      detail.status="failed";detail.error=String(error);
+      notify("The "+person+"'s detail textures could not load; the entry textures remain visible.",60000);
+      console.error("Family detail upgrade failed: "+person,error);
     }
   }
 }
@@ -1061,7 +1382,22 @@ function clearView(from,to){
 }
 async function load(){
   try{
-    metadata=await fetch("./assets/metadata.json").then(r=>{if(!r.ok)throw Error("Missing scene metadata");return r.json();});
+    metadata=await fetch(releaseAssetURL("./assets/metadata.json")).then(r=>{if(!r.ok)throw Error("Missing scene metadata");return r.json();});
+    nativeEntry=metadata.pack_manifest.length>0&&metadata.pack_manifest.every(pack=>pack.indian&&!pack.clay);
+    if(nativeEntry){
+      const weight=metadata.interior_day_weight??12;
+      if(!Number.isFinite(weight)||weight<6||weight>12)throw Error("Interior daylight weight must be between 6 and 12");
+      for(const definition of metadata.pack_manifest)if(definition.id!=="terrace")definition.interior_day_weight=weight;
+    }
+    if(metadata.people_probes){
+      const response=await fetch(releaseAssetURL(metadata.people_probes));
+      if(!response.ok)throw Error("People-light field could not load: HTTP "+response.status);
+      peopleField=createPeopleField(await response.json());
+    }
+    for(const definition of metadata.pack_manifest){
+      const model=new THREE.Group();model.name=definition.id;model.visible=false;
+      scene.add(model);roomModels.set(definition.id,{definition,model,loaded:false,modelReady:false,presented:false});
+    }
     const nativeFloor=metadata.pack_manifest.filter(pack=>pack.floor==="F4");
     // A floor's new doors, seats and lamps come in once all its rooms have the new furniture.
     const furnished=["F4","F5"].filter(floor=>metadata.pack_manifest.every(pack=>pack.floor!==floor||pack.indian));
@@ -1071,15 +1407,17 @@ async function load(){
     addNativeFurnitureBounds();
     progress(8,"Opening the lower level...");
     await loadSurfaces();
-    for(const definition of metadata.pack_manifest)await loadModel(definition);
+    for(const definition of metadata.pack_manifest.filter(p=>!nativeEntry||entryRooms.has(p.id)))await loadModel(definition);
     await loadIndianFurniture();
-    wallArtChecks=await loadWallArt({loader,metadata,roomModels,basic,probes:bakedAccessoryProbes});
+    wallArtChecks=nativeEntry?[]:await loadWallArt({loader,metadata,roomModels,basic,probes:bakedAccessoryProbes});
     const lit=metadata.pack_manifest.filter(p=>!p.clay);
-    const heroIds=new Set(["F4-Living","F4-Dining","F4-Kitchen","F4-Landing","F4-shell"]);
+    // The first view is Living. Other rooms retain their furnished previews
+    // until their full atlases stream after entry.
+    const heroIds=new Set(["F4-Living"]);
     const heroes=lit.filter(p=>heroIds.has(p.id));
     // Baked contact shadows must not be exposed before their owning furniture exists.
-    for(const definition of lit.filter(p=>p.floor==="F4"||heroIds.has(p.id)))await loadIndianRoom(definition);
-    for(const definition of lit)await performLoadPack(definition,true);
+    for(const definition of lit.filter(p=>p.floor==="F4"&&(!nativeEntry||entryRooms.has(p.id))||heroIds.has(p.id)))await loadIndianRoom(definition);
+    for(const definition of lit.filter(p=>!nativeEntry||entryRooms.has(p.id)))await performLoadPack(definition,true);
     for(const definition of heroes)await performLoadPack(definition,true,true);
     progress(55,"Opening the textured living space...");
     updateCamera();renderer.render(scene,camera);
@@ -1168,23 +1506,44 @@ async function load(){
     state.ready=true;state.loadMs=performance.now()-startedAt;
     state.entryBytes=performance.getEntriesByType("resource").reduce((s,r)=>s+r.encodedBodySize,0);
     roomCulling=createRoomCulling({scene,camera,metadata,doors:doorItems});
-    core=createCore({scene,camera,renderer,state,metadata,doorItems,solidMeshes,roomModels,indianPack,indianMaterials,notify,doorsBlock,
+    const typicalHomes=metadata.typical_homes===true&&Boolean(indian.show);
+    core=createCore({scene,camera,renderer,state,metadata,doorItems,solidMeshes,roomModels,indianPack,indianMaterials,notify,doorsBlock,typicalHomes,
       audio(){ensureAudio();return audio;},culling:()=>roomCulling,solidDistance(from,direction,far){cast.set(from,direction);return solidDistance(.025,far);}});
-    addFloors(core.height);
+    // Enable only with matching typical models, light packs and data, not the Stage 1 manifest.
+    if(typicalHomes)homes=createTypicalHomes({data:await loadTypicalHomes(),metadata,scene,doorItems,controls,solidMeshes,cameraBounds,interactionWalls,indian,pairLeaves,
+      sample:id=>doorItems.find(item=>item.id===id)||controls.find(control=>control.id===id)});
+    addFloors(core.height,homes&&{bounds:homes.bounds,floorAt:homes.floorAt});
     progress(100,"Your duplex is ready.");$("enter").disabled=false;
-    backdrop().catch(error=>console.error("The outside view could not load; keeping the sky.",error));
+    entryOutsidePending=true;
     await entered;
-    const priority=["F4-Living","F4-Kitchen","F4-Dining","F4-Landing","F4-shell","F5-shell","terrace"];
-    const rank=p=>priority.includes(p.id)?priority.indexOf(p.id):priority.length;
-    const own=environmentFor(...state.position)?.definition.id;
-    const later=lit.sort((a,b)=>Number(b.id===own)-Number(a.id===own)||rank(a)-rank(b));
-    for(const definition of later){
+    const later=new Set(lit);
+    try{await backdrop();}
+    catch(error){console.error("The outside view could not load; keeping the preset sky.",error);}
+    finally{entryOutsidePending=false;}
+    for(const id of ["F4-Living","F4-Dining","F4-Kitchen","F4-shell"]){
+      const definition=lit.find(pack=>pack.id===id);
+      if(!definition)continue;
+      later.delete(definition);
+      try{await loadPack(definition);}
+      catch(error){
+        console.error("Entry room load failed: "+definition.id,error);
+        notify("Could not load "+placeLabel(metadata.layout,definition.room)+". Use Go to to retry. "+error.message,15000);
+      }
+    }
+    while(later.size){
+      const definition=[...later].sort((a,b)=>roomDistance(a)-roomDistance(b))[0];
+      later.delete(definition);
       try{await loadPack(definition);}
       catch(error){
         console.error("Room load failed: "+definition.id,error);
         notify("Could not load "+placeLabel(metadata.layout,definition.room)+". Use Go to to retry. "+error.message,15000);
       }
     }
+    startFamilyDetails().catch(error=>{
+      for(const detail of familyDetails.values()){detail.status="failed";detail.error=String(error);}
+      notify("Family detail textures are unavailable; the entry textures remain visible.",60000);
+      console.error("Family detail module could not start",error);
+    });
     core.load().catch(error=>console.error("The lobby could not load yet; it is tried again at the front door.",error))
       .finally(()=>{state.homeLoaded=true;});
   }catch(error){
@@ -1266,7 +1625,7 @@ function setupPlaces(){
     cameraBounds.push(new THREE.Box3(new THREE.Vector3(x0-.18,y0-.30,z0-.18),
       new THREE.Vector3(x1+.18,y1+.07,z1+.18)));
   }
-  for(const wall of metadata.colliders.filter(c=>/^F[45] wall\d/.test(c.name))){
+  for(const wall of metadata.colliders.filter(c=>/^F[1-5] wall\d/.test(c.name))){
     interactionWalls.push(new THREE.Box3(v(wall.rect[0],wall.rect[3],wall.z0),v(wall.rect[2],wall.rect[1],wall.z1)));
   }
   for(const level of metadata.layout.levels){
@@ -1277,7 +1636,7 @@ function setupPlaces(){
       if(["Lift","Core lobby","Building stair","Hall"].includes(room.name))continue;
       const r=room.rect,swapped=level.id==="F4"&&metadata.layout.room_labels;
       const bathroom=room.use==="bath";
-      const preferred=(bathroom?({ "Master bath":[4.1,5.25],"Bath 2":[6.95,8.95],
+      const preferred=(bathroom?({ "Master bath":[4.1,5.25],"Bath 2":[6.95,9.35],
         "Common WC":[11.4,8.6],Bathroom:[11.4,8.2]})[room.name]:null)||
         (swapped&&({Living:[10.25,6.1],Dining:[7.8,3.0]})[room.name]);
       const center=preferred?[...preferred,level.elevation]:[room.name==="Dining"?7.75:room.name==="Kitchen"?13.1:
@@ -1308,7 +1667,7 @@ function setupPlaces(){
           ({basin:1.35,wc:.65,shower:1.4,bed:.8,sofa:.85,kitchen:1.1,wardrobe:1.25,dining_table:1.0,tv:1.5}[fixture?.type]??1.4);
         places.push({label:level.id+" / "+(room.menuLabel||placeLabel(metadata.layout,room.name)),roomKey:room.name,position,
           yaw:room.name==="West balcony"?-Math.PI/2:Math.atan2(target[0]-position[0],target[1]-position[1]),
-          pitch:bathroom?.08:THREE.MathUtils.clamp(Math.atan2(EYE_HEIGHT-height,1.4+Math.hypot(target[0]-position[0],target[1]-position[1])),.08,.4)});
+          pitch:bathroom?.18:THREE.MathUtils.clamp(Math.atan2(EYE_HEIGHT-height,1.4+Math.hypot(target[0]-position[0],target[1]-position[1])),.08,.4)});
       }
     }
   }
@@ -1339,11 +1698,11 @@ function closestAtHome(){
   const items=doorItems.filter(indian.offered).map(item=>{
     const aim=indian.aim(item,camera)||interactionAim(item);
     let distance=Math.hypot(state.position[0]-aim.x,state.position[1]+aim.z,
-      state.position[2]-(item.floor==="F4"?0:3));
+      state.position[2]-floorZ(item.floor));
     if(item.kind==="hinge")distance=Math.min(distance,Math.hypot(
       state.position[0]-(item.rect[0]+item.rect[2])/2,
       state.position[1]-(item.rect[1]+item.rect[3])/2,
-      state.position[2]-(item.floor==="F4"?0:3)));
+      state.position[2]-floorZ(item.floor)));
     return {type:"door",item,aim,distance};
   });
   if(mayLeave())items.push(...family.near());
@@ -1496,7 +1855,10 @@ function switchTo(person){
   state.switching=null;
   glide={from:camera.position.clone(),turn:camera.quaternion.clone(),fov:camera.fov,t:0};
   keys.clear();state.touchWalk=[0,0];
+  standingTurns.delete(state.avatar);
   family.current.body=takeOff();putOn(person.body);
+  standingTurns.delete(state.avatar);
+  if(state.mode==="first"&&!state.sitting&&!state.seatApproach&&!state.avatarTransition)state.yaw=state.avatarYaw;
   for(const leg of legs){leg.anchor=null;leg.previousNative=null;}
   state.cameraGround=null;behind.head=null;nearest=null;
   theater?.wear(state.avatar);family.become(person);tone("sit");
@@ -1512,10 +1874,10 @@ function glideView(dt){
 }
 function interact(){
   const candidate=closest();if(!candidate){theater?.interact();return;}
-  if(candidate.type==="person"){switchTo(candidate.person);return;}
-  if(family.forbids(candidate)){notify("Ask a grown-up to help with the fire.");return;}
+  if(candidate.type==="person"){requestSwitch(candidate.person);return;}
+  if(family.forbids(candidate)){notify("Ask a grown-up to help with the "+(candidate.item?.kind==="burner"?"stove.":"fire."));return;}
   if(candidate.type==="fire"){state.fire=!state.fire;$("fire").checked=state.fire;blendLights();notify(state.fire?"Gazebo fire on - visual concept only":"Gazebo fire off");tone("door");return;}
-  if(candidate.type==="core"){candidate.act();return;}
+  if(candidate.type==="core"||candidate.type==="street"){candidate.act();return;}
   const item=candidate.item;
   if(candidate.type==="water"){item.on=!item.on;item.object.visible=item.on;tone("door");return;}
   if(candidate.type==="light"){
@@ -1523,6 +1885,25 @@ function interact(){
   }
   if(item.locked&&core?.wants(item))return;
   if(item.locked){notify("Shared building core: outside this duplex walkthrough.");return;}
+  if(nativeEntry&&!item.subtype&&["door","slider"].includes(item.kind)&&wouldMove(item)){
+    const rooms=roomsBehindDoor(item).filter(p=>!roomModels.get(p.id).presented);
+    if(rooms.length){
+      if(pendingDoors.has(item))return;
+      const members=item.pair?doorItems.filter(d=>d.pair===item.pair):[item];
+      for(const member of members)pendingDoors.add(member);
+      const person=family.current;
+      notify("Preparing the room before opening the door...");
+      prepareRooms(rooms).then(()=>{
+        const next=closest();
+        const sameDoor=next?.item===item||item.pair&&next?.item?.pair===item.pair;
+        if(family.current===person&&sameDoor&&wouldMove(item))interact();
+      }).catch(error=>{
+        console.error("Door room preparation failed: "+item.id,error);
+        notify("Could not prepare the room. Press E to retry. "+error.message,15000);
+      }).finally(()=>{for(const member of members)pendingDoors.delete(member);});
+      return;
+    }
+  }
   if(indian.use(item))return;
   const target=wouldMove(item);
   if(item.kind==="swing"&&target&&!state.sitting?.swingAnchor&&
@@ -1533,6 +1914,65 @@ function interact(){
   if(item.rival&&target)item.rival.target=0;
   if(item.tone!=="none")tone(item.tone||"door");
 }
+function roomsBehindDoor(item){
+  const r=item.rect,x=(r[0]+r[2])/2,y=(r[1]+r[3])/2;
+  return metadata.pack_manifest.filter(p=>p.floor===item.floor&&!p.id.endsWith("shell")&&
+    x>=p.rect[0]-.3&&x<=p.rect[2]+.3&&y>=p.rect[1]-.3&&y<=p.rect[3]+.3);
+}
+function requestSwitch(person){
+  const p=person.body.state.position;
+  const rooms=metadata.pack_manifest.filter(d=>d.floor===floorOf(p[2])&&d.room===roomAt(p)&&
+    !d.clay&&!roomModels.get(d.id).presented);
+  if(!nativeEntry||!rooms.length){switchTo(person);return;}
+  if(pendingPeople.has(person))return;
+  pendingPeople.add(person);
+  const current=family.current;
+  notify("Preparing "+person.name+"'s room...");
+  prepareRooms(rooms).then(()=>{
+    if(family.current===current&&mayLeave())switchTo(person);
+  }).catch(error=>{
+    console.error("Person room preparation failed: "+person.name,error);
+    notify("Could not prepare this room. Try switching again. "+error.message,15000);
+  }).finally(()=>pendingPeople.delete(person));
+}
+async function prepareRooms(definitions,foreground=true){
+  for(const p of definitions){
+    urgentRooms.add(p.id);
+    if(foreground)requestedRooms.set(p.id,(requestedRooms.get(p.id)||0)+1);
+  }
+  try{await Promise.all(definitions.map(loadPack));}
+  finally{for(const p of definitions){
+    if(foreground){
+      const count=requestedRooms.get(p.id)-1;
+      if(count)requestedRooms.set(p.id,count);else requestedRooms.delete(p.id);
+    }
+    if(!requestedRooms.has(p.id))urgentRooms.delete(p.id);
+  }}
+}
+function prefetchRooms(now){
+  if(!nativeEntry||!state.entered||entryOutsidePending||state.menu||requestedRooms.size||roomPrefetching.size||now-lastRoomPrefetch<250)return;
+  lastRoomPrefetch=now;
+  const forward=(keys.has("KeyW")?1:0)-(keys.has("KeyS")?1:0)+state.touchWalk[1];
+  const side=(keys.has("KeyD")?1:0)-(keys.has("KeyA")?1:0)+state.touchWalk[0];
+  const length=Math.hypot(forward,side),ahead=state.position.slice();
+  if(!length&&now-state.enteredAt<1000)return;
+  if(length){
+    ahead[0]+=3*(forward*Math.sin(state.yaw)+side*Math.cos(state.yaw))/length;
+    ahead[1]+=3*(forward*Math.cos(state.yaw)-side*Math.sin(state.yaw))/length;
+  }
+  const nearby=metadata.pack_manifest.filter(p=>!p.clay&&!roomModels.get(p.id).presented&&
+    !roomPrefetchFailures.has(p.id)&&roomDistance(p)<=4).sort((a,b)=>
+      roomDistance(a,ahead)-roomDistance(b,ahead)||roomDistance(a)-roomDistance(b));
+  const p=nearby[0];
+  if(p){
+    roomPrefetching.add(p.id);
+    prepareRooms([p],false).catch(error=>{
+      roomPrefetchFailures.add(p.id);
+      console.error("Nearby room preparation failed: "+p.id,error);
+      notify("Could not prepare "+placeLabel(metadata.layout,p.room)+". Use its door or Go to to retry.",15000);
+    }).finally(()=>roomPrefetching.delete(p.id));
+  }
+}
 function recline(){indian?.recliners.recline();}
 function foldTray(){indian?.recliners.tray();}
 function plainName(item){
@@ -1541,14 +1981,14 @@ function plainName(item){
     const label=placeLabel(metadata.layout,word[0].toUpperCase()+word.slice(1).toLowerCase());
     return word===word.toLowerCase()?label.toLowerCase():label;
   }).replace(/\bmaster bed\b/ig,"master bedroom")
-    .replace(/\bbed ([23])\b/ig,"bedroom $1").replace(/\bcommon WC\b/ig,"common bathroom");
+    .replace(/\bbed ([234])\b/ig,"bedroom $1").replace(/\bcommon WC\b/ig,"common bathroom");
   if(item.pair)return readable(item.pair_label);
-  if(item.label&&!/^F[45] (door|slider)\d+$/.test(item.label))return readable(item.label);
+  if(item.label&&!/^F[1-5] (door|slider)\d+$/.test(item.label))return readable(item.label);
   if(item.id==="F4 door8")return "the front door";
   if(item.kind==="swing")return "the swing";
   if(/washbasin cabinet/i.test(item.id))return "the washbasin cabinet";
   if(item.subtype==="wardrobe"){
-    const position=[(item.rect[0]+item.rect[2])/2,(item.rect[1]+item.rect[3])/2,item.floor==="F5"?3:0];
+    const position=[(item.rect[0]+item.rect[2])/2,(item.rect[1]+item.rect[3])/2,floorZ(item.floor)];
     return /bath|WC/i.test(roomAt(position))?"the washbasin cabinet":"the wardrobe";
   }
   if(item.subtype==="vanity")return "the washbasin cabinet";
@@ -1639,8 +2079,9 @@ function leavesMeet(a,b){
     return Math.max(...one)+gap<Math.min(...other)||Math.max(...other)+gap<Math.min(...one);
   }));
 }
-function pairLeaves(){
-  const leaves=doorItems.filter(d=>d.pack&&d.kind==="door"&&d.solid!==false),steps=[...Array(LEAF_STEPS+1).keys()].map(i=>i/LEAF_STEPS);
+// "items" are those of one or more whole floors that have just been added.
+function pairLeaves(items=doorItems){
+  const leaves=items.filter(d=>d.pack&&d.kind==="door"&&d.solid!==false),steps=[...Array(LEAF_STEPS+1).keys()].map(i=>i/LEAF_STEPS);
   // How far flap can open for every position of door.
   const freeBeside=(door,flap)=>{
     const flaps=steps.map(p=>leafCorners(flap,p));
@@ -1677,7 +2118,7 @@ function givesWay(item){
 }
 function updateDoors(dt){
   for(const item of doorItems){
-    if(indian.moves(item,dt)||givesWay(item))continue;
+    if(indian.moves(item,dt,family)||givesWay(item))continue;
     const carried=state.sitting?.carrier===(item.node||item.id);
     if(carried&&!item.pack&&Math.abs(item.target-item.progress)>.001){
       item.target=item.progress;notify("Stand up before moving the chair.");
@@ -1757,8 +2198,8 @@ function aimBone(bone,child,target){
 }
 function groundAt(point){
   const floor=stairHeight(point.x,-point.z,state.position[2]);
-  const level=metadata.layout.levels.find(l=>l.id===(floor>=2?"F5":"F4"));
-  const tray=level.furniture.find(f=>f.type==="shower"&&point.x>f.rect[0]&&point.x<f.rect[2]&&
+  const level=metadata.layout.levels.find(l=>l.id===floorOf(floor));
+  const tray=level?.furniture.find(f=>f.type==="shower"&&point.x>f.rect[0]&&point.x<f.rect[2]&&
     -point.z>f.rect[1]&&-point.z<f.rect[3]);
   return tray?level.elevation+.06:floor;
 }
@@ -1839,10 +2280,39 @@ function correctRecordedFeet(dt){
     leg.reachError=solution.reachError;
   }
 }
+const standingTurns=new WeakMap();
+function standingAvatarHeading(dt,moving,other){
+  const eligible=!moving&&!other&&state.mode==="first"&&!state.menu&&!state.sitting&&
+    !state.seatApproach&&!state.avatarTransition&&!state.seatStandPending&&!state.jump.active;
+  if(!eligible)standingTurns.delete(state.avatar);
+  const heading=!moving&&!other&&!state.sitting&&state.seatApproach?.stage!=="turn"&&theater
+    ?theater.heading(state.avatarYaw,dt):state.avatarYaw;
+  if(heading!==state.avatarYaw||!other&&theater?.status.busy){
+    standingTurns.delete(state.avatar);return heading;
+  }
+  if(!eligible)return heading;
+  const wrap=angle=>Math.atan2(Math.sin(angle),Math.cos(angle));
+  const difference=wrap(state.yaw-state.avatarYaw);
+  if(Math.abs(difference)<.005){standingTurns.delete(state.avatar);return state.avatarYaw;}
+  let turn=standingTurns.get(state.avatar);
+  if(!turn){
+    if(Math.abs(difference)<=40*Math.PI/180)return state.avatarYaw;
+    turn={from:state.avatarYaw,target:state.avatarYaw+difference,elapsed:0};
+    standingTurns.set(state.avatar,turn);
+  }
+  const retarget=wrap(state.yaw-turn.target);
+  if(Math.abs(retarget)>.2){turn.from=state.avatarYaw;turn.elapsed=0;}
+  turn.target+=retarget;
+  turn.elapsed=Math.min(.4,turn.elapsed+dt);
+  const t=turn.elapsed/.4,smooth=t*t*(3-2*t);
+  if(t===1)standingTurns.delete(state.avatar);
+  return turn.from+(turn.target-turn.from)*smooth;
+}
 // "other": somebody nobody controls now, with the point he or she looks at. They are always drawn.
 function animateAvatar(moving,dt,distance,direction,other=null){
   if(!state.avatar)return;
   const previousYaw=state.avatarYaw;
+  const standingYaw=standingAvatarHeading(dt,moving,other);
   if(state.sitting){
     const seat=state.sitting;
     const t=recordedMotion.name==="sit"?Math.min(1,recordedMotion.elapsed/recordedMotion.actions.get("sit").getClip().duration):1;
@@ -1858,7 +2328,7 @@ function animateAvatar(moving,dt,distance,direction,other=null){
     const target=Math.atan2(direction.x,-direction.z);
     const difference=Math.atan2(Math.sin(target-state.avatarYaw),Math.cos(target-state.avatarYaw));
     state.avatarYaw+=difference*(1-Math.exp(-8*dt));
-  }else if(theater&&!other)state.avatarYaw=theater.heading(state.avatarYaw,dt);
+  }else state.avatarYaw=standingYaw;
   state.avatar.position.copy(v(...state.position));
   state.avatar.position.y+=state.jump.height;
   state.avatar.rotation.set(state.sitting?.swingAngle||0,Math.PI-state.avatarYaw,0);
@@ -1987,8 +2457,8 @@ function openBehind(head,offset,meshes,seen){
 // in behind him where a door frame would come between them, and moves back out slowly. SOON are the next moments, in
 // seconds: he goes on walking and turning as he does now, so the camera already comes closer, at PULL metres a second,
 // for the wall that will be behind him then, and is there in time.
-const behind={head:null,at:{back:0,side:0,up:0,fov:0,share:1},rate:{back:0,side:0,up:0,fov:0,share:0},far:0,goal:0,speed:0,yaw:0,turn:0,lobby:false,seen:[]};
-const SOON=[.05,.1,.16,.23,.31,.4,.5],PULL=2.4,CLOSE=.55;
+const behind={head:null,at:{back:0,side:0,up:0,fov:0,share:1,focus:0},rate:{back:0,side:0,up:0,fov:0,share:0,focus:0},far:0,goal:0,speed:0,yaw:0,turn:0,lobby:false,seen:[]};
+const SOON=[.05,.1,.16,.23,.31,.4,.5],PULL=2.4,MAX_PULL=12,CLOSE=.55;
 // Edges beside the line from his head to the camera, by angle: each lets the camera out by SLOPE metres a radian. So it is
 // already coming in while an edge swings towards the line, and not only when it gets there.
 const BESIDE=[.08,.17,.28,.42,.6,.85],SLOPE=2.6;
@@ -2009,7 +2479,7 @@ function eased(key,want,t){
 function placeBehind(head,forward,want,dt){
   const moved=behind.head?head.clone().sub(behind.head):null,cut=!moved||moved.length()>.8;
   const ease=(key,to)=>{[behind.at[key],behind.rate[key]]=cut?[to,0]:eased(key,to,dt);};
-  for(const key of ["back","side","up","fov"])ease(key,want[key]);
+  for(const key of ["back","side","up","fov","focus"])ease(key,want[key]);
   const up=THREE.Object3D.DEFAULT_UP,right=new THREE.Vector3(Math.cos(state.yaw),0,Math.sin(state.yaw)).multiplyScalar(Math.min(1,camera.aspect));
   const offset=(share,after=0,turn=0)=>{
     const [back,side,rise]=["back","side","up"].map(key=>eased(key,want[key],after)[0]);
@@ -2055,11 +2525,11 @@ function placeBehind(head,forward,want,dt){
     hurry=Math.max(hurry,haste);if(haste>PULL)least=Math.min(least,stop);
   }
   // While he sits and looks one way, nothing swings towards the line.
-  const goal=Math.min(open,Math.max(CLOSE,roomBeside(head,way,meshes,dt,walks?SLOPE:SLOPE+30*Math.exp(-6*Math.abs(behind.turn)))));
+  const goal=Math.min(open,Math.max(CLOSE,roomBeside(head,way,meshes,dt,walks||state.avatarTransition?SLOPE:SLOPE+30*Math.exp(-6*Math.abs(behind.turn)))));
   if(cut){behind.far=open;behind.speed=0;}
   else if(dt>0){
-    let speed=THREE.MathUtils.clamp(goal<behind.far?(goal-behind.far)*14+Math.min(0,(goal-behind.goal)/dt):(goal-behind.far)*4,-(hurry>0?9:5),2.6);
-    if(hurry>PULL)speed=Math.min(speed,-hurry);
+    let speed=THREE.MathUtils.clamp(goal<behind.far?(goal-behind.far)*14+Math.min(0,(goal-behind.goal)/dt):(goal-behind.far)*4,-(hurry>0?MAX_PULL:5),2.6);
+    if(hurry>PULL)speed=Math.min(speed,-Math.min(hurry,MAX_PULL));
     behind.speed=THREE.MathUtils.damp(behind.speed,speed,speed<0||behind.speed<0?(hurry>PULL?80:30):9,dt);
     const next=behind.far+behind.speed*dt,stop=Math.min(behind.far,goal,least);
     behind.far=Math.max(next,stop);if(next<stop)behind.speed=0;
@@ -2113,17 +2583,23 @@ function updateCamera(dt=1/60){
   if(behind.lobby){behind.lobby=false;if(from)takeOver(from,forward);else behind.head=null;}
   const lying=indian?.recliners.leaned,leaned=lying||seatedGaze?.leaned,shift=lying?indian.recliners.shift:seatedGaze?.shift;
   if(leaned)head.sub(shift);
-  const level=metadata?.layout.levels.find(l=>l.id===(state.position[2]>=2?"F5":"F4"));
+  const level=metadata?.layout.levels.find(l=>l.id===floorOf(state.position[2]));
   const room=level?.rooms.find(r=>state.position[0]>r.rect[0]&&state.position[0]<r.rect[2]&&state.position[1]>r.rect[1]&&state.position[1]<r.rect[3]);
   const area=room?(room.rect[2]-room.rect[0])*(room.rect[3]-room.rect[1]):100;
+  // Between a bed and the window his head leans into the wall while he sits down or gets up. The view stays inside the room.
+  if(room&&(state.sitting||state.avatarTransition)){
+    const inside=(n,from,to)=>THREE.MathUtils.clamp(n,Math.min(from,to)+.25,Math.max(from,to)-.25);
+    head.x=inside(head.x,room.rect[0],room.rect[2]);head.z=inside(head.z,-room.rect[1],-room.rect[3]);
+  }
   const stair=onStairs(),kitchen=room?.name==="Kitchen",bathroom=room?.use==="bath";
   const [x,y,z]=state.position,within=r=>r&&x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3];
   const covered=z>=2?(within(metadata.layout.amenities.gazebo.roof_rect)||within(metadata.layout.bbq_roof?.roof)):
     !room&&(metadata?.layout.terrace?.covered_outdoor_pockets||[]).some(pocket=>within(pocket.rect));
   scene.updateMatrixWorld(true);
   let distance=placeBehind(head,forward,{back:stair?1.5:bathroom?.75:covered?1.4:kitchen?1.65:area<8?1.05:2.65,
-    side:stair?-.25:bathroom||covered?-.25:kitchen?.7:-1,
-    up:stair||bathroom||covered?0:.25,fov:stair?85:area<15?80:65},dt);
+    side:stair?-.25:bathroom?.45:covered?-.25:kitchen?.7:-1,
+    up:bathroom?.65:stair||covered?0:.25,fov:stair?85:area<15?80:65,
+    focus:bathroom&&!state.sitting?.75:0},dt);
   if(leaned){
     // Where a wall leaves no room behind his seat, the camera moves to his side, or looks over him.
     const face=head.clone().add(shift),left=new THREE.Vector3(-Math.cos(state.yaw),0,-Math.sin(state.yaw));
@@ -2137,7 +2613,9 @@ function updateCamera(dt=1/60){
     distance=face.distanceTo(camera.position);
   }
   if(state.avatar)state.avatar.visible=distance>.45;
-  keepOffPeople();camera.lookAt(head);
+  keepOffPeople();
+  const focus=head.clone().addScaledVector(forward,behind.at.focus);
+  camera.lookAt(focus);
 }
 function onStairs(){
   if(core?.onStairs())return true;
@@ -2177,8 +2655,8 @@ function frame(now){
         (forward*Math.cos(state.yaw)-side*Math.sin(state.yaw))*dt*pace*speed/length];
       const previous=state.position;
       state.position=core?.walk(previous,delta)||move(previous,delta,metadata.colliders,wayBlocked,WALK_RADIUS);
-      const level=metadata.layout.levels.find(l=>l.id===(state.position[2]>=2?"F5":"F4"));
-      const tray=level.furniture.find(f=>f.type==="shower"&&state.position[0]>f.rect[0]&&
+      const level=metadata.layout.levels.find(l=>l.id===floorOf(state.position[2]));
+      const tray=level?.furniture.find(f=>f.type==="shower"&&state.position[0]>f.rect[0]&&
         state.position[0]<f.rect[2]&&state.position[1]>f.rect[1]&&state.position[1]<f.rect[3]);
       if(tray)state.position[2]=level.elevation+.06;
       distance=Math.hypot(previous[0]-state.position[0],previous[1]-state.position[1]);
@@ -2210,6 +2688,7 @@ function frame(now){
       nearest?.type==="water"?"E  "+(nearest.item.on?"Stop ":"Run ")+nearest.item.label:
       nearest?.type==="light"?"E  Turn "+(nearest.item.on?"off ":"on ")+nearest.item.label:
       nearest?.item?.locked?"E  Open the front door":
+      nearest&&pendingDoors.has(nearest.item)?"Preparing the room...":
       nearest?"E  "+(nearest.item.kind==="swing"?(nearest.item.target>.5?"Stop ":"Move "):
         nearest.item.verbs?nearest.item.verbs[1-wouldMove(nearest.item)]:
         nearest.item.subtype==="chair"?(wouldMove(nearest.item)?"Pull out ":"Push in "):
@@ -2218,22 +2697,23 @@ function frame(now){
       state.seatApproach?"Approaching the open side · F  Cancel":
       state.avatarTransition?.kind==="stand"?"Standing up...":
       state.sitting?(recordedMotion.name==="sit"?"Sitting down...":"F  Stand up")+[indian.recliners.prompt,action].filter(Boolean).map(text=>" · "+text).join(""):
-      [action,seat?"F  Sit on "+seat.name.replace(/^F[45] /,"the "):""].filter(Boolean).join(" · ");
+      [action,seat?"F  Sit on "+seat.name.replace(/^F[1-5] /,"the "):""].filter(Boolean).join(" · ");
     for(const id of ["touch-r","touch-t"])$(id).style.display=indian.recliners.offered?"":"none";
     $("prompt").textContent=prompt;$("prompt").style.display=prompt?"block":"none";
-    const current=[...roomModels.values()].find(r=>r.definition.floor===(state.position[2]>=2?"F5":"F4")
+    const current=[...roomModels.values()].find(r=>r.definition.floor===floorOf(state.position[2])
       &&r.definition.room===roomAt(state.position));
-    $("place").textContent=core?.label()||(state.position[2]>=2?"FLOOR 5":"FLOOR 4")+" / "+placeLabel(metadata.layout,roomAt(state.position))+
+    $("place").textContent=core?.label()||floorOf(state.position[2]).replace("F","FLOOR ")+" / "+placeLabel(metadata.layout,roomAt(state.position))+
       (current?.definition.clay?" / clay - lighting unfinished":current&&!current.loaded?" / preview lighting":"");
   }
   if(moving)lastMovementAt=now;
-  if(state.ready){refreshBlindLights();refreshReflections();}
+  if(state.ready){refreshBlindLights();refreshReflections();prefetchRooms(now);}
   animateAvatar(moving,dt,distance,direction);
   family?.update(dt);
   updateSound();
   if(state.flames)state.flames.material.uniforms.clock.value=now*.001;
   for(const control of controls.filter(c=>c.kind==="water"&&c.on))
     control.object.traverse(obj=>{if(obj.isMesh)obj.material.uniforms.clock.value=now*.001;});
+  mirrorFrame++;
   updateCamera(dt);theater?.update(dt);glideView(dt);tickOutside(now);renderer.render(scene,camera);
   if(state.ready&&!state.menu){state.frameCount++;state.seconds+=elapsed;}
   frames++;
@@ -2293,22 +2773,25 @@ $("scene").addEventListener("pointercancel",()=>{drag=null;state.touchWalk=[0,0]
 document.addEventListener("pointerlockchange",()=>{drag=null;keys.clear();});
 $("go-to").onchange=async event=>{
   const place=places[Number(event.target.value)];if(event.target.value===""||!place)return;
-  const floor=place.position[2]>=2?"F5":"F4";
+  const floor=floorOf(place.position[2]);
   const definition=metadata.pack_manifest.find(p=>p.floor===floor&&p.room===(place.roomKey||place.label.split(" / ")[1]))||
     metadata.pack_manifest.find(p=>p.id==="terrace");
   if(place.core){
     try{if(!core.ready)notify("Preparing the lobby...");await core.load();}
     catch(error){notify("The lobby could not load: "+error.message,60000);console.error(error);return;}
   }else try{
+    const needed=definition&&!definition.clay?[definition]:[];
     if(place.label==="Terrace / BBQ"&&metadata.layout.bbq_roof){
       const shell=metadata.pack_manifest.find(pack=>pack.id==="F5-shell");
-      if(shell&&!shell.clay&&!roomModels.get(shell.id).loaded)await loadPack(shell);
+      if(shell&&!shell.clay)needed.push(shell);
     }
-    if(definition&&!definition.clay&&!roomModels.get(definition.id).loaded){
+    const missing=needed.filter(pack=>!roomModels.get(pack.id).loaded||!roomModels.get(pack.id).presented);
+    if(missing.length){
       notify("Preparing this room's lighting...");
-      await loadPack(definition);
+      await prepareRooms(missing);
     }
   }catch(error){notify("Room lighting could not load: "+error.message,60000);console.error(error);return;}
+  standingTurns.delete(state.avatar);
   state.position=[...place.position];state.sitting=null;state.seatApproach=null;state.avatarTransition=null;state.seatStandPending=false;
   recordedMotion.wasSeated=false;recordedMotion.wasMoving=false;recordedMotion.transition=null;recordedMotion.play("idle",.15);
   state.jump={height:0,velocity:0,active:false};state.pitch=state.mode==="first"?firstPersonPitch():place.pitch??.12;
@@ -2342,7 +2825,8 @@ window.duplex={
     mode:state.mode,yaw:state.yaw,avatarYaw:state.avatarYaw,pitch:state.pitch,preset:state.preset,fire:state.fire,sitting:state.sitting?.name||null,
     seatApproach:state.seatApproach?.stage||null,seat:state.sitting?{id:state.sitting.id,rect:state.sitting.rect,front:state.sitting.front,standPoint:state.sitting.standPoint,height:state.sitting.height}:null,fps:state.fps,
     averageFps:state.seconds?state.frameCount/state.seconds:0,loadMs:state.loadMs,entryBytes:state.entryBytes,
-    family:family?.status,theater:theater?.status,core:core?.status,jump:{...state.jump},motion:recordedMotion?.status,visitorScale:state.visitorScale,
+    family:family?.status,familyDetail:[...familyDetails].map(([person,detail])=>({person,status:detail.status,result:detail.result,error:detail.error})),
+    theater:theater?.status,core:core?.status,jump:{...state.jump},motion:recordedMotion?.status,visitorScale:state.visitorScale,
     resourceBytes:performance.getEntriesByType("resource").reduce((s,r)=>s+r.encodedBodySize,0),
     drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
     dynamicLights:sceneLightCount(),lightingPacks:packs.map(p=>({id:p.name,width:p.target.width,height:p.target.height,preview:p.preview,hdr:p.target.texture.type===THREE.HalfFloatType})),

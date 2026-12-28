@@ -4,7 +4,8 @@
    loader: a GLTFLoader with the DRACO decoder set. Same axes as the rooms: x east, y up, z = minus north, metres.
    Unlit shaders: they use no lamps, shadows or environment of the scene. */
 const WEIGHTS = {
-  day: { day: 1.13, dusk: 0, lamp: 0, lit: 0, on: [0, 0], sky: 1.13, far: 1.24 },
+  /* the sun stands behind the fronts opposite: seen from upstairs, houses (up) and far city (land) are lifted so that the view keeps its colour */
+  day: { day: 1.13, up: 1.75, land: 1.45, dusk: 0, lamp: 0, lit: 0, on: [0, 0], sky: 1.13, far: 1.24 },
   evening: { day: 0, dusk: 0.17, lamp: 1, lit: 1.15, on: [1, 0], sky: 0.17, far: 1 },
   night: { day: 0, dusk: 0.036, lamp: 1, lit: 1.0, on: [0, 1], sky: 0.030, far: 1 },
 };
@@ -46,7 +47,7 @@ const LEAF_F = /* glsl */`
     gl_FragColor = vec4(t.rgb*vTint*lit(vL0.rgb, vL0.a, vLamp)*1.12, a*uReveal); ${TAIL}
   }`;
 const FAR_V = /* glsl */`varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }`;
-const FAR_F = /* glsl */`uniform sampler2D uPic; uniform float uScale, uFade, uReveal; varying vec2 vUv; void main() { vec3 a = texture2D(uPic, vUv).rgb; gl_FragColor = vec4(a*a*uScale*uFade, uReveal); ${TAIL}
+const FAR_F = /* glsl */`uniform sampler2D uPic; uniform float uScale, uFade, uLand, uReveal; varying vec2 vUv; void main() { vec3 a = texture2D(uPic, vUv).rgb; gl_FragColor = vec4(a*a*uScale*uFade*mix(uLand, 1., smoothstep(.46, .60, vUv.y)), uReveal); ${TAIL}
   gl_FragColor.rgb += (fract(52.9829189*fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5)/255.; }`;
 
 export async function createOutside({ THREE, loader, renderer, base = './assets/outside/', time = 'day', version = '' }) {
@@ -79,16 +80,19 @@ export async function createOutside({ THREE, loader, renderer, base = './assets/
   gltf.scene.traverse(o => { if (!o.isMesh) return; keep(o.geometry); o.material.dispose(); o.material = o.name.includes('leaves') ? green : solid; o.matrixAutoUpdate = false; o.castShadow = o.receiveShadow = false; o.raycast = () => {}; o.renderOrder = o.material === green ? 1 : 0; });
   group.add(gltf.scene);
   /* far away: ground, houses and sky as one round picture, laid on a floor, a wall and a dome */
-  const LO = -26, HI = 24, WALL = 88, FLOOR = -12.05 - info.centre[1], rad = Math.PI/180, far = (rings, lo, hi) => { const n = 240, pos = [], uv = [], ix = []; rings.forEach(([r, h, e]) => { for (let i = 0; i <= n; i++) { const a = (i/n - .5)*2*Math.PI; pos.push(r*Math.sin(a), h, -r*Math.cos(a)); uv.push(i/n, (e - lo)/(hi - lo)); } }); for (let j = 0; j < rings.length - 1; j++) for (let i = 0; i < n; i++) { const p = j*(n + 1) + i, q = p + n + 1; ix.push(p, p + 1, q + 1, p, q + 1, q); } const g = keep(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); return g; };
+  const LO = -26, HI = 24, WALL = 88, FLOOR = -12.25 - info.centre[1], rad = Math.PI/180, far = (rings, lo, hi) => { const n = 240, pos = [], uv = [], ix = []; rings.forEach(([r, h, e]) => { for (let i = 0; i <= n; i++) { const a = (i/n - .5)*2*Math.PI; pos.push(r*Math.sin(a), h, -r*Math.cos(a)); uv.push(i/n, (e - lo)/(hi - lo)); } }); for (let j = 0; j < rings.length - 1; j++) for (let i = 0; i < n; i++) { const p = j*(n + 1) + i, q = p + n + 1; ix.push(p, p + 1, q + 1, p, q + 1, q); } const g = keep(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); return g; };
   const floorEdge = Math.atan2(FLOOR, WALL)/rad, band = [], dome = []; for (let i = 0; i <= 16; i++) { const e = LO + .4 + (floorEdge - LO - .4)*i/16; band.push([-FLOOR/Math.tan(-e*rad), FLOOR, e]); } for (let i = 1; i <= 24; i++) { const e = floorEdge + (HI - floorEdge)*i/24; band.push([WALL, WALL*Math.tan(e*rad), e]); }
   const top = WALL/Math.cos(HI*rad); for (let i = 0; i <= 14; i++) { const e = HI + (90 - HI)*i/14; dome.push(i ? [top*Math.cos(e*rad), top*Math.sin(e*rad), e] : [...band.at(-1)]); }
-  const sky = (name, geometry) => { const m = keep(new THREE.ShaderMaterial({ name, vertexShader: FAR_V, fragmentShader: FAR_F, uniforms: { uPic: { value: null }, uScale: { value: 1 }, uFade: { value: 1 }, uReveal: shared.uReveal }, side: THREE.DoubleSide })), o = new THREE.Mesh(geometry, m); o.name = name; o.position.set(...info.centre); o.updateMatrix(); o.matrixAutoUpdate = false; o.frustumCulled = false; o.renderOrder = 2; o.raycast = () => {}; group.add(o); return m; };
-  const wall = sky('outside far', far(band, LO, HI)), roof = sky('outside sky', far(dome, HI, 90)), views = new Map(); let now = null, asked = 0;
+  const sky = (name, geometry) => { const m = keep(new THREE.ShaderMaterial({ name, vertexShader: FAR_V, fragmentShader: FAR_F, uniforms: { uPic: { value: null }, uScale: { value: 1 }, uFade: { value: 1 }, uLand: { value: 1 }, uReveal: shared.uReveal }, side: THREE.DoubleSide })), o = new THREE.Mesh(geometry, m); o.name = name; o.position.set(...info.centre); o.updateMatrix(); o.matrixAutoUpdate = false; o.frustumCulled = false; o.renderOrder = 2; o.raycast = () => {}; group.add(o); return m; };
+  const wall = sky('outside far', far(band, LO, HI)), roof = sky('outside sky', far(dome, HI, 90)), views = new Map(); let now = null, asked = 0, lift = 1;
+  const raise = () => { const w = WEIGHTS[now]; if (!w) return; shared.uDay.value = w.day + ((w.up || w.day) - w.day)*lift; wall.uniforms.uLand.value = 1 + ((w.land || 1) - 1)*lift; };
   const view = t => { if (!views.has(t)) views.set(t, Promise.all([flat(`outside-${t}-band.jpg`, false), flat(`outside-${t}-top.jpg`, false, false)]).then(p => { p.forEach(q => { q.wrapS = THREE.RepeatWrapping; }); return p; }).catch(e => { views.delete(t); throw e; })); return views.get(t); };
   const api = {
     group, info, get time() { return now; },
     /* changes the time of day; keeps showing the old one until the new sky has arrived */
-    async set(t) { const w = WEIGHTS[t]; if (!w) throw new Error(`outside: unknown time ${t}`); const my = ++asked, [[b, d], map] = await Promise.all([view(t), light(t)]); if (my !== asked) return; const s = info.sky[t], u = solid.uniforms; u[t === 'day' ? 'uLightDay' : 'uLightNight'].value = map; shared.uDay.value = w.day; shared.uDusk.value = w.dusk; shared.uLamp.value = w.lamp; u.uOn.value.set(...w.on); u.uLit.value = w.lit; u.uSky.value = w.sky; u.uLow.value.set(...s.low); u.uMid.value.set(...s.mid); wall.uniforms.uPic.value = b; roof.uniforms.uPic.value = d; wall.uniforms.uScale.value = roof.uniforms.uScale.value = info.pano[t]; wall.uniforms.uFade.value = roof.uniforms.uFade.value = w.far; now = t; },
+    async set(t) { const w = WEIGHTS[t]; if (!w) throw new Error(`outside: unknown time ${t}`); const my = ++asked, [[b, d], map] = await Promise.all([view(t), light(t)]); if (my !== asked) return; const s = info.sky[t], u = solid.uniforms; u[t === 'day' ? 'uLightDay' : 'uLightNight'].value = map; shared.uDusk.value = w.dusk; shared.uLamp.value = w.lamp; u.uOn.value.set(...w.on); u.uLit.value = w.lit; u.uSky.value = w.sky; u.uLow.value.set(...s.low); u.uMid.value.set(...s.mid); wall.uniforms.uPic.value = b; roof.uniforms.uPic.value = d; wall.uniforms.uScale.value = roof.uniforms.uScale.value = info.pano[t]; wall.uniforms.uFade.value = roof.uniforms.uFade.value = w.far; now = t; raise(); },
+    /* 1 = seen from the homes (default), 0 = from the street: plain sunlight, matches ground lit by its own bake */
+    setDayLift(f) { lift = Math.min(1, Math.max(0, f)); raise(); },
     prepare(t) {
       if (!WEIGHTS[t]) return Promise.reject(new Error(`outside: unknown time ${t}`));
       return Promise.all([view(t), light(t)]).then(() => {});
@@ -103,6 +107,9 @@ export async function createOutside({ THREE, loader, renderer, base = './assets/
         }
       }
     },
+    /* the plain street in front of the house (road, footpaths, garden walls, trees, lamps, vehicles) and the plain front yard: off as soon as the detailed ones stand there */
+    setNearStreetVisible(on) { gltf.scene.traverse(o => { if (/near.street$/.test(o.name)) o.visible = !!on; }); },
+    setOwnPlotVisible(on) { gltf.scene.traverse(o => { if (/own.plot$/.test(o.name)) o.visible = !!on; }); },
     tick(seconds) { shared.uTime.value = seconds; },
     /* sends every picture to the graphics card once more */
     refresh() { trash.forEach(o => { if (o.isTexture) o.needsUpdate = true; }); },

@@ -9,12 +9,16 @@ export function circleRect(x, y, rect, radius = BODY_RADIUS) {
 }
 
 let outside = null;
+let bounds = null, floorAt = null;
 // Floors that belong to the building, not to the duplex: get(x, y, previous height) returns a height, or null where it has none.
-export function addFloors(get) { outside = get; }
+export function addFloors(get, options = {}) {
+  outside = get; bounds = options.bounds || null; floorAt = options.floorAt || null;
+}
 
 export function stairHeight(x, y, previous) {
   const other = outside?.(x, y, previous);
   if (other != null) return other;
+  if (floorAt && previous < -.3) return floorAt(previous);
   if (y >= 9.35 && y <= 10.4 && x >= 8.3 && x <= 10.5) return 1.525;
   if (y >= 7.15 && y < 9.35) {
     if (x >= 8.3 && x <= 9.35) return (Math.floor((y-7.15)/.275)+1)/6 + .025;
@@ -25,7 +29,9 @@ export function stairHeight(x, y, previous) {
 
 export function blocked(position, colliders, radius = BODY_RADIUS) {
   const [x,y,z] = position;
-  if (x < radius || y < radius || x > 16.75-radius || y > 10.65-radius) return true;
+  const custom = bounds?.(position, radius);
+  if (custom === false || custom == null &&
+      (x < radius || y < radius || x > 16.75-radius || y > 10.65-radius)) return true;
   return colliders.some(c => c.z1 > z+.25 && c.z0 < z+1.75 && circleRect(x,y,c.rect,radius));
 }
 
@@ -54,7 +60,9 @@ export function move(position, delta, colliders, doorBlocked = () => false, radi
 
 export function interactionCollision(position, item, progress, radius = BODY_RADIUS) {
   if (item.solid === false) return false;
-  if (Math.abs(position[2]-(item.floor === "F4" ? 0 : 3)) > 1.5) return false;
+  const floor = item.floor === "G" ? -12 : /^F[1-5]$/.test(item.floor) ? (Number(item.floor.slice(1))-4)*3 : null;
+  if (floor == null) throw Error("Unknown interaction floor: " + item.floor);
+  if (Math.abs(position[2]-floor) > 1.5) return false;
   let [x,y] = position;
   if (item.kind === "door") {
     const angle = -item.angle*progress;

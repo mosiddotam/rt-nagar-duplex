@@ -4,7 +4,11 @@ import * as THREE from "three";
 import {seatFrame} from "./seating.mjs";
 import {createMotor,createRecliners} from "./recliner.mjs";
 import {placeName} from "./navigation.mjs";
+import {interactionCollision} from "./physics.mjs";
+import {floorZ} from "./storeys.mjs";
 import {createUtility} from "./utility.mjs";
+import {createPrayerMats} from "./prayer.mjs";
+import {createStove} from "./stove.mjs";
 
 const v=(x,y,z)=>new THREE.Vector3(x,z,-y);
 const list=value=>Array.isArray(value)?value:[value];
@@ -20,7 +24,8 @@ export async function loadIndianParts(url,metadata,floors=["F4","F5"]){
   const all=await response.json(),floorOf=z=>z>=2.5?"F5":"F4",on=floor=>floors.includes(floor);
   const parts={...all,floors:all.floors.filter(on),items:all.items.filter(item=>on(item.floor)),lamps:all.lamps.filter(lamp=>on(lamp.floor)),
     nodes:all.nodes.filter(entry=>on(entry.floor)),recliners:all.recliners.filter(chair=>on(floorOf(chair.at[2]))),
-    seats:all.seats.filter(seat=>on(floorOf(seat.position[2]))),colliders:all.colliders.filter(box=>on(floorOf(box.z0)))};
+    seats:all.seats.filter(seat=>on(floorOf(seat.position[2]))),colliders:all.colliders.filter(box=>on(floorOf(box.z0))),
+    burners:(all.burners||[]).filter(burner=>on(burner.floor))};
   const old=new RegExp(parts.drop),items=new Map();
   for(const item of parts.items){item.pack=true;item.node=item.id;items.set(item.node,item);}
   // A door that the metadata already lists for the same moving part keeps its id there, and stays locked if it was.
@@ -31,25 +36,38 @@ export async function loadIndianParts(url,metadata,floors=["F4","F5"]){
   }).concat(parts.items);
   metadata.colliders=metadata.colliders
     .filter(c=>!old.test(c.name)||!parts.floors.includes(floorOf(c.z0))).concat(parts.colliders);
-  for(const item of parts.items){
-    if(item.kind==="door"&&!item.subtype&&!item.label)item.label=doorName(item,metadata);
-    // How fast it goes at most, as a share of its whole way per second.
-    item.top=item.subtype==="chair"?.55/Math.hypot(...item.delta):item.kind==="drawer"?2.2:item.kind==="tv"?9:item.kind==="blind"?.31:item.rack?.95:1.7;
-    if(item.kind!=="swing")continue;
-    const [ax,ay]=item.axis,reach=Math.sin(item.angle)*(item.pivot[2]-item.z0),r=item.rect;
-    item.sweep=[r[0]-Math.abs(ay)*reach,r[1]-Math.abs(ax)*reach,r[2]+Math.abs(ay)*reach,r[3]+Math.abs(ax)*reach];
-  }
+  for(const item of parts.items)prepareItem(item,metadata);
+  // The walls he can't look through, for choosing a door: of the duplex and of the home he is in.
+  let seen=null,last=null,walls=[];
+  parts.walls=()=>{
+    const {colliders}=metadata;
+    if(colliders!==seen||colliders.at(-1)!==last){
+      seen=colliders;last=colliders.at(-1);
+      walls=colliders.filter(c=>/^F[1-5] wall\d/.test(c.name)).map(c=>new THREE.Box3(v(c.rect[0],c.rect[3],c.z0),v(c.rect[2],c.rect[1],c.z1)));
+    }
+    return walls;
+  };
   return parts;
 }
 
+// What the app needs to know of a part besides its data. Its floor must be in the metadata's levels.
+function prepareItem(item,metadata){
+  if(item.kind==="door"&&!item.subtype&&!item.label)item.label=doorName(item,metadata);
+  // How fast it goes at most, as a share of its whole way per second.
+  item.top=item.subtype==="chair"?.55/Math.hypot(...item.delta):item.kind==="drawer"?2.2:item.kind==="tv"?9:item.kind==="blind"?.31:item.rack?.95:1.7;
+  if(item.kind!=="swing")return;
+  const [ax,ay]=item.axis,reach=Math.sin(item.angle)*(item.pivot[2]-item.z0),r=item.rect;
+  item.sweep=[r[0]-Math.abs(ay)*reach,r[1]-Math.abs(ax)*reach,r[2]+Math.abs(ay)*reach,r[3]+Math.abs(ax)*reach];
+}
+
 // A door is named after the more private of the two rooms it joins.
-const PRIVATE=[/bath|wc|toilet/i,/bed/i,/closet/i,/utility/i,/theater/i,/balcony/i,/kitchen/i,/terrace/i];
+const PRIVATE=[/bath|wc|toilet/i,/bed(?!room lobby)/i,/closet/i,/utility/i,/theater/i,/balcony/i,/kitchen/i,/terrace/i];
 function doorName(item,metadata){
   const {layout}=metadata,x=(item.rect[0]+item.rect[2])/2,y=(item.rect[1]+item.rect[3])/2;
   const names=layout.levels.find(level=>level.id===item.floor).rooms
     .filter(({rect:r})=>x>r[0]-.2&&x<r[2]+.2&&y>r[1]-.2&&y<r[3]+.2).map(room=>room.name);
   // The utility and the balconies are not in the list of rooms; they are found a step beyond the door.
-  for(const [dx,dy] of [[.4,0],[-.4,0],[0,.4],[0,-.4]])names.push(placeName(layout,[x+dx,y+dy,item.floor==="F5"?3:0]));
+  for(const [dx,dy] of [[.4,0],[-.4,0],[0,.4],[0,-.4]])names.push(placeName(layout,[x+dx,y+dy,floorZ(item.floor)]));
   for(const kind of PRIVATE){
     const name=names.find(name=>kind.test(name))?.toLowerCase();
     if(name)return "the "+name.replace(/\bbed\b/,"bedroom").replace(/\bbath\b/,"bathroom").replace(/\bwc\b/,"WC")+" door";
@@ -60,19 +78,23 @@ function doorName(item,metadata){
 export function createIndianInteractions({parts,scene,state,doorItems,packs,roomModels,motion,theater,audio,notify}){
   const nodes=new Map(),glows=new Map(),screens=new Map(),blinds=new Map();
   const itemOf=node=>doorItems.find(item=>item.node===node);
-  const covers=floor=>parts.floors.includes(floor);
+  // The home on floors 1 to 3 that is in use, or null: {floor,items,nodes,frames,root}.
+  let here=null;
+  const covers=floor=>parts.floors.includes(floor)||here?.floor===floor;
   const recliners=createRecliners({list:parts.recliners,nodeOf:node=>nodes.get(node),state,motion}),motor=createMotor({audio,state});
   const utility=createUtility({doorItems,nodeOf:node=>nodes.get(node),state,audio,notify,radius:WALK_RADIUS});
+  const prayer=createPrayerMats({nodeOf:node=>nodes.get(node),state,audio,notify,radius:WALK_RADIUS});
+  const stove=createStove({burners:parts.burners,doorItems,packs,scene,state,audio});
 
   // ---- The moving parts' own files -------------------------------------------------------------------------------
   // The one place that knows how they are named: "<piece>/<node>#<placement>", and the building's own doors by the id
   // they have in the metadata. GLTFLoader changes object.name and keeps the exported name in userData.name.
-  function index(root){
-    root.traverse(object=>{const {name}=object.userData;if(name&&!nodes.has(name))nodes.set(name,object);});
+  function index(root,floor=""){
+    root.traverse(object=>{const {name}=object.userData;if(name&&!nodes.has(floor+name))nodes.set(floor+name,object);});
   }
   // The room whose light a part takes: the one its file names, or else the nearest one.
   function roomOf(item,named){
-    const known=[named,item.floor+"-"+named].map(id=>String(id).replaceAll(" ","-")).find(id=>roomModels.has(id));
+    const known=[named,item.floor+"-"+named,item.floor+"-"+String(named).replace(/^(T|F\d)-/,"")].filter(id=>!here||item.floor!==here.floor||String(id).startsWith(here.floor)).map(id=>String(id).replaceAll(" ","-")).find(id=>roomModels.has(id));
     if(known)return known;
     const x=(item.rect[0]+item.rect[2])/2,y=(item.rect[1]+item.rect[3])/2;
     const near=[...roomModels.values()].map(r=>r.definition)
@@ -93,11 +115,37 @@ export function createIndianInteractions({parts,scene,state,doorItems,packs,room
       const object=nodes.get(item.node);
       item.room=object.userData.room=roomOf(item,object.userData.room);
       if(item.kind==="tv"&&pictures[sets.indexOf(item)].length)addScreen(item,pictures[sets.indexOf(item)]);
-      if(item.kind==="blind")blinds.set(item.node,{bar:nodes.get(item.bar),low:nodes.get(item.bar).position.y,before:null});
+      if(item.kind==="blind")addBlind(item);
     }
     for(const entry of parts.nodes){const {userData}=nodes.get(entry.node);userData.room=roomOf(entry,userData.room);}
     recliners.load();
     for(const root of loaded){convert(root);scene.add(root);}
+  }
+  const addBlind=item=>blinds.set(item.node,{bar:nodes.get(item.bar),low:nodes.get(item.bar).position.y,before:null});
+  // Takes the moving parts of a home on floors 1 to 3 into use, next to the duplex's own: "home" as typical-homes.mjs
+  // places it, "root" the file they came in. hide() gives everything back as it was.
+  function show(home,root,convert){
+    if(here)hide(here.floor);
+    const {items,nodes:rest,seats}=home.parts,rooms=new Map();
+    index(root,home.floor+" ");
+    here={floor:home.floor,items,nodes:rest,root,rooms,frames:framesOf(home.parts)};
+    const missing=[...items,...rest].map(entry=>entry.node).filter(node=>!nodes.has(node));
+    if(missing.length){hide(home.floor);throw Error("Missing furniture parts: "+missing.join(", "));}
+    for(const entry of [...items,...rest]){
+      const object=nodes.get(entry.node);rooms.set(object,object.userData.room);
+      object.userData.room=roomOf(entry,object.userData.room);
+    }
+    for(const item of items){item.room=nodes.get(item.node).userData.room;if(item.kind==="blind")addBlind(item);}
+    convert?.(root);frames.push(...here.frames);lights();
+  }
+  function hide(floor){
+    if(here?.floor!==floor)return;
+    const {root,rooms,frames:own}=here,gone=new Set(own);
+    for(const [object,room] of rooms)object.userData.room=room;
+    root.traverse(part=>{for(const material of list(part.material||[]))if(glows.has(material)){material.emissiveIntensity=glows.get(material);glows.delete(material);}});
+    for(const map of [nodes,blinds])for(const node of [...map.keys()])if(node.startsWith(floor+" "))map.delete(node);
+    for(let i=frames.length-1;i>=0;i--)if(gone.has(frames[i]))frames.splice(i,1);
+    here=null;
   }
   const object=item=>nodes.get(item.node||item.id);
 
@@ -172,12 +220,15 @@ export function createIndianInteractions({parts,scene,state,doorItems,packs,room
   }
   // How far a room's blinds are closed, 0 to 1, each window counting by its size. "room" is the room's name in the plan
   // or in the metadata, or the id of its model. The kitchen and the dining room are one room.
-  const plain=name=>String(name||"").replace(/^F[45]-/,"").replaceAll("-"," ").toLowerCase().replace(/ (nook|niche)$/,"");
+  const plain=name=>String(name||"").replace(/^F[1-5]-/,"").replaceAll("-"," ").toLowerCase().replace(/ (nook|niche)$/,"");
   const joined=name=>/^(kitchen|dining)$/.test(name)?"kitchen and dining":name;
-  function shade(room){
+  // The homes on floors 1 to 3 have rooms of the same names, so there the floor counts too.
+  const low=floor=>/^F[123]$/.test(floor);
+  function shade(room,floor=/^F[1-5](?=-)/.exec(room)?.[0]){
     let glass=0,closed=0;
     for(const node of blinds.keys()){
-      const item=itemOf(node),names=[item.place,item.room,roomModels.get(item.room)?.definition.name];
+      const item=itemOf(node);if((low(item.floor)||low(floor))&&item.floor!==floor)continue;
+      const names=[item.place,item.room,roomModels.get(item.room)?.definition.name];
       if(!names.some(name=>name===room||joined(plain(name))===joined(plain(room))))continue;
       glass+=item.area;closed+=item.area*item.progress;
     }
@@ -188,12 +239,13 @@ export function createIndianInteractions({parts,scene,state,doorItems,packs,room
   // A drawer, chair or cabinet door that is out can be named where it is and where it goes back to, so a second press
   // on the same spot puts it back.
   function aim(item,camera){
-    const set=utility.aim(item,camera);if(set)return set;
+    const set=utility.aim(item,camera)||prayer.aim(item,camera)||stove?.aim(item,camera);if(set)return set;
     // At a window the nearest part of the glass counts, since the cloth itself is out of sight while it is up.
     if(item.kind==="blind"){
       const [a,b,c,d]=item.rect,near=(low,high,at)=>{const in_=Math.min(.25,(high-low)/2);return clamp(at,low+in_,high-in_);};
       return v(near(a,c,state.position[0]),near(b,d,state.position[1]),(item.z0+item.z1)/2);
     }
+    if(roomDoor(item))return doorAim(item,camera);
     if(!item.pack||item.kind!=="drawer"&&!(item.kind==="door"&&item.subtype))return null;
     const now=item.object.localToWorld(item.aimLocal.clone());
     if(!item.progress){item.home=now;return now;}
@@ -202,9 +254,45 @@ export function createIndianInteractions({parts,scene,state,doorItems,packs,room
     const [a,b]=[now,home].map(point=>ahead.dot(point.clone().sub(camera.position).normalize()));
     return b>a?home:now;
   }
+  // An open room door can be named at its leaf or at the doorway it closes. For somebody on the other side the leaf is
+  // behind the wall, so there the doorway counts. It has to be before him and in reach: somebody who stands in it, or
+  // walks away from it, isn't asked to close the door.
+  const beam=new THREE.Ray(),struck=new THREE.Vector3();
+  function visible(point){
+    const eye=v(state.position[0],state.position[1],state.position[2]+1.45),far=eye.distanceTo(point);
+    beam.set(eye,point.clone().sub(eye).normalize());
+    return !(parts.walls?.()||[]).some(wall=>!wall.containsPoint(point)&&beam.intersectBox(wall,struck)&&struck.distanceTo(eye)<far-.04);
+  }
+  function doorAim(item,camera){
+    const now=item.object.localToWorld(item.aimLocal.clone()),before=item.doorway;item.doorway=false;
+    if(!item.progress)return now;
+    const closed=item.aimLocal.clone().multiply(item.object.scale).applyQuaternion(item.rest).add(item.origin);
+    const home=item.object.parent?item.object.parent.localToWorld(closed):closed;
+    const plain=item.kind==="door",reach=state.sitting?item.seated_reach||(plain||state.sitting.recliner?.9:1.55):plain?2:1.55;
+    const [x,y,z]=state.position,away=point=>Math.hypot(point.x-x,point.z+y,z-floorZ(item.floor));
+    if(away(home)>=reach)return now;
+    const ahead=camera.getWorldDirection(new THREE.Vector3()),wide=Math.hypot(ahead.x,ahead.z)||1;
+    const front=((home.x-x)*ahead.x+(home.z+y)*ahead.z)/wide;
+    if(front<(before?.3:.35)||front<away(home)/2||!visible(home))return now;
+    // The doorway counts only where it is the better aim in both ways, straighter ahead and shorter overall, so the door
+    // never comes out worse than by its leaf alone.
+    const facing=point=>ahead.dot(point.clone().sub(camera.position).normalize()),better=facing(home)-facing(now);
+    if(away(now)<reach&&(better<=0||away(home)-away(now)>=32*better)&&visible(now))return now;
+    item.doorway=true;return home;
+  }
   // Among the doors, drawers or chairs of one kind of furniture, the one he looks at counts, not the nearest. When two
   // are equally close to his line of sight, the one already named in the prompt stays.
   function pick(found,camera,named){
+    // An open doorway is only air: a switch, a tap or a person he looks at more directly goes first.
+    const off=entry=>entry.score-entry.distance,door=found[0]?.item?.doorway&&found[0].item;
+    if(door){
+      const most=Math.min(...found.filter(({item})=>item===door||item?.doorway&&item.pair&&item.pair===door.pair).map(off));
+      // What the prompt names already stays until the other is better by 3 degrees: walking past, the names don't flash.
+      const angle=miss=>Math.acos(1-Math.max(0,miss)/32),turn=entry=>angle(off(entry)),aside=angle(most),same=named===door||named?.pair&&named.pair===door.pair;
+      const kept=entry=>entry.item===named&&(turn(entry)<aside+.05||entry.score<found[0].score+.15);
+      const first=entry=>!entry.item?.doorway&&(turn(entry)<aside-(same?.05:0)||kept(entry));
+      found=[...found.filter(first),...found.filter(entry=>!first(entry))];
+    }
     found=utility.facing(found,named);
     const first=found[0],kind=entry=>entry.item?.pack&&entry.item.kind!=="fan"?entry.item.node.split("/")[0]:null;
     if(!first||!kind(first))return first;
@@ -225,8 +313,13 @@ export function createIndianInteractions({parts,scene,state,doorItems,packs,room
     return clamp(item.progress+item.v*dt,0,1);
   }
   const spun=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0);
-  // Parts that neither turn on a hinge nor slide. Returns whether it has moved this one.
-  function moves(item,dt){
+  // A room's door never closes on somebody in its doorway. Where there is no room to step aside, it waits.
+  const roomDoor=item=>(item.kind==="door"||item.kind==="slider")&&!item.subtype&&!item.machine;
+  const leaves=item=>item.pair?doorItems.filter(({pair})=>pair===item.pair):[item];
+  const inDoorway=(item,family)=>family?.others?.().some(({position,sitting})=>!sitting&&leaves(item).some(leaf=>interactionCollision(position,leaf,0,.24)));
+  // Parts that neither turn on a hinge nor slide. Returns whether it has moved this one. "family" are the others at home.
+  function moves(item,dt,family){
+    if(item.target<item.progress&&roomDoor(item)&&inDoorway(item,family)){family.holds(item);item.v=0;return true;}
     if(!item.pack)return false;
     if(item.kind==="fan"){
       item.speed=clamp((item.speed||0)+clamp(item.target-(item.speed||0),-dt/4,dt/2.5),0,1);item.progress=item.speed;
@@ -244,7 +337,7 @@ export function createIndianInteractions({parts,scene,state,doorItems,packs,room
       item.progress=next(item,dt);setBlind(item);
       return true;
     }
-    return utility.moves(item,dt);
+    return prayer.moves(item,dt,family)||Boolean(stove?.moves(item,dt))||utility.moves(item,dt);
   }
 
   // ---- Lamps -------------------------------------------------------------------------------------------------------
@@ -261,16 +354,17 @@ export function createIndianInteractions({parts,scene,state,doorItems,packs,room
       }
     });
     for(const [id,{definition,model}] of roomModels)if(covers(definition.floor)||definition.indian)set(model,id);
-    for(const {node,display} of [...parts.items,...parts.nodes])if(nodes.has(node)&&!display)set(nodes.get(node),nodes.get(node).userData.room);
+    for(const {node,display} of [...parts.items,...parts.nodes,...here?.items||[],...here?.nodes||[]])if(nodes.has(node)&&!display)set(nodes.get(node),nodes.get(node).userData.room);
   }
 
   // ---- Seats -------------------------------------------------------------------------------------------------------
   // A chair from under a table can be used only when it is all the way out.
-  const frames=parts.seats.map((seat,i)=>{
-    const [dx,dy]=seat.carrier?parts.items.find(item=>item.node===seat.carrier).delta:[0,0];
+  const framesOf=({seats,items})=>seats.map((seat,i)=>{
+    const [dx,dy]=seat.carrier?items.find(item=>item.node===seat.carrier).delta:[0,0];
     const [x,y,z]=seat.position,r=seat.rect;
     return {...seatFrame({...seat,position:[x+dx,y+dy,z],rect:[r[0]+dx,r[1]+dy,r[2]+dx,r[3]+dy]}),id:seat.piece+":"+i};
   });
+  const frames=framesOf(parts);
   // The ids of the seats other people of the family sit on, and which of all seats those leave for him.
   const taken=new Set(),apart=(a,b)=>Math.abs(a.position[2]-b.position[2])>1||Math.hypot(a.position[0]-b.position[0],a.position[1]-b.position[1])>=.5;
   const occupied=()=>frames.filter(seat=>taken.has(seat.id));
@@ -282,7 +376,7 @@ export function createIndianInteractions({parts,scene,state,doorItems,packs,room
   };
   const free=seat=>!seat.swing||still(seat.swing,0);
   // While he sits or is about to, the chairs stay where they are. So does one with somebody on it.
-  const offered=item=>!(item.pack&&item.subtype==="chair"&&(state.sitting||state.seatApproach))&&!sat(item)&&utility.offered(item);
+  const offered=item=>!(item.pack&&item.subtype==="chair"&&(state.sitting||state.seatApproach))&&!sat(item)&&utility.offered(item)&&prayer.offered(item);
 
   // A chair at a table: he sits down from its side, turns to the table and moves the chair in; and all of it the
   // other way round before he stands up.
@@ -360,15 +454,17 @@ export function createIndianInteractions({parts,scene,state,doorItems,packs,room
   }
 
   // Lets a part answer E in its own way; true when it did.
-  const use=()=>false;
+  const use=item=>Boolean(stove?.use(item));
 
   return {
     // What the chair under him and his feet on its way are doing. Each person has his own: give it back before
     // state.sitting changes, or settle() pushes the last one's chair in.
     get hold(){return {turn,used,feet:new Map(feet)};},
     set hold(own){turn=own?.turn??0;used=own?.used??null;feet.clear();for(const [leg,foot] of own?.feet??[])feet.set(leg,foot);},
-    taken,places:()=>frames,
+    // The family lives in the duplex: its seats only.
+    taken,places:()=>here?frames.filter(seat=>!here.frames.includes(seat)):frames,stove,
+    prepareItem,show,hide,lit(room){const pack=packs.find(p=>p.name===room);return pack&&!pack.disabled;},
     load,object,covers,aim,pick,next,use,moves,lights,shade,recliners,seats,free,offered,settle,standsClear,facing,footFrame,plant,
     room:item=>item.pack?roomModels.get(item.room):undefined,
-    get status(){return {turn,film,utility:utility.status,nodes:nodes.size,feet:[...feet.values()].map(f=>({t:f.t,off:f.off}))};}};
+    get status(){return {turn,film,utility:utility.status,prayer:prayer.status,stove:stove?.status,nodes:nodes.size,feet:[...feet.values()].map(f=>({t:f.t,off:f.off}))};}};
 }

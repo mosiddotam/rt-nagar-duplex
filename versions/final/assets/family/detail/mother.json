@@ -1,0 +1,122 @@
+{
+ "person": "mother",
+ "entry": {
+  "file": "mother.glb",
+  "bytes": 1238896,
+  "sha256": "D6CE2888D591A5B46AE50937155A34412821E524BE1A3EDE83E604E2CFCA5560"
+ },
+ "textures": [
+  {
+   "person": "mother",
+   "mesh": "mother",
+   "primitive": 0,
+   "material": "mother kameez",
+   "slot": "map",
+   "colorSpace": "srgb",
+   "flipY": false,
+   "texCoord": 0,
+   "uvTransform": null,
+   "alphaTest": null,
+   "file": "mother-kameez-80cd8715.webp",
+   "bytes": 228410,
+   "sha256": "80CD8715CEB04112B571A5AD0BF0F85F30DD13DB0D81D249E4C22E893AB045DD",
+   "width": 2048,
+   "height": 2048,
+   "alpha": false,
+   "entry": {
+    "width": 1024,
+    "bytes": 23982
+   }
+  },
+  {
+   "person": "mother",
+   "mesh": "mother",
+   "primitive": 1,
+   "material": "mother head",
+   "slot": "map",
+   "colorSpace": "srgb",
+   "flipY": false,
+   "texCoord": 0,
+   "uvTransform": null,
+   "alphaTest": null,
+   "file": "mother-head-a247491e.webp",
+   "bytes": 421302,
+   "sha256": "A247491E5F9566523F45992563B0A2C7C46CFB671F93D444CAE3D0F210B7F999",
+   "width": 2048,
+   "height": 2048,
+   "alpha": false,
+   "entry": {
+    "width": 1024,
+    "bytes": 53646
+   }
+  },
+  {
+   "person": "mother",
+   "mesh": "mother",
+   "primitive": 1,
+   "material": "mother head",
+   "slot": "normalMap",
+   "colorSpace": "",
+   "flipY": false,
+   "texCoord": 0,
+   "uvTransform": null,
+   "alphaTest": null,
+   "normalScale": 0.800000011920929,
+   "file": "mother-head-n-5b605d85.webp",
+   "bytes": 49898,
+   "sha256": "5B605D8557FA7FB710EA360E2F8CCE12FCEE2CDB51AEB73A685455269C45033D",
+   "width": 1024,
+   "height": 1024,
+   "alpha": false,
+   "entry": {
+    "width": 512,
+    "bytes": 4668
+   }
+  },
+  {
+   "person": "mother",
+   "mesh": "mother",
+   "primitive": 2,
+   "material": "mother hair",
+   "slot": "map",
+   "colorSpace": "srgb",
+   "flipY": false,
+   "texCoord": 0,
+   "uvTransform": null,
+   "alphaTest": 0.38,
+   "file": "mother-hair-m-48e6cd33.webp",
+   "bytes": 123564,
+   "sha256": "48E6CD332AE3A93D74680465015004EA317CDFDAF331D57D58C333307B1AB578",
+   "width": 1024,
+   "height": 1024,
+   "alpha": true,
+   "entry": {
+    "width": 512,
+    "bytes": 51890
+   }
+  },
+  {
+   "person": "mother",
+   "mesh": "mother",
+   "primitive": 2,
+   "material": "mother hair",
+   "slot": "normalMap",
+   "colorSpace": "",
+   "flipY": false,
+   "texCoord": 0,
+   "uvTransform": null,
+   "alphaTest": null,
+   "normalScale": 0.699999988079071,
+   "file": "mother-hair-m-n-2c3223c5.webp",
+   "bytes": 16468,
+   "sha256": "2C3223C5EA62A7461998550C896F909933232835D50C1C89231A6278F06AAACC",
+   "width": 512,
+   "height": 512,
+   "alpha": false,
+   "entry": {
+    "width": 256,
+    "bytes": 2460
+   }
+  }
+ ]
+}
