@@ -2226,9 +2226,11 @@ async function warmStreet(){
 // The street is drawn only from the ground floor, by the same height as in core.mjs (down): above it the home is no longer hidden, and the
 // street's reflections would take in all of it. From the home the neighbourhood shows its own street, as before.
 function showStreet(){
-  const low=Boolean(street?.ready)&&state.position[2]<-10.5,seen=low+"/"+(outside?outside.group.id:"")+"/"+(homes?.active||"");
+  const down=state.position[2]<-10.5,low=Boolean(street?.ready)&&down,seen=down+"/"+low+"/"+(outside?outside.group.id:"")+"/"+(homes?.active||"");
   if(seen===streetSeen)return;
   streetSeen=seen;street?.shown(low);outside?.setNearStreetVisible?.(!low);outside?.setOwnPlotVisible?.(!low);outside?.setDayLift?.(low?0:1);
+  // Until the street is there, he sees the plot of the view from the windows: just under the floor of the parking, not in it.
+  outside?.group.traverse(o=>{if(/own.plot$/.test(o.name)){o.position.y=(o.userData.height??=o.position.y)-(down?.05:0);o.updateMatrix();}});
   if(homes?.active)street.home(Number(homes.active.slice(1)),false);
   if(low&&outside){const west=[];outside.group.traverse(o=>{if(/^outside west/.test(o.name.replaceAll("_"," "))&&o.visible)west.push(o);});street.addCasters(west);}
 }
