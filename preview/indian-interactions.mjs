@@ -388,6 +388,10 @@ export function createIndianInteractions({parts,scene,state,doorItems,packs,room
     followFilm();
     const rolling=[...blinds.keys()].map(node=>itemOf(node)).map(item=>Math.abs(item.v||0)/item.top*.75);
     motor(Math.max(0,recliners.update(dt),utility.update(dt)*.8,...rolling));
+    chair(dt);
+  }
+  // The chair of the person who is being moved now. The family's routines call it for those who aren't the visitor.
+  function chair(dt){
     const seat=aside();
     if(!seat){
       // Taken to another place while seated: the chair goes back under its table.
@@ -464,7 +468,7 @@ export function createIndianInteractions({parts,scene,state,doorItems,packs,room
     // The family lives in the duplex: its seats only.
     taken,places:()=>here?frames.filter(seat=>!here.frames.includes(seat)):frames,stove,
     prepareItem,show,hide,lit(room){const pack=packs.find(p=>p.name===room);return pack&&!pack.disabled;},
-    load,object,covers,aim,pick,next,use,moves,lights,shade,recliners,seats,free,offered,settle,standsClear,facing,footFrame,plant,
+    load,object,covers,aim,pick,next,use,moves,lights,shade,recliners,seats,free,offered,settle,chair,standsClear,facing,footFrame,plant,
     room:item=>item.pack?roomModels.get(item.room):undefined,
     get status(){return {turn,film,utility:utility.status,prayer:prayer.status,stove:stove?.status,nodes:nodes.size,feet:[...feet.values()].map(f=>({t:f.t,off:f.off}))};}};
 }

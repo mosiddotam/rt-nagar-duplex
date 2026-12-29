@@ -1,0 +1,964 @@
+{
+  "revision": "T1",
+  "packs": [
+    {
+      "id": "T-Master-bed",
+      "floor": "T",
+      "room": "Master bed",
+      "rect": [
+        0.2,
+        0.2,
+        5.0,
+        4.65
+      ],
+      "cutouts": [
+        [
+          0.2,
+          4.05,
+          3.38,
+          4.65
+        ]
+      ],
+      "elevation": 0,
+      "indian": true,
+      "model": "./indian-pack/rooms/T-Master-bed-shell.glb",
+      "furniture_model": "./indian-pack/rooms/T-Master-bed-indian.glb",
+      "resolution": 1024,
+      "encoding": "RGBM",
+      "uv_hash": "5995386a0ec5bb171c4eb51a3bad37d0a3e9634a6709fb73f173e1b22e2e3324",
+      "model_sha256": "0bfd5922541b5e54cf5170cc2e44a3cb9821beabd912823857a29b4bce598cbe",
+      "ranges": {
+        "day": 32,
+        "lower": 32,
+        "upper": 32,
+        "fire": 32
+      },
+      "irradiance": {
+        "day": [
+          0.16351236402988434,
+          0.13990694284439087,
+          0.12568268179893494
+        ],
+        "lower": [
+          1.6667017936706543,
+          1.457005262374878,
+          1.156281590461731
+        ],
+        "upper": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fire": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "samples_by_group": {
+        "day": 64,
+        "lower": 64,
+        "upper": 64,
+        "fire": 64
+      },
+      "day_lamps": {
+        "lower": 0,
+        "upper": 0
+      },
+      "doorway": {
+        "room": "T-Living",
+        "rect": [
+          0.324096,
+          0.702148,
+          0.33401,
+          0.772461
+        ],
+        "across": [
+          -125.6052,
+          0.0,
+          41.7081
+        ],
+        "from": [
+          0.5552,
+          1.0458
+        ]
+      },
+      "zero_groups": [
+        "upper",
+        "fire"
+      ]
+    },
+    {
+      "id": "T-Master-bath",
+      "floor": "T",
+      "room": "Master bath",
+      "rect": [
+        3.38,
+        4.77,
+        6.2,
+        6.6
+      ],
+      "cutouts": [],
+      "elevation": 0,
+      "indian": true,
+      "model": "./indian-pack/rooms/T-Master-bath-shell.glb",
+      "furniture_model": "./indian-pack/rooms/T-Master-bath-indian.glb",
+      "resolution": 512,
+      "encoding": "RGBM",
+      "uv_hash": "e63a7ab3f41826bf59b6646269deac68dc7bf3dbe1890d6bb758130a660bf024",
+      "model_sha256": "60334755ea67fd8a2dbbf283a297bd00dd9437cf2bde5ef520ccbb03649b97bb",
+      "ranges": {
+        "day": 32,
+        "lower": 32,
+        "upper": 32,
+        "fire": 32
+      },
+      "irradiance": {
+        "day": [
+          0.015506037510931492,
+          0.011540771462023258,
+          0.008070926181972027
+        ],
+        "lower": [
+          1.0807076692581177,
+          0.9595004916191101,
+          0.7568148970603943
+        ],
+        "upper": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fire": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "samples_by_group": {
+        "day": 64,
+        "lower": 64,
+        "upper": 64,
+        "fire": 64
+      },
+      "day_lamps": {
+        "lower": 0.7,
+        "upper": 0.7
+      },
+      "doorway": {
+        "room": "T-Master-bed",
+        "rect": [
+          0.670898,
+          0.675781,
+          0.688377,
+          0.798828
+        ],
+        "across": [
+          73.6806,
+          0.0,
+          -49.72
+        ],
+        "from": [
+          0.5756,
+          1.0073
+        ]
+      },
+      "zero_groups": [
+        "upper",
+        "fire"
+      ]
+    },
+    {
+      "id": "T-Bed-2",
+      "floor": "T",
+      "room": "Bed 2",
+      "rect": [
+        0.2,
+        6.72,
+        6.2,
+        10.45
+      ],
+      "cutouts": [
+        [
+          4.32,
+          8.38,
+          6.2,
+          10.45
+        ]
+      ],
+      "elevation": 0,
+      "indian": true,
+      "model": "./indian-pack/rooms/T-Bed-2-shell.glb",
+      "furniture_model": "./indian-pack/rooms/T-Bed-2-indian.glb",
+      "resolution": 1024,
+      "encoding": "RGBM",
+      "uv_hash": "26ec7710016724d307e4106120950f858cee0c8fb1a507eb2042dc787f57bdc1",
+      "model_sha256": "4f56030aab2c8ab5ff54872652fb4e06ea9e23452d9038eafb9b7ae18aa7ce4e",
+      "ranges": {
+        "day": 32,
+        "lower": 32,
+        "upper": 32,
+        "fire": 32
+      },
+      "irradiance": {
+        "day": [
+          0.11518813669681549,
+          0.09716585278511047,
+          0.08714824169874191
+        ],
+        "lower": [
+          1.8463753461837769,
+          1.602166771888733,
+          1.265749454498291
+        ],
+        "upper": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fire": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "samples_by_group": {
+        "day": 64,
+        "lower": 64,
+        "upper": 64,
+        "fire": 64
+      },
+      "day_lamps": {
+        "lower": 0.55,
+        "upper": 0.55
+      },
+      "doorway": {
+        "room": "T-Bedroom-lobby",
+        "rect": [
+          0.396702,
+          0.904297,
+          0.406477,
+          0.973633
+        ],
+        "across": [
+          -127.8548,
+          -0.0,
+          51.7203
+        ],
+        "from": [
+          0.5909,
+          1.0903
+        ]
+      },
+      "zero_groups": [
+        "upper",
+        "fire"
+      ]
+    },
+    {
+      "id": "T-Bath-2",
+      "floor": "T",
+      "room": "Bath 2",
+      "rect": [
+        4.44,
+        8.5,
+        6.2,
+        10.45
+      ],
+      "cutouts": [],
+      "elevation": 0,
+      "indian": true,
+      "model": "./indian-pack/rooms/T-Bath-2-shell.glb",
+      "furniture_model": "./indian-pack/rooms/T-Bath-2-indian.glb",
+      "resolution": 512,
+      "encoding": "RGBM",
+      "uv_hash": "8ca38fcf92005ab718efadc1271c4be049204197cef5eb996cb6df60796f430e",
+      "model_sha256": "48a8b3edc716295e4bc949ff439b33d8fcee4e0be113d0fb8087bdf154fae450",
+      "ranges": {
+        "day": 32,
+        "lower": 32,
+        "upper": 32,
+        "fire": 32
+      },
+      "irradiance": {
+        "day": [
+          0.02907244674861431,
+          0.022131063044071198,
+          0.021317364647984505
+        ],
+        "lower": [
+          1.2077866792678833,
+          1.0679702758789062,
+          0.8426923751831055
+        ],
+        "upper": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fire": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "samples_by_group": {
+        "day": 64,
+        "lower": 64,
+        "upper": 64,
+        "fire": 64
+      },
+      "day_lamps": {
+        "lower": 0.3,
+        "upper": 0.3
+      },
+      "doorway": {
+        "room": "T-Bed-2",
+        "rect": [
+          0.283203,
+          0.489901,
+          0.412109,
+          0.509689
+        ],
+        "across": [
+          -0.0,
+          62.9621,
+          -31.0911
+        ],
+        "from": [
+          0.5744,
+          1.0663
+        ]
+      },
+      "zero_groups": [
+        "upper",
+        "fire"
+      ]
+    },
+    {
+      "id": "T-Bed-3",
+      "floor": "T",
+      "room": "Bed 3",
+      "rect": [
+        12.65,
+        6.72,
+        16.55,
+        10.45
+      ],
+      "cutouts": [],
+      "elevation": 0,
+      "indian": true,
+      "model": "./indian-pack/rooms/T-Bed-3-shell.glb",
+      "furniture_model": "./indian-pack/rooms/T-Bed-3-indian.glb",
+      "resolution": 1024,
+      "encoding": "RGBM",
+      "uv_hash": "54b417f5ec8599056385c3fa15cab3b078d37fe55d7f846711d26a8a249b2932",
+      "model_sha256": "0736f58053098a2c58e78e0bf05368f8bcb64d28b2f52fab362ad8bf827d0c48",
+      "ranges": {
+        "day": 32,
+        "lower": 32,
+        "upper": 32,
+        "fire": 32
+      },
+      "irradiance": {
+        "day": [
+          0.0516582652926445,
+          0.04772256314754486,
+          0.046074625104665756
+        ],
+        "lower": [
+          1.7793760299682617,
+          1.5487277507781982,
+          1.2186253070831299
+        ],
+        "upper": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fire": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "samples_by_group": {
+        "day": 64,
+        "lower": 64,
+        "upper": 64,
+        "fire": 64
+      },
+      "day_lamps": {
+        "lower": 0,
+        "upper": 0
+      },
+      "doorway": {
+        "room": "T-Hall",
+        "rect": [
+          0.003418,
+          0.895508,
+          0.014807,
+          0.978516
+        ],
+        "across": [
+          105.9803,
+          0.0,
+          -0.5692
+        ],
+        "from": [
+          0.414,
+          1.035
+        ]
+      },
+      "zero_groups": [
+        "upper",
+        "fire"
+      ]
+    },
+    {
+      "id": "T-Common-bath",
+      "floor": "T",
+      "room": "Common bath",
+      "rect": [
+        10.77,
+        8.1,
+        12.53,
+        10.45
+      ],
+      "cutouts": [],
+      "elevation": 0,
+      "indian": true,
+      "model": "./indian-pack/rooms/T-Common-bath-shell.glb",
+      "furniture_model": "./indian-pack/rooms/T-Common-bath-indian.glb",
+      "resolution": 512,
+      "encoding": "RGBM",
+      "uv_hash": "4c454ac9989ea28f4083556b77e1ab670c5051e8eb36827b6fb6a441170bdec9",
+      "model_sha256": "46e128315c9b67990c6b25c2e0e731e1aceaba811270aa75967f5edae62f3bf7",
+      "ranges": {
+        "day": 32,
+        "lower": 32,
+        "upper": 32,
+        "fire": 32
+      },
+      "irradiance": {
+        "day": [
+          0.02086607925593853,
+          0.01835772581398487,
+          0.018299907445907593
+        ],
+        "lower": [
+          1.0988454818725586,
+          0.9723514914512634,
+          0.7675891518592834
+        ],
+        "upper": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fire": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "samples_by_group": {
+        "day": 64,
+        "lower": 64,
+        "upper": 64,
+        "fire": 64
+      },
+      "day_lamps": {
+        "lower": 0.3,
+        "upper": 0.3
+      },
+      "doorway": {
+        "room": "T-Hall",
+        "rect": [
+          0.75,
+          0.974501,
+          0.869141,
+          0.993164
+        ],
+        "across": [
+          -0.0,
+          -67.7664,
+          67.0384
+        ],
+        "from": [
+          0.6618,
+          1.0589
+        ]
+      },
+      "zero_groups": [
+        "upper",
+        "fire"
+      ]
+    },
+    {
+      "id": "T-Hall",
+      "floor": "T",
+      "room": "Hall",
+      "rect": [
+        10.77,
+        6.6,
+        12.53,
+        7.98
+      ],
+      "cutouts": [],
+      "elevation": 0,
+      "indian": true,
+      "model": "./indian-pack/rooms/T-Hall-shell.glb",
+      "furniture_model": "./indian-pack/rooms/T-Hall-indian.glb",
+      "resolution": 1024,
+      "encoding": "RGBM",
+      "uv_hash": "770f284bc2bfd8628a98aa4e3623afbde3107777236a2a79ea8dbde9439c87a2",
+      "model_sha256": "8cd7ac651f1dcc690e2b767133e2ac44f394e835809b21772f15ae3ca87bc87a",
+      "ranges": {
+        "day": 32,
+        "lower": 32,
+        "upper": 32,
+        "fire": 32
+      },
+      "irradiance": {
+        "day": [
+          0.01878872700035572,
+          0.012337779626250267,
+          0.007723612245172262
+        ],
+        "lower": [
+          1.2902668714523315,
+          1.1013323068618774,
+          0.8488894701004028
+        ],
+        "upper": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fire": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "samples_by_group": {
+        "day": 64,
+        "lower": 64,
+        "upper": 64,
+        "fire": 64
+      },
+      "day_lamps": {
+        "lower": 0.396,
+        "upper": 0.396
+      },
+      "zero_groups": [
+        "upper",
+        "fire"
+      ]
+    },
+    {
+      "id": "T-Living",
+      "floor": "T",
+      "room": "Living",
+      "rect": [
+        5.12,
+        3.43,
+        12.53,
+        6.6
+      ],
+      "cutouts": [
+        [
+          5.12,
+          4.65,
+          6.32,
+          6.6
+        ]
+      ],
+      "elevation": 0,
+      "indian": true,
+      "model": "./indian-pack/rooms/T-Living-shell.glb",
+      "furniture_model": "./indian-pack/rooms/T-Living-indian.glb",
+      "resolution": 2048,
+      "encoding": "RGBM",
+      "uv_hash": "31430f13772e32c0d0adaab0bd2f4f2535ba05a9b308bde501b05e183e29af3a",
+      "model_sha256": "97a285ebe9ce32e8970110852be545ad0bbbe3292b83656682f4c7b1a19ea76c",
+      "ranges": {
+        "day": 32,
+        "lower": 32,
+        "upper": 32,
+        "fire": 32
+      },
+      "irradiance": {
+        "day": [
+          0.04637700319290161,
+          0.03509251028299332,
+          0.02538512647151947
+        ],
+        "lower": [
+          1.000971794128418,
+          0.850092351436615,
+          0.6472094655036926
+        ],
+        "upper": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fire": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "samples_by_group": {
+        "day": 64,
+        "lower": 64,
+        "upper": 64,
+        "fire": 64
+      },
+      "day_lamps": {
+        "lower": 0.396,
+        "upper": 0.396
+      },
+      "zero_groups": [
+        "upper",
+        "fire"
+      ]
+    },
+    {
+      "id": "T-Dining",
+      "floor": "T",
+      "room": "Dining",
+      "rect": [
+        5.12,
+        0.2,
+        10.65,
+        3.43
+      ],
+      "cutouts": [],
+      "elevation": 0,
+      "indian": true,
+      "model": "./indian-pack/rooms/T-Dining-shell.glb",
+      "furniture_model": "./indian-pack/rooms/T-Dining-indian.glb",
+      "resolution": 2048,
+      "encoding": "RGBM",
+      "uv_hash": "107e0746ccad207d5da71f332013aae7413dbf6e34511b61ecc394476a36c4fb",
+      "model_sha256": "374a415961c2d5ba6ab8eeb4367dd2e4d27822d19da953537a27c10ab23598a9",
+      "ranges": {
+        "day": 32,
+        "lower": 32,
+        "upper": 32,
+        "fire": 32
+      },
+      "irradiance": {
+        "day": [
+          0.1461603045463562,
+          0.13095638155937195,
+          0.11449144035577774
+        ],
+        "lower": [
+          1.0597304105758667,
+          0.9193844199180603,
+          0.7103610634803772
+        ],
+        "upper": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fire": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "samples_by_group": {
+        "day": 64,
+        "lower": 64,
+        "upper": 64,
+        "fire": 64
+      },
+      "day_lamps": {
+        "lower": 0.396,
+        "upper": 0.396
+      },
+      "zero_groups": [
+        "upper",
+        "fire"
+      ]
+    },
+    {
+      "id": "T-Kitchen",
+      "floor": "T",
+      "room": "Kitchen",
+      "rect": [
+        10.65,
+        0.2,
+        14.95,
+        3.43
+      ],
+      "cutouts": [],
+      "elevation": 0,
+      "indian": true,
+      "model": "./indian-pack/rooms/T-Kitchen-shell.glb",
+      "furniture_model": "./indian-pack/rooms/T-Kitchen-indian.glb",
+      "resolution": 1024,
+      "encoding": "RGBM",
+      "uv_hash": "1d3501a8c709c60000874d77cca5e081cad6027f7c7df8ed78ae342f64d244bc",
+      "model_sha256": "764140f2da51acbaa6a89f659ba64988ea0cd7ab5e44b29c7b5979811654fd42",
+      "ranges": {
+        "day": 32,
+        "lower": 32,
+        "upper": 32,
+        "fire": 32
+      },
+      "irradiance": {
+        "day": [
+          0.1604539155960083,
+          0.14617665112018585,
+          0.13046643137931824
+        ],
+        "lower": [
+          1.3902360200881958,
+          1.2249120473861694,
+          0.9633063673973083
+        ],
+        "upper": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fire": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "samples_by_group": {
+        "day": 64,
+        "lower": 64,
+        "upper": 64,
+        "fire": 64
+      },
+      "day_lamps": {
+        "lower": 0.396,
+        "upper": 0.396
+      },
+      "zero_groups": [
+        "upper",
+        "fire"
+      ]
+    },
+    {
+      "id": "T-Bedroom-lobby",
+      "floor": "T",
+      "room": "Bedroom lobby",
+      "rect": [
+        6.32,
+        6.6,
+        7.5,
+        8.1
+      ],
+      "cutouts": [],
+      "elevation": 0,
+      "indian": true,
+      "model": "./indian-pack/rooms/T-Bedroom-lobby-shell.glb",
+      "furniture_model": "./indian-pack/rooms/T-Bedroom-lobby-indian.glb",
+      "resolution": 1024,
+      "encoding": "RGBM",
+      "uv_hash": "d0cc0f32ef8d533e9dc9d1327a0357f3131957ad0934e194e08fbc52e3403ae2",
+      "model_sha256": "034aff18782b8a575d0749ac06afaced9a2368105dffdc0c5afdbbb6dfcb24a7",
+      "ranges": {
+        "day": 32,
+        "lower": 32,
+        "upper": 32,
+        "fire": 32
+      },
+      "irradiance": {
+        "day": [
+          0.024046026170253754,
+          0.01633867248892784,
+          0.010507742874324322
+        ],
+        "lower": [
+          1.4387199878692627,
+          1.2265448570251465,
+          0.946302592754364
+        ],
+        "upper": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fire": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "samples_by_group": {
+        "day": 64,
+        "lower": 64,
+        "upper": 64,
+        "fire": 64
+      },
+      "day_lamps": {
+        "lower": 0.396,
+        "upper": 0.396
+      },
+      "zero_groups": [
+        "upper",
+        "fire"
+      ]
+    },
+    {
+      "id": "T-Bed-4",
+      "floor": "T",
+      "room": "Bed 4",
+      "rect": [
+        6.32,
+        6.72,
+        10.65,
+        10.45
+      ],
+      "cutouts": [
+        [
+          6.32,
+          6.72,
+          7.62,
+          8.22
+        ]
+      ],
+      "elevation": 0,
+      "indian": true,
+      "model": "./indian-pack/rooms/T-Bed-4-shell.glb",
+      "furniture_model": "./indian-pack/rooms/T-Bed-4-indian.glb",
+      "resolution": 1024,
+      "encoding": "RGBM",
+      "uv_hash": "10f89a7a43c428b25798dfdf18ee7718d9426cd9fb8fa497e413154586f338ad",
+      "model_sha256": "5d3facae5a2a2876c4d736274b655aba6db762b3244dc497a0ed320cd6511794",
+      "ranges": {
+        "day": 32,
+        "lower": 32,
+        "upper": 32,
+        "fire": 32
+      },
+      "irradiance": {
+        "day": [
+          0.03766043484210968,
+          0.027352772653102875,
+          0.025421682745218277
+        ],
+        "lower": [
+          1.5481101274490356,
+          1.3385905027389526,
+          1.0548230409622192
+        ],
+        "upper": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fire": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "samples_by_group": {
+        "day": 64,
+        "lower": 64,
+        "upper": 64,
+        "fire": 64
+      },
+      "day_lamps": {
+        "lower": 0.55,
+        "upper": 0.55
+      },
+      "doorway": {
+        "room": "T-Bedroom-lobby",
+        "rect": [
+          0.09327,
+          0.898438,
+          0.10433,
+          0.979492
+        ],
+        "across": [
+          109.8104,
+          -0.0,
+          -10.4565
+        ],
+        "from": [
+          0.5353,
+          1.0715
+        ]
+      },
+      "zero_groups": [
+        "upper",
+        "fire"
+      ]
+    },
+    {
+      "id": "T-shell",
+      "floor": "T",
+      "room": "Boundary and balconies",
+      "rect": [
+        0,
+        0,
+        16.75,
+        10.65
+      ],
+      "elevation": 0,
+      "indian": true,
+      "model": "./indian-pack/rooms/T-shell-shell.glb",
+      "furniture_model": "./indian-pack/rooms/T-shell-indian.glb",
+      "resolution": 1024,
+      "encoding": "RGBM",
+      "uv_hash": "aa11a0ed75426e5f87db595e62975a73c86354ab3cb873227ee1a6f16ff87285",
+      "model_sha256": "d7ccba09a5ecb98f1f853234900eb615bf464013c8c007ffb5799d4dfeb79040",
+      "ranges": {
+        "day": 32,
+        "lower": 32,
+        "upper": 32,
+        "fire": 32
+      },
+      "irradiance": {
+        "day": [
+          0.30290842056274414,
+          0.28465163707733154,
+          0.28193941712379456
+        ],
+        "lower": [
+          0.260203093290329,
+          0.2203880101442337,
+          0.17019985616207123
+        ],
+        "upper": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fire": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "samples_by_group": {
+        "day": 64,
+        "lower": 64,
+        "upper": 64,
+        "fire": 64
+      },
+      "day_lamps": {
+        "lower": 0.396,
+        "upper": 0.396
+      },
+      "zero_groups": [
+        "upper",
+        "fire"
+      ]
+    }
+  ]
+}

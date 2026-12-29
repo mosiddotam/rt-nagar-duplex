@@ -652,8 +652,8 @@ function createDimmer({renderer,packs,roomModels,definition,pass,furnish}){
 // ---------------------------------------------------------------- movie
 
 const MOVIES=[
-  {url:new URL("./big-buck-bunny-720p.mp4",import.meta.url).href,type:'video/mp4; codecs="avc1.64001f, mp4a.40.2"'},
-  {url:new URL("./big-buck-bunny-720p.webm",import.meta.url).href,type:'video/webm; codecs="vp9, opus"'},
+  {url:new URL("../versions/guided/theater/big-buck-bunny-720p.mp4",import.meta.url).href,type:'video/mp4; codecs="avc1.64001f, mp4a.40.2"'},
+  {url:new URL("../versions/guided/theater/big-buck-bunny-720p.webm",import.meta.url).href,type:'video/webm; codecs="vp9, opus"'},
 ];
 const CREDIT="(c) copyright 2008, Blender Foundation / www.bigbuckbunny.org";
 const STALL_LIMIT=25;

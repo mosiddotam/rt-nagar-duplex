@@ -15,7 +15,7 @@ export function createStove({burners:list,doorItems,packs,scene,state,audio}) {
   const burners=list.map(({node,at,radius,pot_top,axis,angle,...rest})=>{
     const fire=createStoveFire({at:V(...at).toArray(),radius,pot_top:V(...pot_top).toArray()});fire.object.visible=false;scene.add(fire.object);
     const burner={...rest,on:false,by:null,changes:0};
-    inner.set(burner,{node,fire,axis:V(...axis),angle,flame:0,steam:0,warm:0,clock:0,loud:0});return burner;
+    inner.set(burner,{node,fire,gap:V(...pot_top),middle:V(at[0],at[1],pot_top[2]-.006),axis:V(...axis),angle,flame:0,steam:0,warm:0,clock:0,loud:0});return burner;
   });
   const burnerOf=item=>item.kind==="burner"?burners.find(burner=>inner.get(burner).node===item.node):undefined;
   const approach=(value,to,step)=>value+clamp(to-value,-step,step);
@@ -27,6 +27,12 @@ export function createStove({burners:list,doorItems,packs,scene,state,audio}) {
     burner.on=Boolean(on);burner.by=by??null;burner.changes++;
     const item=doorItems.find(one=>burnerOf(one)===burner);if(item)item.target=Number(burner.on);
     return true;
+  }
+
+  // With the lid beside the pot the steam rises from its middle, which stands over the flame, and not from the gap.
+  function uncover(id,off){
+    const own=inner.get(burners.find(b=>b.id===id));if(!own)return false;
+    const [,steam]=own.fire.object.children;steam.position.copy(off?own.middle:own.gap);return true;
   }
 
   function moves(item,dt){
@@ -55,7 +61,7 @@ export function createStove({burners:list,doorItems,packs,scene,state,audio}) {
     return worth(pot)>worth(knob)?pot:knob;
   }
 
-  return {burners,set,moves,aim,
+  return {burners,set,uncover,moves,aim,
     use(item){const burner=burnerOf(item);return Boolean(burner)&&set(burner.id,!burner.on,"visitor");},
     get status(){return burners.map(burner=>{const {flame,steam}=inner.get(burner);return {id:burner.id,on:burner.on,by:burner.by,changes:burner.changes,flame,steam};});},
   };

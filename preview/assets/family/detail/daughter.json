@@ -2,8 +2,8 @@
  "person": "daughter",
  "entry": {
   "file": "daughter.glb",
-  "bytes": 1042704,
-  "sha256": "875F35E178CBE060E37BB89EE2CF669E09CE6DA6D3B51A2F7341B692696AF341"
+  "bytes": 1039636,
+  "sha256": "E0BC6D82EC4BAD3C5DC0513E61FF424D761D958E13644481210915A73F10D41F"
  },
  "textures": [
   {
@@ -39,15 +39,15 @@
    "texCoord": 0,
    "uvTransform": null,
    "alphaTest": null,
-   "file": "daughter-head-a38f70cf.webp",
-   "bytes": 475970,
-   "sha256": "A38F70CFF07617E0BEB04EE1814664F4F56232BB5263AFFBFF21850603718E65",
+   "file": "daughter-head-90f95719.webp",
+   "bytes": 464150,
+   "sha256": "90F95719E58CAEE5222A70959A85C4BE956EFD6C65837B402E5C3FE6EC0F315D",
    "width": 2048,
    "height": 2048,
    "alpha": false,
    "entry": {
     "width": 1024,
-    "bytes": 72774
+    "bytes": 70382
    }
   },
   {
@@ -62,15 +62,15 @@
    "uvTransform": null,
    "alphaTest": null,
    "normalScale": 0.800000011920929,
-   "file": "daughter-head-n-3b957227.webp",
-   "bytes": 74786,
-   "sha256": "3B957227C1E07509F61109BB64726A1458EB3BE84E7093FB82F7A0C5297230D8",
+   "file": "daughter-head-n-9dd4dcf4.webp",
+   "bytes": 67116,
+   "sha256": "9DD4DCF4EDE50F7FE0390AB07DC70F0C93DB95936399CFA8BB5038C3F21FEB01",
    "width": 1024,
    "height": 1024,
    "alpha": false,
    "entry": {
     "width": 512,
-    "bytes": 7910
+    "bytes": 7236
    }
   },
   {

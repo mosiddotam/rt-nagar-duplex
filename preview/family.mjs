@@ -4,6 +4,8 @@
 import * as THREE from "three";
 import {armsOf,boneOf,handTurn,placeHand,sampleArm,turnTo} from "./gaze.mjs";
 import {interactionCollision,move,stairHeight} from "./physics.mjs";
+import {createRoutines} from "./routines.mjs";
+import {NEAR as FACES,updateFace} from "./face.mjs";
 
 // "lap": how far above the thighs the wrists rest on these clothes. Files lie in assets/.
 export const PEOPLE=[
@@ -12,6 +14,8 @@ export const PEOPLE=[
   {id:"son",name:"Son",height:1.38,lap:.125,child:true,model:"family/son.glb",motion:"family/son.json"},
   {id:"daughter",name:"Daughter",height:1.22,lap:.145,child:true,model:"family/daughter.glb",motion:"family/daughter.json"},
 ];
+// Lobby, lift and stairs beside the home on floor 4. Who isn't controlled never goes there: nobody would see them.
+const CORE=[12.62,3.5,16.6,6.65],away=point=>point[2]<1.5&&point[0]>CORE[0]&&point[0]<CORE[2]&&point[1]>CORE[1]&&point[1]<CORE[3];
 const WALK_RADIUS=.29,APART=.46,NEAR={standing:1.7,sitting:1.9};
 const FIRE=/bbq|grill|tandoor|stove|hob|cooktop|burner|oven/i,FACING={N:0,E:Math.PI/2,S:Math.PI,W:-Math.PI/2};
 const RAD=Math.PI/180,UP=new THREE.Vector3(0,1,0),clamp=THREE.MathUtils.clamp,smooth=t=>t*t*(3-2*t);
@@ -50,6 +54,7 @@ export function createFamily({state,keys,scene,camera,metadata,indian,doorItems,
     return best;
   }
 
+  const routines=createRoutines({away,bring:(person,seat)=>settleOn(person,seat),state,scene,metadata,indian,doorItems,doorsBlock,surface,people,current:()=>current,keepSeats});
   // ---- Who sits where ----------------------------------------------------------------------------------------------
   // The seats nobody else may use, and the recliners that keep their position. Call after any of the others changes.
   function keepSeats(){
@@ -58,6 +63,7 @@ export function createFamily({state,keys,scene,camera,metadata,indian,doorItems,
       const seat=own(person).sitting;if(!seat)continue;
       indian.taken.add(seat.id);if(seat.recliner)indian.recliners.kept.add(seat.recliner);
     }
+    for(const [person,id] of routines.booked)if(person!==current)indian.taken.add(id);
   }
   const television=()=>doorItems.find(item=>item.kind==="tv"&&item.floor==="F4");
   // Where a seat is while somebody sits on it: a chair at a table has been moved in again.
@@ -109,7 +115,7 @@ export function createFamily({state,keys,scene,camera,metadata,indian,doorItems,
     const seats=startSeats();
     for(const person of people){
       if(away&&person===current)continue;
-      const seat=seats.get(person.id);if(seat){settleOn(person,seat);continue;}
+      const seat=seats.get(person.id);if(seat){settleOn(person,seat);routines.home(person,seat);continue;}
       if(person===current)continue;
       const home=away?[9.7,5.35,0]:[...state.position],spot=[.8,1.1,1.4].flatMap(far=>[...Array(8).keys()].map(i=>[home[0]+far*Math.sin(i*.785),home[1]+far*Math.cos(i*.785),home[2]]))
         .find(point=>free(point)&&others().every(other=>gap(own(other).position,point)>.6));
@@ -139,12 +145,24 @@ export function createFamily({state,keys,scene,camera,metadata,indian,doorItems,
   const openness=point=>[...Array(8).keys()].filter(i=>free([point[0]+.42*Math.sin(i*.785),point[1]+.42*Math.cos(i*.785),point[2]])).length;
   const narrow=point=>point[2]>.01&&point[2]<2.99||[0,1,2,3].some(i=>[-1,1].every(side=>
     !free([point[0]+side*.35*Math.sin(i*.785),point[1]+side*.35*Math.cos(i*.785),point[2]])));
+  // Whether a place lies anywhere in the way of a door: the whole swing in steps of at most 6 degrees, or the whole slide.
+  const roomDoor=item=>(item.kind==="door"&&!item.subtype||item.kind==="slider")&&item.solid!==false;
+  function inSwing(point,radius=.33){
+    return doorItems.some(item=>{
+      if(!roomDoor(item))return false;
+      const n=Math.max(8,Math.ceil(Math.abs(item.angle||0)/.1));
+      for(let i=0;i<=n;i++)if(interactionCollision(point,item,i/n,radius))return true;
+      return false;
+    });
+  }
   // The way to the nearest roomy place out of his way: "from" is where he is, "heading" where he wants to go, "avoid" a
   // door that needs the place.
-  function wayAside(person,{from,heading=null,avoid=null}){
-    const STEP=.16,start=own(person).position,cells=new Map(),queue=[];
+  // STEP: the grid. PASS: how close the way may lead past him.
+  function wayAside(person,{from,heading=null,avoid=null},STEP=.16,PASS=.5){
+    const start=own(person).position,cells=new Map(),queue=[];
     const reach=(i,j,z,far,before)=>{const cell={point:[start[0]+i*STEP,start[1]+j*STEP,z],i,j,far,before};cells.set(i+","+j,cell);queue.push(cell);};
-    const clear=point=>free(point)&&others().every(other=>other===person||gap(own(other).position,point)>.55);
+    const clear=point=>free(point)&&!away(point)&&others().every(other=>other===person||gap(own(other).position,point)>.55);
+    const past=(point,before)=>gap(point,from)>PASS-1e-6||gap(point,from)>gap(before,from);
     const beside=point=>{
       if(!heading)return Infinity;
       const x=point[0]-from[0],y=point[1]-from[1];
@@ -154,21 +172,21 @@ export function createFamily({state,keys,scene,camera,metadata,indian,doorItems,
     const limit=start[2]>.01&&start[2]<2.99?8:3.6;let best=null,most=-Infinity;reach(0,0,start[2],0,null);
     for(let n=0;n<queue.length;n++){
       const cell=queue[n],{point,i,j,far}=cell;
-      if(far>.2&&8*.3-far>most&&gap(point,from)>.8&&beside(point)>.65&&!(point[2]>.01&&point[2]<2.99)&&!(avoid&&(interactionCollision(point,avoid,1,WALK_RADIUS)||interactionCollision(point,avoid,0,WALK_RADIUS)))){
+      if(far>.2&&8*.3-far>most&&gap(point,from)>.8&&beside(point)>.65&&!(point[2]>.01&&point[2]<2.99)&&!(avoid&&(interactionCollision(point,avoid,1,WALK_RADIUS)||interactionCollision(point,avoid,0,WALK_RADIUS)))&&openness(point)*.3-far>most&&!inSwing(point)){
         const worth=openness(point)*.3-far;if(worth>most){most=worth;best=cell;}
       }
       if(far>limit)continue;
       for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1]]){
         if(cells.has((i+di)+","+(j+dj)))continue;
         const x=start[0]+(i+di)*STEP,y=start[1]+(j+dj)*STEP,z=stairHeight(x,y,point[2]);
-        if(Math.abs(z-point[2])<=.24&&clear([x,y,z])&&(gap([x,y],from)>.5||gap([x,y],from)>gap(point,from)))reach(i+di,j+dj,z,far+STEP,cell);
+        if(Math.abs(z-point[2])<=.24&&clear([x,y,z])&&past([x,y],point))reach(i+di,j+dj,z,far+STEP,cell);
       }
     }
     if(!best)return null;
     const cellsBack=[];for(let cell=best;cell?.before;cell=cell.before)cellsBack.unshift(cell.point);
     // Straight lines instead of steps, where they are free.
     const path=[];let at=start,i=0;
-    const straight=(a,b)=>{const n=Math.ceil(gap(a,b)/.08);for(let k=1;k<=n;k++){const t=k/n;if(!clear([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]]))return false;}return Math.abs(a[2]-b[2])<.01;};
+    const straight=(a,b)=>{const n=Math.ceil(gap(a,b)/.08);let last=a;for(let k=1;k<=n;k++){const t=k/n,point=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]];if(!clear(point)||!past(point,last))return false;last=point;}return Math.abs(a[2]-b[2])<.01;};
     while(i<cellsBack.length){
       let last=i;for(let k=cellsBack.length-1;k>i;k--)if(straight(at,cellsBack[k])){last=k;break;}
       path.push(cellsBack[last]);at=cellsBack[last];i=last+1;
@@ -179,18 +197,21 @@ export function createFamily({state,keys,scene,camera,metadata,indian,doorItems,
   // ever locked in.
   function askAside(person,why){
     if(person.path||person.passable>0||own(person).sitting)return;
-    person.path=wayAside(person,why);person.stuck=0;if(!person.path)person.passable=2.5;
+    // Where he leaves little room, on a finer grid and closer past him.
+    person.path=wayAside(person,why)||wayAside(person,why,.08,.38);person.stuck=0;if(person.path&&routines.busy(person))routines.pause(person);if(!person.path&&!why.firm)person.passable=2.5;
   }
   const clearSpot=point=>{for(const person of standing())if(level(own(person).position,point)&&gap(own(person).position,point)<.75)askAside(person,{from:point});};
   // Whether a door, drawer or chair has to wait for somebody anywhere on the rest of its way.
   function holds(item){
     const way=[1,2,3,4,5,6,7,8].map(i=>item.progress+(item.target-item.progress)*i/8);
+    // A door that shuts waits also for somebody who has no way out yet: otherwise it would go through them.
+    const shutting=roomDoor(item)&&item.target<item.progress;
     const person=standing().find(person=>{
       const at=own(person).position;
-      return !(person.passable>0)&&!interactionCollision(at,item,item.progress,.2)&&way.some(part=>interactionCollision(at,item,part,.24));
+      return (shutting||!(person.passable>0))&&!interactionCollision(at,item,item.progress,.2)&&way.some(part=>interactionCollision(at,item,part,.24));
     });
     if(!person)return false;
-    askAside(person,{from:state.position,avoid:item});return Boolean(person.path);
+    askAside(person,{from:state.position,avoid:item});return shutting||Boolean(person.path);
   }
   function wayWanted(){
     const seat=state.seatApproach?.stage==="walk"&&state.seatApproach.seat;
@@ -224,6 +245,33 @@ export function createFamily({state,keys,scene,camera,metadata,indian,doorItems,
     const screen=television();
     return screen?.target>.5&&own(person).position[2]<1&&gap(own(person).position,screen.pivot)<6?new THREE.Vector3(screen.pivot[0],screen.pivot[2],-screen.pivot[1]):null;
   }
+  // Somebody who was away and comes in: a look and a small nod.
+  const greeting=person=>person.greet!=null&&person.greet<2.6?world(current.head):null;
+  function notice(person,dt){
+    const at=own(person).position,far=gap(at,state.position);
+    if(person.greet!=null&&(person.greet+=dt)>2.6)person.greet=null;
+    if(!level(at,state.position)||far>5.5){person.away=(person.away||0)+dt;return;}
+    if(far<3.6&&person.away>20&&open(world(person.head),world(current.head))){person.away=0;person.greet=0;}
+    else if(far<3.6&&!(person.away>20))person.away=0;
+  }
+  // The head towards a point, for those who stand, and the nod.
+  function turnHead(person,dt){
+    const eyes=greeting(person)||routines.eyes(person),face=person.face??=new THREE.Vector2(),wish=new THREE.Vector2();
+    if(eyes&&!own(person).sitting){
+      const to=eyes.clone().sub(world(person.head)).applyQuaternion(turned(state.avatar).invert());
+      wish.set(clamp(-Math.atan2(to.y,Math.hypot(to.x,to.z)),-.5,.62),clamp(Math.atan2(to.x,to.z),-1,1));
+    }
+    face.x=THREE.MathUtils.damp(face.x,wish.x,4.5,dt);face.y=THREE.MathUtils.damp(face.y,wish.y,4.5,dt);
+    const nod=person.greet>.75&&person.greet<1.75?.15*Math.sin((person.greet-.75)*Math.PI)**2:0,x=face.x+nod-(person.tilt||0);
+    if(Math.abs(x)+Math.abs(face.y)<.003)return;
+    const side=new THREE.Vector3(1,0,0).applyQuaternion(turned(state.avatar)),neck=person.neck??=boneOf(person.body.bones,"Neck");
+    // The shoulders hang from the neck bone, so they are put back after it turns, as in gaze.mjs.
+    const held=(person.shoulders??=["LClavicle","RClavicle"].map(name=>boneOf(person.body.bones,name)).map(bone=>({bone,rest:bone.position.clone()}))).map(({bone})=>bone.matrixWorld.clone());
+    for(const [bone,share] of [[neck,.35],[person.head,.65]])
+      turnTo(bone,new THREE.Quaternion().setFromAxisAngle(UP,face.y*share).multiply(new THREE.Quaternion().setFromAxisAngle(side,x*share)).multiply(turned(bone)));
+    const back=neck.matrixWorld.clone().invert(),scale=new THREE.Vector3();
+    person.shoulders.forEach(({bone},i)=>back.clone().multiply(held[i]).decompose(bone.position,bone.quaternion,scale));neck.updateMatrixWorld(true);
+  }
   // After the body is posed: a mouth that speaks, a hand that helps, and a head that looks around while standing.
   function express(person,dt){
     const {avatar,avatarYaw,size}=state,around=turned(avatar),mine=(x,y,z)=>new THREE.Vector3(x,y,z).applyQuaternion(around);
@@ -244,7 +292,7 @@ export function createFamily({state,keys,scene,camera,metadata,indian,doorItems,
         placeHand(arm,{target,turn:from.turn.clone().slerp(handTurn(mine(-out*.3,.28,1),mine(out*.8,-.45+.1*beat,.15)),w),bend:from.bend.clone().lerp(mine(out*.55,-1,-.35),w)});
       }
     }
-    if(!own(person).sitting&&!person.path){
+    if(!own(person).sitting&&!person.path&&!routines.busy(person)){
       const look=person.glance;look.left-=dt;
       if(look.left<=0){
         const at=own(person).position,near=level(at,current.at)&&gap(at,current.at)<3,to=wrap(Math.atan2(current.at[0]-at[0],current.at[1]-at[1])-avatarYaw);
@@ -253,40 +301,57 @@ export function createFamily({state,keys,scene,camera,metadata,indian,doorItems,
       look.at=THREE.MathUtils.damp(look.at,look.goal,2.6,dt);
       if(Math.abs(look.at)>.004)turnTo(person.head,new THREE.Quaternion().setFromAxisAngle(UP,-look.at).multiply(turned(person.head)));
     }else person.glance.at=0;
+    turnHead(person,dt);
   }
   function walk(person,dt){
     const goal=person.path[0],from=state.position,x=goal[0]-from[0],y=goal[1]-from[1],far=Math.hypot(x,y);
     if(far<.04){person.path.shift();if(!person.path.length)person.path=null;return {moving:Boolean(person.path),distance:0,direction:new THREE.Vector3(Math.sin(state.avatarYaw),0,-Math.cos(state.avatarYaw))};}
     const step=Math.min(far,dt*1.05*(.5+.5*state.size));
-    state.position=move(from,[x/far*step,y/far*step],metadata.colliders,doorsBlock,WALK_RADIUS);
+    // Somebody at a counter stands closer to it than one can walk: the first centimetres lead away from there.
+    state.position=free(from)?move(from,[x/far*step,y/far*step],metadata.colliders,doorsBlock,WALK_RADIUS):[from[0]+x/far*step,from[1]+y/far*step,from[2]];
     const distance=gap(from,state.position);
     if(distance<step*.3&&(person.stuck+=dt)>.4){person.path=null;person.passable=2.5;}
     state.yaw=Math.atan2(x,y);
     return {moving:distance>.0001,distance,direction:new THREE.Vector3(state.position[0]-from[0],0,from[1]-state.position[1]).normalize()};
   }
+  // Eyes and lids are only worth the work where they can be seen.
+  const watched=person=>person.head.getWorldPosition(new THREE.Vector3()).distanceTo(camera.position)<FACES;
   const frustum=new THREE.Frustum(),matrix=new THREE.Matrix4(),ball=new THREE.Sphere(new THREE.Vector3(),1.1);
   function update(dt){
     if(!current)return;
-    current.at=state.position;current.body.state.position=state.position;
+    current.at=state.position;for(const key of ["position","avatarYaw","avatar","sitting","seatApproach","avatarTransition"])current.body.state[key]=state[key];
     talk(dt);cartoon.update(dt);
+    // Down in the building nobody sees them: they wait as they are until he is back.
+    const below=state.position[2]<-1.5;for(const person of others())if(below)person.body.state.avatar.visible=false;
+    if(below)return;
+    if(!state.menu)routines.update(dt);
     for(const person of people)shades.update(person,own(person),dt);
+    if(!state.menu&&routines.letting(current))as(current,()=>routines.hands(current,dt));
+    if(!state.menu)as(current,()=>updateFace(current.body,dt,null,state.avatar.visible&&watched(current)));
     const wish=wayWanted();
     frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
     for(const person of others()){
       const {position,sitting}=person.body.state,far=gap(position,state.position);
       person.passable=Math.max(0,person.passable-dt);
       if(!sitting&&wish&&level(position,state.position)&&far<.8&&((position[0]-state.position[0])*wish[0]+(position[1]-state.position[1])*wish[1])/Math.max(far,.01)>.35){
-        if((person.pressed+=dt)>.12)askAside(person,{from:[...state.position],heading:wish});
+        // Who is busy stays for a moment: often he finds his own way round. Nobody is walked through before he has insisted.
+        const busy=routines.busy(person);if((person.pressed+=dt)>(busy?1.1:.12))askAside(person,{from:[...state.position],heading:wish,firm:busy&&person.pressed<3});
       }else person.pressed=0;
+      // Nobody stays standing in the way of a door.
+      if(sitting||person.path||person.passable>0||routines.busy(person))person.inWay=0;
+      else if((person.look=(person.look||0)-dt)<=0){person.look=.5;person.inWay=inSwing(position,.30)?(person.inWay||0)+.5:0;if(person.inWay>1){person.inWay=0;askAside(person,{from:[...state.position]});}}
       // Out of sight they move on four times a second, further away every other frame.
       person.wait+=dt;ball.center.set(position[0],position[2]+.9,-position[1]);
       const seen=frustum.intersectsSphere(ball);
-      if(!person.path&&(seen?far>7&&person.wait<1/40:person.wait<.25))continue;
+      if(!state.menu)notice(person,dt);
+      const busy=person.path||routines.busy(person);
+      if(seen?far>7&&person.wait<1/40:person.wait<(busy?.08:.25))continue;
       const time=Math.min(person.wait,.25),target=lookedAt(person);person.wait=0;
       as(person,()=>{
-        const way=person.path&&!state.menu?walk(person,time):{moving:false,distance:0,direction:new THREE.Vector3(0,0,-1)};
-        animate(way.moving,time,way.distance,way.direction,{target});
-        if(!state.menu)express(person,time);
+        const way=!state.menu&&(person.path?walk(person,time):routines.step(person,time))||{moving:false,distance:0,direction:new THREE.Vector3(0,0,-1)};
+        const looking=greeting(person)||routines.eyes(person)||target;
+        animate(way.moving,time,way.distance,way.direction,{target:looking});
+        if(!state.menu){express(person,time);routines.hands(person,time);updateFace(person.body,time,looking,seen&&watched(person));}
       });
     }
   }
@@ -303,20 +368,21 @@ export function createFamily({state,keys,scene,camera,metadata,indian,doorItems,
   }
   // The app calls this once it wears the new person's body.
   function become(person){
-    const last=current;current=person;current.at=state.position;Object.assign(person,{path:null,passable:0,pressed:0});
+    const last=current;current=person;current.at=state.position;Object.assign(person,{path:null,passable:0,pressed:0,greet:null});
+    routines.end(person);Object.assign(last,{away:0});
     keepSeats();if(speech.who===person)speech.who=null;if(speech.gesture?.who===person)speech.gesture=null;
-    if(!own(last).sitting&&(narrow(own(last).position)||doorItems.some(item=>item.kind==="door"&&(interactionCollision(own(last).position,item,1,.2)||interactionCollision(own(last).position,item,0,.2)))))
+    if(!own(last).sitting&&(narrow(own(last).position)||inSwing(own(last).position)))
       askAside(last,{from:[...state.position]});
   }
   const forbids=entry=>Boolean(current?.child)&&(entry?.type==="fire"||Boolean(entry?.item)&&FIRE.test([entry.item.id,entry.item.node,entry.item.label].join(" ")));
 
   const shades=createSeatShades(surface,sitting=>sitting.recliner?indian.object({node:sitting.recliner.replace("#","/seat#")}):null);
   const cartoon=createCartoon({state,scene,television:()=>metadata.layout.family===false?null:television(),theater,open,notify});
-  return {people,add,start,alone,update,near,become,blocks,holds,clearSpot,forbids,keepSeats,
+  return {people,add,start,alone,update,near,become,blocks,holds,clearSpot,forbids,keepSeats,routines,
     get current(){return current;},
     // For the theater and the room light.
     others:()=>others().map(({body:{state:{avatar,position,sitting}}})=>({avatar,position,sitting})),
-    get status(){return {current:current?.id,talking:speech.who?.id||null,television:cartoon.status,
+    get status(){return {current:current?.id,talking:speech.who?.id||null,television:cartoon.status,routine:routines.status,
       people:people.map(person=>({id:person.id,position:[...own(person).position],yaw:own(person).avatarYaw,sitting:own(person).sitting?.id||null,steps:Boolean(person.path),passable:person.passable>0}))};}};
 }
 

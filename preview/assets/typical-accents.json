@@ -1,0 +1,60 @@
+{
+ "_what": "One home, shown on floors 1, 2 and 3. Set material.color of these materials by name for the floor shown; vertex colours only carry light and dark of the thread. sRGB hex. Everything else stays.",
+ "materials": {
+  "accent_A": [
+   "IND accent A velvet fabric",
+   "IND accent A linen fabric",
+   "IND accent A pile fabric",
+   "IND accent A plaster"
+  ],
+  "accent_B": [
+   "IND accent B velvet fabric",
+   "IND accent B linen fabric",
+   "IND accent B pile fabric",
+   "IND accent B plaster"
+  ],
+  "kitchen": [
+   "IND emerald lacquer wood"
+  ],
+  "rug_texture": [
+   "IND rug star fabric"
+  ]
+ },
+ "floors": {
+  "1": {
+   "z": -9.0,
+   "accent_A": "#17604b",
+   "accent_B": "#6f7f6a",
+   "kitchen": "#123f34",
+   "rug_texture": "rug_star_col.jpg"
+  },
+  "2": {
+   "z": -6.0,
+   "accent_A": "#24406f",
+   "accent_B": "#4d6378",
+   "kitchen": "#1b2f4f",
+   "rug_texture": "rug_star_f2_col.jpg"
+  },
+  "3": {
+   "z": -3.0,
+   "accent_A": "#b79a6a",
+   "accent_B": "#6e5540",
+   "kitchen": "#9a8462",
+   "rug_texture": "rug_star_f3_col.jpg"
+  }
+ },
+ "rooms": {
+  "accent_A": [
+   "living room and sofa",
+   "dining side",
+   "kitchen",
+   "master bedroom",
+   "bedroom 3",
+   "west balcony"
+  ],
+  "accent_B": [
+   "bedroom 2",
+   "bedroom 4"
+  ]
+ }
+}

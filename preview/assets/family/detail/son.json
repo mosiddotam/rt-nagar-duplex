@@ -2,8 +2,8 @@
  "person": "son",
  "entry": {
   "file": "son.glb",
-  "bytes": 930692,
-  "sha256": "3984AE36C26F854D5AE6A411FB401AA700E34549A8FE45C347BAE71676306D02"
+  "bytes": 930512,
+  "sha256": "B59396449647AF853DA5C60A279029A98DBEF4AC839654B431C0E0FFCE72EDD8"
  },
  "textures": [
   {
@@ -39,15 +39,15 @@
    "texCoord": 0,
    "uvTransform": null,
    "alphaTest": null,
-   "file": "son-head-0158ce0e.webp",
-   "bytes": 266574,
-   "sha256": "0158CE0E0F8763C3404B4E78B598549EB63B19BF18A528DDBD78806EE0F83CE8",
+   "file": "son-head-541d5356.webp",
+   "bytes": 265268,
+   "sha256": "541D5356261460354624024FFCA1CAEA9273A62F674A4896E9A6CC2098744AAB",
    "width": 2048,
    "height": 2048,
    "alpha": false,
    "entry": {
     "width": 1024,
-    "bytes": 50252
+    "bytes": 49916
    }
   },
   {

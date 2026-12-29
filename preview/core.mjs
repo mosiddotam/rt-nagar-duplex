@@ -361,7 +361,7 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
       if(!here)for(const [at,bonus] of [[[13.862,5.02,base+1.06],.05],[[13.29,5.02,base+1.25],0]])
         add(at,waiting?{prompt:"The lift is on its way",act(){}}:{prompt:"E  Call the lift",act:()=>call(level)},1.7,bonus,NORTH);
       if(base===BOTTOM)addSwing(swings.exit);
-      else if(!item){const text=base===0?"Your home is still being prepared":typicalHomes||onApproach?"This home is still loading":"This home is not open yet";add([12.62,4.35,base+1.25],{prompt:text,act:()=>notify(text+".")},1.5,0,WEST);}
+      else if(!item){const text=base===0?"Your home is still being prepared":typicalHomes||onApproach?"This home is still loading":"This home is still loading";add([12.62,4.35,base+1.25],{prompt:text,act:()=>notify(text+".")},1.5,0,WEST);}
       // Open, the door stands inside the home: he can close it by looking at it or through the doorway.
       else for(const at of open(base)?[[12.6,4.35,base+1.2],[12.05,4.85,base+1.2]]:[[12.6,4.35,base+1.2]])add(at,{type:"door",item},1.9,0,WEST);
     }
@@ -369,7 +369,7 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
   }
 
   // ---- The model -------------------------------------------------------------------------------------------------------
-  const materialRoom=name=>/^core_stair/.test(name)?"core-stair":/^ground_(watch|bike)/.test(name)?"core-rooms":null;
+  const materialRoom=name=>/^core_stair/.test(name)?"core-stair":/^ground_bike/.test(name)?"core-rooms":/^ground_watch/.test(name)?"core-watch":null;
   async function load(){
     return loading??=build().catch(error=>{loading=null;throw error;});
   }
@@ -397,7 +397,7 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
         if(material.name==="IND plaster"&&key!=="core-ground"&&material.map){
           material.map=material.roughnessMap=material.metalnessMap=material.aoMap=null;material.color.multiplyScalar(.923);material.roughness=.46;material.metalness=0;
         }
-        if((key==="core-ground"||key==="core-rooms")&&!/glow|backlight|street wall|sky/i.test(material.name))sunny(material);
+        if(/^core-(ground|rooms|watch)$/.test(key)&&!/glow|backlight|street wall|sky/i.test(material.name))sunny(material);
         if(!material.userData.coreGlow&&/glow|backlight|street wall/i.test(material.name)){material.userData.coreGlow=material.emissiveIntensity||1;glows.push(material);if(key==="core-ground"&&/lamp shade glow/i.test(material.name))parkingGlow.add(material);}
         return material;
       };
@@ -468,7 +468,7 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
       // They are shown only once the graphics card has their shaders, for the picture and for reflections. Otherwise the first picture with them waits for it.
       const before=placed.length,due=stale;place_(loaded);const fresh=placed.slice(before);for(const q of fresh){q.wait=true;q.object.visible=false;}
       shownPreset=null;lights();stale=due;
-      const target=environments.get("core-ground");if(target)for(const [key,m] of indianMaterials.materials)if(/^core-(ground|rooms)\|/.test(key)){m.envMap=target.texture;m.needsUpdate=true;}
+      const target=environments.get("core-ground");if(target)for(const [key,m] of indianMaterials.materials)if(/^core-(ground|rooms|watch)\|/.test(key)){m.envMap=target.texture;m.needsUpdate=true;}
       await compiled(fresh.map(q=>q.object));
       for(const q of fresh)q.wait=false;
       if(!stale.includes("core-ground"))stale.push("core-ground");
@@ -527,7 +527,8 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
 
   // Takes the old, closed core out of the home: its lift and stair doors, and whatever a floor 4 room draws in here. Some of
   // it belongs to neighbouring rooms, and rooms can arrive after the core, so each mesh is looked at once, when it is there.
-  const looked=new WeakSet(),point=new THREE.Vector3(),around=new THREE.Box3();
+  // The home's floor in its front doorway was baked behind a shut door and is black. It goes too: the lobby's lit sill lies just below.
+  const SILL=[12.528,3.84,12.652,4.86],looked=new WeakSet(),point=new THREE.Vector3(),around=new THREE.Box3();
   const HOME_Z={F4:0,F3:-3,F2:-6,F1:-9};
   function clearHome(){
     for(const item of [...doorItems])if(item.floor in HOME_Z&&within((item.rect[0]+item.rect[2])/2,(item.rect[1]+item.rect[3])/2,[12.7,3.6,16.5,6.55])){
@@ -537,19 +538,21 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
     for(const [id,{definition,model}] of roomModels)if(model&&definition.floor in HOME_Z){
       // The moulding of the front door stands on the lobby's wall. It belongs to the living room and stays.
       const west=/-shell$/.test(id)?BOX[0]-.006:BOX[0]+.12,e=.006,z=HOME_Z[definition.floor];
-      const inBox=p=>p.x>west&&p.x<BOX[2]+e&&-p.z>BOX[1]-e&&-p.z<BOX[3]+e&&p.y>z-(z?.02:.35)&&p.y<z+(z?2.8:2.95);
+      const inBox=p=>p.x>west&&p.x<BOX[2]+e&&-p.z>BOX[1]-e&&-p.z<BOX[3]+e&&p.y>z-(z?.05:.35)&&p.y<z+(z?2.8:2.95);
+      const inSill=p=>Math.abs(p.y-z)<.003&&within(p.x,-p.z,SILL);
       model.traverse(object=>{
         if(!object.isMesh||object.isInstancedMesh||object.isSkinnedMesh||object.isReflector||!object.geometry||looked.has(object))return;
         looked.add(object);object.updateWorldMatrix(true,false);
         const {geometry}=object;if(!geometry.boundingBox)geometry.computeBoundingBox();
         around.copy(geometry.boundingBox).applyMatrix4(object.matrixWorld);
-        if(around.max.x<west||around.min.x>BOX[2]||-around.min.z<BOX[1]||-around.max.z>BOX[3])return;
-        const {position}=geometry.attributes,index=geometry.index,count=index?index.count:position.count,hit=new Uint8Array(position.count);
+        const {position}=geometry.attributes,sill=position.count<4000&&!/-shell$/.test(id)&&around.min.x<SILL[2]&&around.max.x>12.58&&around.min.y<z+.003;
+        if(!sill&&(around.max.x<west||around.min.x>BOX[2])||-around.min.z<BOX[1]||-around.max.z>BOX[3])return;
+        const index=geometry.index,count=index?index.count:position.count,hit=new Uint8Array(position.count);
         let any=false;
-        for(let i=0;i<position.count;i++)if(inBox(point.fromBufferAttribute(position,i).applyMatrix4(object.matrixWorld))){hit[i]=1;any=true;}
+        for(let i=0;i<position.count;i++){point.fromBufferAttribute(position,i).applyMatrix4(object.matrixWorld);hit[i]=inBox(point)?1:sill&&inSill(point)?2:0;any||=hit[i]>0;}
         if(!any)return;
         const at=i=>index?index.getX(i):i,groups=geometry.groups.length?geometry.groups:[{start:0,count,materialIndex:0}],kept=[],sizes=[];
-        for(const g of groups){const start=kept.length;for(let i=g.start;i<Math.min(g.start+g.count,count);i+=3)if(!(hit[at(i)]&&hit[at(i+1)]&&hit[at(i+2)]))kept.push(at(i),at(i+1),at(i+2));sizes.push([start,kept.length-start,g.materialIndex]);}
+        for(const g of groups){const start=kept.length;for(let i=g.start;i<Math.min(g.start+g.count,count);i+=3)if(!(hit[at(i)]&hit[at(i+1)]&hit[at(i+2)]))kept.push(at(i),at(i+1),at(i+2));sizes.push([start,kept.length-start,g.materialIndex]);}
         if(kept.length===count)return;
         geometry.setIndex(kept);if(geometry.groups.length){geometry.clearGroups();for(const q of sizes)geometry.addGroup(...q);}
         geometry.boundsTree=undefined;
@@ -720,8 +723,8 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
     evening:{sky:[.52,.62,.95,.13],lobby:.68,car:.70,parking:.95,glow:.9,street:1.1},
     night:{sky:[.36,.5,.95,.035],lobby:.36,car:.46,parking:.62,glow:.6,street:.8}};
   // By day the parking lives from the light through the gate; its lamps only help a little.
-  const PARKING_DAY=[6,.17,.3],SUN_LIMIT=2.6,ROOMS_DAY=[1.9,.8];      // daylight, lamps, glow of the light lines; the limit keeps the floor's texture where the sun lies on it; the two small rooms have their lamps on
-  let parkWeights=null,smallWeights=null;
+  const PARKING_DAY=[6,.17,.3],SUN_LIMIT=2.6,ROOMS_DAY=[1.9,.8],WATCH_DAY=2;      // daylight, lamps, glow of the light lines; the limit keeps the floor's texture where the sun lies on it; the two small rooms have their lamps on. By day the picture is exposed for the sun outside, so the watchman's lamps count more: his face stays easy to see, and the windows are still the brightest
+  let parkWeights=null,smallWeights=null,watchWeights=null;
   let shownPreset=null;
   function lights(){
     if(!ready||shownPreset===state.preset)return;
@@ -730,7 +733,8 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
     weights=[new THREE.Color(r*k,g*k,b*k),white(l.lobby),white(l.car),white(l.parking)];
     const wide=weights.map(q=>q.clone());if(state.preset==="day"){wide[0].multiplyScalar(PARKING_DAY[0]);wide[3]=white(PARKING_DAY[1]);}
     const small=weights.map(q=>q.clone());if(state.preset==="day"){small[0].multiplyScalar(ROOMS_DAY[0]);small[3]=white(ROOMS_DAY[1]);}parkWeights=wide;smallWeights=small;
-    for(const room of rooms)indianMaterials.setWeights(room,room==="core-ground"?wide:room==="core-rooms"?small:weights,room==="core-ground"&&state.preset==="day"?SUN_LIMIT:0);
+    const watch=small.map(q=>q.clone());if(state.preset==="day")watch[3]=white(WATCH_DAY);watchWeights=watch;
+    for(const room of rooms)indianMaterials.setWeights(room,room==="core-ground"?wide:room==="core-rooms"?small:room==="core-watch"?watch:weights,room==="core-ground"&&state.preset==="day"?SUN_LIMIT:0);
     for(const material of glows)material.emissiveIntensity=(state.preset==="day"&&parkingGlow.has(material)?PARKING_DAY[2]:1)*(/street wall/i.test(material.name)?l.street:/star backlight/i.test(material.name)?material.userData.coreGlow*l.glow:/backlight/i.test(material.name)?material.userData.coreGlow*(l.street?1:0):material.userData.coreGlow*l.glow);
     for(const paint of paints)paint.envMapIntensity=state.preset==="day"?1.35:.75;
     stale=[...rooms];
@@ -744,7 +748,7 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
     view.position.copy(v(at[0],at[1],at[2]));group.visible=true;car.visible=inTheCar;car.position.y=inTheCar?0:lift.z;
     for(const q of placed)if(!q.car)q.object.visible=!inTheCar&&!q.wait&&(room==="core-ground"?q.at===BOTTOM&&!q.far&&!/stair|_inside$/.test(q.kind):/stair(_high|_top)?$/.test(q.kind)?true:q.at===levelAt(at[2]-1.35).z);
     mirror.visible=false;dummy.visible=true;for(const q of placed)if(q.open!==undefined){q.object.position.x=q.rest;if(q.car)q.object.visible=inTheCar;}
-    const all=[...indianMaterials.materials].filter(([key])=>key.startsWith(room+"|")||room==="core-ground"&&key.startsWith("core-rooms|")).map(([,m])=>m);
+    const all=[...indianMaterials.materials].filter(([key])=>key.startsWith(room+"|")||room==="core-ground"&&/^core-(rooms|watch)\|/.test(key)).map(([,m])=>m);
     maker??=new THREE.PMREMGenerator(renderer);
     // Twice: the second time brass and glass already reflect something, so that brass seen in brass is not black.
     let target=null;const last=environments.get(room)?.texture??blank?.texture??null;
@@ -782,7 +786,7 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
     const irradiance=mix(entries);
     // People in the parking follow the same limit as the walls and the floor.
     if(key==="core-ground"&&p[0]<=12.65&&state.preset==="day"){const w=parkWeights[0],d=irradiance.day,l=d[0]*w.r*.2126+d[1]*w.g*.7152+d[2]*w.b*.0722;irradiance.day=d.map(q=>q/(1+l/SUN_LIMIT));}
-    return {definition:{id:"core",floor:"F4",room:"Core lobby",irradiance},environment:environments.get(key)?.texture,weights:key!=="core-ground"?weights:p[0]>12.65?smallWeights:parkWeights};
+    return {definition:{id:"core",floor:"F4",room:"Core lobby",irradiance},environment:environments.get(key)?.texture,weights:key!=="core-ground"?weights:p[0]>12.65?(p[1]<5?smallWeights:watchWeights):parkWeights};
   }
 
   // A soft shadow under his feet on level floors. On the steps it would hang over the edges, so it fades away there.
@@ -825,6 +829,9 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
     return out;
   })();
   const MARGIN=.085,offset=new THREE.Vector3(),ray=new THREE.Vector3();
+  // How far the camera may be beyond the lift's doorway: anywhere while the doors stand open. When they begin to close it comes
+  // through in less than half a second, before the leaves reach the view, and doesn't jump.
+  const doorway={spare:0,pace:0};
   // How far the camera can go from a (plan x, y, z) along the unit direction d before it comes too close to something.
   function reach(a,d,far){
     let best=far;
@@ -838,11 +845,13 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
       }
       if(t0>0)best=t0;
     };
+    const door=(...b)=>{const was=best;test(b);if(best<was)best=Math.min(was,best+doorway.spare);};
     if(inCar()){
       const z=lift.z;
       test([12,5,z-.4,12.752,7,z+3]);test([13.828,5,z-.4,14.5,7,z+3]);test([12,6.488,z-.4,14.5,7,z+3]);test([12,5,z+2.385,14.5,7,z+3]);test([12,5,z-.4,14.5,7,z]);
       test([12.7,5.03,z,12.84,5.25,z+3]);test([13.74,5.03,z,13.9,5.25,z+3]);test([12.7,5.03,z+2.1,13.9,5.25,z+3]);
-      if(lift.doors<.98)test([12.7,5.07,z,13.9,5.226,z+3]);else for(const b of SOLID)if(b[1]<5&&Math.abs(b[2]-a[2])<16)test(b);
+      if(doorway.spare>0)for(const b of SOLID)if(b[1]<5&&Math.abs(b[2]-a[2])<16)test(b);
+      door(12.7,5.07,z,13.9,5.226,z+3);
       return best;
     }
     if(inPark()){
@@ -852,7 +861,8 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
       return best;
     }
     for(const b of SOLID)test(b);
-    if(lift.doors<.98||Math.abs(lift.z-a[2])>3)test([12.7,5.07,a[2]-3,13.9,5.23,a[2]+3]);else{const z=lift.z;test([12,5.25,z-.4,12.752,7,z+3]);test([13.828,5.25,z-.4,14.1,7,z+3]);test([12,6.488,z-.4,14.5,7,z+3]);test([12,5.25,z+2.385,14.5,7,z+3]);test([12,5.25,z-.4,14.5,7,z]);}
+    door(12.7,5.07,a[2]-3,13.9,5.23,a[2]+3);
+    if(doorway.spare>0){const z=lift.z;test([12,5.25,z-.4,12.752,7,z+3]);test([13.828,5.25,z-.4,14.1,7,z+3]);test([12,6.488,z-.4,14.5,7,z+3]);test([12,5.25,z+2.385,14.5,7,z+3]);test([12,5.25,z-.4,14.5,7,z]);}
     if(!open())test([12.4,3.85,a[2]-4,12.65,4.85,a[2]+2]);
     else if(a[2]>BOTTOM+2)test([11.5,4.80,a[2]-2,12.55,4.92,a[2]+1]);      // the open leaf inside the home
     else test([12.55,3.80,a[2]-2,13.55,3.93,a[2]+1]);
@@ -865,6 +875,9 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
     for(let q=.04;q*steep<best&&q<1.5;q+=.04)for(const way of [q,-q]){
       const c=Math.cos(way),n=Math.sin(way),room=reach(from,[d[0]*c-d[1]*n,d[0]*n+d[1]*c,d[2]],far)+q*steep;if(room<best)best=room;
     }
+    // And below a door's lintel or a flight that comes down to the view while he climbs.
+    const flat=Math.hypot(d[0],d[1]),tilt=Math.atan2(d[2],flat);
+    if(flat>1e-6)for(let q=.03;q*steep<best&&tilt+q<1.5;q+=.03){const c=Math.cos(tilt+q)/flat,room=reach(from,[d[0]*c,d[1]*c,Math.sin(tilt+q)],far)+q*steep;if(room<best)best=room;}
     return best;
   }
   const seen={side:null,offset:null,aim:null,age:9,yaw:0,turn:0,head:new THREE.Vector3()},later=new THREE.Vector3();
@@ -876,6 +889,12 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
     seen.age+=dt;
     const a=[head.x,-head.z,head.y],riding=inCar(),stairs=inStair(),wide=inPark();
     const forward=[Math.sin(state.yaw)*Math.cos(state.pitch),Math.cos(state.yaw)*Math.cos(state.pitch),-Math.sin(state.pitch)];
+    if(lift.open&&lift.doors>=.98&&Math.abs(lift.z-state.position[2])<1.5){doorway.spare=cut?3:Math.min(3,doorway.spare+2.4*dt);doorway.pace=0;}
+    else if(cut||!seen.offset)doorway.spare=0;
+    else if(doorway.spare>0){
+      if(!doorway.pace){const was=seen.offset.length(),spare=doorway.spare;doorway.spare=0;const free=reach(a,[seen.offset.x/was,-seen.offset.z/was,seen.offset.y/was],was);doorway.spare=Math.min(spare,was-free);doorway.pace=Math.max(1.6,doorway.spare/.4);}
+      doorway.spare=Math.max(0,doorway.spare-doorway.pace*dt);
+    }
     const [back,up]=riding?[1.0,.34]:stairs?[2.0,1.0]:wide?[2.35,.30]:[1.3,.34],level=Math.hypot(forward[0],forward[1])||1;
     // Straight behind him if there is room; otherwise from the side that shows most, without jumping between the two.
     let best=null;

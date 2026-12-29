@@ -2,8 +2,8 @@
  "person": "mother",
  "entry": {
   "file": "mother.glb",
-  "bytes": 1238896,
-  "sha256": "D6CE2888D591A5B46AE50937155A34412821E524BE1A3EDE83E604E2CFCA5560"
+  "bytes": 1240288,
+  "sha256": "A104FEBABB1668C9E8D48394DA27817E170690FE3F184F4D4F6E0F20303B3E9C"
  },
  "textures": [
   {
@@ -39,15 +39,15 @@
    "texCoord": 0,
    "uvTransform": null,
    "alphaTest": null,
-   "file": "mother-head-a247491e.webp",
-   "bytes": 421302,
-   "sha256": "A247491E5F9566523F45992563B0A2C7C46CFB671F93D444CAE3D0F210B7F999",
+   "file": "mother-head-1943c756.webp",
+   "bytes": 420694,
+   "sha256": "1943C7561ED2D49B8318306EFE4D4A25365646FDBAF4E80EE78AE15907359E03",
    "width": 2048,
    "height": 2048,
    "alpha": false,
    "entry": {
     "width": 1024,
-    "bytes": 53646
+    "bytes": 53502
    }
   },
   {
