@@ -17,7 +17,6 @@ Open Access works of the Cleveland Museum of Art, dedicated to the public domain
 
 | Room | Title | Date | Origin | Link |
 |---|---|---|---|---|
-| Living, east wall | Page from a Qur'an (recto) | 800s | North Africa, Aghlabid or Abbasid | [clevelandart.org/art/1993.39.1.a](https://clevelandart.org/art/1993.39.1.a) |
 | Open lounge | Qur'an Manuscript Folio | 1500s | Afghanistan, Herat, Safavid period (1501–1722) | [clevelandart.org/art/1924.746](https://clevelandart.org/art/1924.746) |
 | Open lounge | Qur'an Manuscript Folio (Recto); Left Folio of Double-Page Illuminated Frontispiece | 1500s | Afghanistan, Herat, Safavid period (1501–1722) | [clevelandart.org/art/1924.746.2.a](https://clevelandart.org/art/1924.746.2.a) |
 | Master bedroom | Calligraphy, Persian Verses (verso) | 1400s | Iran, Timurid period (1370-1501) | [clevelandart.org/art/1944.490.b](https://clevelandart.org/art/1944.490.b) |
@@ -25,6 +24,7 @@ Open Access works of the Cleveland Museum of Art, dedicated to the public domain
 | Bedroom 3 | Qur'an Manuscript Folio (Recto); Illuminated Page | 1500s | Afghanistan, Herat, Safavid period (1501–1722) | [clevelandart.org/art/1924.746.1.a](https://clevelandart.org/art/1924.746.1.a) |
 | Stairs | Qur'an Manuscript Folio (recto) | 800s–900s | Iraq or Iran, Abbasid period, 9th–10th century | [clevelandart.org/art/1933.494.a](https://clevelandart.org/art/1933.494.a) |
 | Upper bedroom | Qur'an Manuscript Folio (verso) | 1300s | Egypt, Mamluk sultanate (1250–1517) | [clevelandart.org/art/1933.480.b](https://clevelandart.org/art/1933.480.b) |
+| Dining area, above the shoe cabinet | Wall Tiles | 1600s | Turkey (Iznik), Ottoman Period | [clevelandart.org/art/1915.651](https://clevelandart.org/art/1915.651) |
 
 ## Outside: street, neighbours, trees and sky, from Poly Haven
 

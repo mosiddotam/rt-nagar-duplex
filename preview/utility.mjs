@@ -2,6 +2,7 @@
 import * as THREE from "three";
 import {circleRect} from "./physics.mjs";
 import {ease} from "./recliner.mjs";
+import {floorZ} from "./storeys.mjs";
 
 const V=(x,y,z)=>new THREE.Vector3(x,z,-y),clamp=THREE.MathUtils.clamp;
 const WASH=44,DRY=52; // turns a minute
@@ -37,7 +38,7 @@ export function createUtility({doorItems,nodeOf,state,audio,notify,radius}) {
     }
     nodeOf(item.shows.wash).visible=on&&!item.dry;nodeOf(item.shows.dry).visible=on&&item.dry;
     item.label=on?item.dry?"the dry cycle":"the wash":item.dryNext?"a dry cycle":"a wash";
-    const [x,y]=item.panel,far=Math.hypot(state.position[0]-x,state.position[1]-y,state.position[2]-(item.floor==="F5"?3:0));
+    const [x,y]=item.panel,far=Math.hypot(state.position[0]-x,state.position[1]-y,state.position[2]-floorZ(item.floor));
     sound(on||item.speed?clamp(1-(far-1)/5,0,1)**2:0,Math.abs(item.speed)/DRY,item.turned||0,item.dry);
   }
 
@@ -45,7 +46,7 @@ export function createUtility({doorItems,nodeOf,state,audio,notify,radius}) {
   const height=(item,at)=>item.pivot[2]-item.drop*at;
   function rail(item,dt){
     const lift=item.lift||={at:0,v:0,target:0,cords:nodeOf(item.cords),sway:0,rate:0,clock:0,across:item.rect[2]-item.rect[0]<item.rect[3]-item.rect[1]};
-    const [x,y,z]=state.position,under=Math.abs(z-(item.floor==="F5"?3:0))<1.5&&circleRect(x,y,item.rect,radius);
+    const [x,y,z]=state.position,under=Math.abs(z-floorZ(item.floor))<1.5&&circleRect(x,y,item.rect,radius);
     lift.target=item.target;
     if(item.target>.5&&lift.at===0&&under){
       if(!item.waits){item.waits=true;notify("Step back a little and the clothes rail comes down.");}
@@ -79,7 +80,7 @@ export function createUtility({doorItems,nodeOf,state,audio,notify,radius}) {
       if(item.kind==="washer")return V(...item.panel);
       if(item.kind!=="rail")return null;
       // The rail hangs above him: looking at the clothes or straight ahead at their place both count.
-      const [a,b,c,d]=item.rect,base=item.floor==="F5"?3:0,ahead=camera.getWorldDirection(new THREE.Vector3());
+      const [a,b,c,d]=item.rect,base=floorZ(item.floor),ahead=camera.getWorldDirection(new THREE.Vector3());
       const spots=[1.45,height(item,item.progress)-base-.35].map(h=>V((a+c)/2,clamp(state.position[1],b+.2,d-.2),base+h));
       const [low,high]=spots.map(spot=>ahead.dot(spot.clone().sub(camera.position).normalize()));
       return high>low?spots[1]:spots[0];

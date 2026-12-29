@@ -1,0 +1,122 @@
+{
+ "person": "son",
+ "entry": {
+  "file": "son.glb",
+  "bytes": 930692,
+  "sha256": "3984AE36C26F854D5AE6A411FB401AA700E34549A8FE45C347BAE71676306D02"
+ },
+ "textures": [
+  {
+   "person": "son",
+   "mesh": "son",
+   "primitive": 0,
+   "material": "son kurta",
+   "slot": "map",
+   "colorSpace": "srgb",
+   "flipY": false,
+   "texCoord": 0,
+   "uvTransform": null,
+   "alphaTest": null,
+   "file": "son-kurta-060a6be8.webp",
+   "bytes": 237518,
+   "sha256": "060A6BE85352EBF5D7B57CB2A4BB3ACF48310F55CFF827B0B3613159486B11EB",
+   "width": 2048,
+   "height": 2048,
+   "alpha": false,
+   "entry": {
+    "width": 1024,
+    "bytes": 27904
+   }
+  },
+  {
+   "person": "son",
+   "mesh": "son",
+   "primitive": 1,
+   "material": "son head",
+   "slot": "map",
+   "colorSpace": "srgb",
+   "flipY": false,
+   "texCoord": 0,
+   "uvTransform": null,
+   "alphaTest": null,
+   "file": "son-head-0158ce0e.webp",
+   "bytes": 266574,
+   "sha256": "0158CE0E0F8763C3404B4E78B598549EB63B19BF18A528DDBD78806EE0F83CE8",
+   "width": 2048,
+   "height": 2048,
+   "alpha": false,
+   "entry": {
+    "width": 1024,
+    "bytes": 50252
+   }
+  },
+  {
+   "person": "son",
+   "mesh": "son",
+   "primitive": 1,
+   "material": "son head",
+   "slot": "normalMap",
+   "colorSpace": "",
+   "flipY": false,
+   "texCoord": 0,
+   "uvTransform": null,
+   "alphaTest": null,
+   "normalScale": 0.800000011920929,
+   "file": "son-head-n-60683821.webp",
+   "bytes": 60598,
+   "sha256": "606838218E580918A971A0E8647A0F544CBF4325BED33FB55E4EEDFFBAD6541C",
+   "width": 1024,
+   "height": 1024,
+   "alpha": false,
+   "entry": {
+    "width": 512,
+    "bytes": 7636
+   }
+  },
+  {
+   "person": "son",
+   "mesh": "son",
+   "primitive": 2,
+   "material": "son hair",
+   "slot": "map",
+   "colorSpace": "srgb",
+   "flipY": false,
+   "texCoord": 0,
+   "uvTransform": null,
+   "alphaTest": 0.38,
+   "file": "son-hair-s-512106ef.webp",
+   "bytes": 168204,
+   "sha256": "512106EF6866F76F7A032A8DC179B3B2CFE13725335F9D3FD649BF27399412F3",
+   "width": 1024,
+   "height": 1024,
+   "alpha": true,
+   "entry": {
+    "width": 512,
+    "bytes": 50250
+   }
+  },
+  {
+   "person": "son",
+   "mesh": "son",
+   "primitive": 2,
+   "material": "son hair",
+   "slot": "normalMap",
+   "colorSpace": "",
+   "flipY": false,
+   "texCoord": 0,
+   "uvTransform": null,
+   "alphaTest": null,
+   "normalScale": 1,
+   "file": "son-hair-s-n-3701fc09.webp",
+   "bytes": 14198,
+   "sha256": "3701FC09FACB3A07464AEABDFCD9E0748597789981FB8E44513A798458C4E546",
+   "width": 512,
+   "height": 512,
+   "alpha": false,
+   "entry": {
+    "width": 256,
+    "bytes": 2338
+   }
+  }
+ ]
+}

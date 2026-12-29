@@ -1,0 +1,6268 @@
+{
+ "version": 1,
+ "kind": "people light, open rooms",
+ "axes": "position: GLB / three.js metres, x = plan x, y = up, z = -plan y; plan: x east, y north, z above floor 4",
+ "value": "mean of the light on six faces (+-x, +-y, +-z), linear, in the unit of the light maps",
+ "heights_m": [
+  1.2,
+  1.65
+ ],
+ "heights_above": "walking surface (physics.mjs stairHeight on the stair)",
+ "reach_m": 1.8,
+ "sees": "ids within reach with a free straight line both ways; leaves do not block",
+ "warm": null,
+ "day": "linear RGB, not encoded",
+ "lower": "linear RGB at full evening strength, same lamps as the lower light maps",
+ "upper": "linear RGB at full evening strength, same lamps as the upper light maps",
+ "provenance": {
+  "scene": "b1open.blend",
+  "scene_sha256": "7cdaf73c0a92da1fb5cfad9bc89b6da4751c4e687883af4ae48c3ec1982484f3",
+  "contract_sha256": "bcb5350f7f7991ea40a8a86bb4e052c78ed764e31cf49b461b8270a4a2605d80",
+  "sky_sha256": "93d162af018cc65f0f2a73ca0352e5534c22119931e1526ce7b7c0676c73e4c4",
+  "sun": {
+   "azimuth": 236.0,
+   "elevation": 47.9,
+   "energy": 4.6,
+   "colour": [
+    1.0,
+    0.97,
+    0.9
+   ]
+  },
+  "samples": 2048,
+  "diffuse_bounces": {
+   "day": 12,
+   "warm": 4,
+   "lower": 4,
+   "upper": 4
+  },
+  "bake_seconds": 827.5,
+  "total_seconds": 832.2,
+  "relative_noise": {
+   "day": 0.0118,
+   "lower": 0.0145,
+   "upper": 0.1439
+  }
+ },
+ "left_out": [],
+ "points": [
+  {
+   "id": "F4-Living:0:chest",
+   "room": "F4-Living",
+   "level": "chest",
+   "plan": [
+    6.8375,
+    3.9583,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:0:head",
+    "F4-Living:1:chest",
+    "F4-Living:6:chest",
+    "F4-Dining:32:chest",
+    "F4-Living:18:chest",
+    "F4-Living:1:head",
+    "F4-Living:6:head",
+    "F4-Dining:32:head",
+    "F4-Living:18:head",
+    "F4-Dining:33:chest",
+    "F4-Dining:33:head",
+    "F4-Living:7:chest",
+    "F4-Living:7:head",
+    "F4-Dining:31:chest",
+    "F4-Dining:31:head"
+   ],
+   "position": [
+    6.8375,
+    1.2,
+    -3.9583
+   ],
+   "day": [
+    0.06679,
+    0.05622,
+    0.04863
+   ],
+   "lower": [
+    0.52665,
+    0.43249,
+    0.31607
+   ],
+   "upper": [
+    0.00312,
+    0.00214,
+    0.00118
+   ],
+   "column": 0
+  },
+  {
+   "id": "F4-Living:0:head",
+   "room": "F4-Living",
+   "level": "head",
+   "plan": [
+    6.8375,
+    3.9583,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:0:chest",
+    "F4-Living:1:head",
+    "F4-Living:6:head",
+    "F4-Dining:32:head",
+    "F4-Living:18:head",
+    "F4-Living:1:chest",
+    "F4-Living:6:chest",
+    "F4-Dining:32:chest",
+    "F4-Living:18:chest",
+    "F4-Dining:33:head",
+    "F4-Dining:33:chest",
+    "F4-Living:7:head",
+    "F4-Living:7:chest",
+    "F4-Dining:31:head",
+    "F4-Dining:31:chest"
+   ],
+   "position": [
+    6.8375,
+    1.65,
+    -3.9583
+   ],
+   "day": [
+    0.06956,
+    0.05819,
+    0.04828
+   ],
+   "lower": [
+    0.55166,
+    0.45703,
+    0.33844
+   ],
+   "upper": [
+    0.00395,
+    0.00279,
+    0.00162
+   ],
+   "column": 0
+  },
+  {
+   "id": "F4-Living:1:chest",
+   "room": "F4-Living",
+   "level": "chest",
+   "plan": [
+    7.8725,
+    3.9583,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:1:head",
+    "F4-Living:0:chest",
+    "F4-Living:2:chest",
+    "F4-Living:7:chest",
+    "F4-Living:0:head",
+    "F4-Living:2:head",
+    "F4-Living:7:head",
+    "F4-Dining:33:chest",
+    "F4-Dining:34:chest",
+    "F4-Dining:33:head",
+    "F4-Dining:34:head",
+    "F4-Living:6:chest",
+    "F4-Living:8:chest",
+    "F4-Living:6:head",
+    "F4-Living:8:head",
+    "F4-Dining:32:chest",
+    "F4-Dining:35:chest",
+    "F4-Dining:32:head"
+   ],
+   "position": [
+    7.8725,
+    1.2,
+    -3.9583
+   ],
+   "day": [
+    0.06883,
+    0.05906,
+    0.05214
+   ],
+   "lower": [
+    0.55922,
+    0.46056,
+    0.33827
+   ],
+   "upper": [
+    0.00506,
+    0.00341,
+    0.0019
+   ],
+   "column": 1
+  },
+  {
+   "id": "F4-Living:1:head",
+   "room": "F4-Living",
+   "level": "head",
+   "plan": [
+    7.8725,
+    3.9583,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:1:chest",
+    "F4-Living:0:head",
+    "F4-Living:2:head",
+    "F4-Living:7:head",
+    "F4-Living:0:chest",
+    "F4-Living:2:chest",
+    "F4-Living:7:chest",
+    "F4-Dining:33:head",
+    "F4-Dining:34:head",
+    "F4-Dining:33:chest",
+    "F4-Dining:34:chest",
+    "F4-Living:6:head",
+    "F4-Living:8:head",
+    "F4-Living:6:chest",
+    "F4-Living:8:chest",
+    "F4-Dining:32:head",
+    "F4-Dining:35:head",
+    "F4-Dining:32:chest"
+   ],
+   "position": [
+    7.8725,
+    1.65,
+    -3.9583
+   ],
+   "day": [
+    0.07109,
+    0.06059,
+    0.05149
+   ],
+   "lower": [
+    0.64428,
+    0.53937,
+    0.40927
+   ],
+   "upper": [
+    0.00543,
+    0.00377,
+    0.00213
+   ],
+   "column": 1
+  },
+  {
+   "id": "F4-Living:2:chest",
+   "room": "F4-Living",
+   "level": "chest",
+   "plan": [
+    8.9075,
+    3.9583,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:2:head",
+    "F4-Living:1:chest",
+    "F4-Living:3:chest",
+    "F4-Living:8:chest",
+    "F4-Dining:35:chest",
+    "F4-Living:1:head",
+    "F4-Living:3:head",
+    "F4-Living:8:head",
+    "F4-Dining:34:chest",
+    "F4-Dining:35:head",
+    "F4-Dining:34:head",
+    "F4-Living:7:chest",
+    "F4-Living:9:chest",
+    "F4-Living:7:head",
+    "F4-Living:9:head",
+    "F4-Dining:36:chest",
+    "F4-Dining:36:head"
+   ],
+   "position": [
+    8.9075,
+    1.2,
+    -3.9583
+   ],
+   "day": [
+    0.07244,
+    0.06261,
+    0.05601
+   ],
+   "lower": [
+    0.51847,
+    0.41709,
+    0.2977
+   ],
+   "upper": [
+    0.00594,
+    0.00405,
+    0.00229
+   ],
+   "column": 2
+  },
+  {
+   "id": "F4-Living:2:head",
+   "room": "F4-Living",
+   "level": "head",
+   "plan": [
+    8.9075,
+    3.9583,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:2:chest",
+    "F4-Living:1:head",
+    "F4-Living:3:head",
+    "F4-Living:8:head",
+    "F4-Dining:35:head",
+    "F4-Living:1:chest",
+    "F4-Living:3:chest",
+    "F4-Living:8:chest",
+    "F4-Dining:34:head",
+    "F4-Dining:35:chest",
+    "F4-Dining:34:chest",
+    "F4-Living:7:head",
+    "F4-Living:9:head",
+    "F4-Living:7:chest",
+    "F4-Living:9:chest",
+    "F4-Dining:36:head",
+    "F4-Dining:36:chest"
+   ],
+   "position": [
+    8.9075,
+    1.65,
+    -3.9583
+   ],
+   "day": [
+    0.07471,
+    0.06403,
+    0.05516
+   ],
+   "lower": [
+    0.46011,
+    0.36123,
+    0.24595
+   ],
+   "upper": [
+    0.0043,
+    0.00292,
+    0.00163
+   ],
+   "column": 2
+  },
+  {
+   "id": "F4-Living:3:chest",
+   "room": "F4-Living",
+   "level": "chest",
+   "plan": [
+    9.9425,
+    3.9583,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:3:head",
+    "F4-Living:2:chest",
+    "F4-Living:4:chest",
+    "F4-Living:9:chest",
+    "F4-Dining:36:chest",
+    "F4-Living:2:head",
+    "F4-Living:4:head",
+    "F4-Living:9:head",
+    "F4-Dining:36:head",
+    "F4-Dining:35:chest",
+    "F4-Dining:35:head",
+    "F4-Living:10:chest",
+    "F4-Living:8:chest",
+    "F4-Living:10:head",
+    "F4-Living:8:head",
+    "F4-Kitchen:45:chest",
+    "F4-Kitchen:45:head"
+   ],
+   "position": [
+    9.9425,
+    1.2,
+    -3.9583
+   ],
+   "day": [
+    0.07553,
+    0.06598,
+    0.05951
+   ],
+   "lower": [
+    0.53826,
+    0.43306,
+    0.30789
+   ],
+   "upper": [
+    0.00352,
+    0.0024,
+    0.00134
+   ],
+   "column": 3
+  },
+  {
+   "id": "F4-Living:3:head",
+   "room": "F4-Living",
+   "level": "head",
+   "plan": [
+    9.9425,
+    3.9583,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:3:chest",
+    "F4-Living:2:head",
+    "F4-Living:4:head",
+    "F4-Living:9:head",
+    "F4-Dining:36:head",
+    "F4-Living:2:chest",
+    "F4-Living:4:chest",
+    "F4-Living:9:chest",
+    "F4-Dining:36:chest",
+    "F4-Dining:35:head",
+    "F4-Dining:35:chest",
+    "F4-Living:10:head",
+    "F4-Living:10:chest",
+    "F4-Living:8:chest",
+    "F4-Kitchen:45:head",
+    "F4-Kitchen:45:chest"
+   ],
+   "position": [
+    9.9425,
+    1.65,
+    -3.9583
+   ],
+   "day": [
+    0.07626,
+    0.06604,
+    0.05732
+   ],
+   "lower": [
+    0.48455,
+    0.38169,
+    0.26282
+   ],
+   "upper": [
+    0.00366,
+    0.00228,
+    0.0012
+   ],
+   "column": 3
+  },
+  {
+   "id": "F4-Living:4:chest",
+   "room": "F4-Living",
+   "level": "chest",
+   "plan": [
+    10.9775,
+    3.9583,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:4:head",
+    "F4-Living:3:chest",
+    "F4-Living:5:chest",
+    "F4-Living:10:chest",
+    "F4-Kitchen:45:chest",
+    "F4-Living:3:head",
+    "F4-Living:5:head",
+    "F4-Living:10:head",
+    "F4-Kitchen:45:head",
+    "F4-Dining:36:chest",
+    "F4-Dining:36:head",
+    "F4-Living:11:chest",
+    "F4-Living:9:chest",
+    "F4-Living:11:head",
+    "F4-Living:9:head"
+   ],
+   "position": [
+    10.9775,
+    1.2,
+    -3.9583
+   ],
+   "day": [
+    0.06719,
+    0.05894,
+    0.05383
+   ],
+   "lower": [
+    0.6045,
+    0.49813,
+    0.36502
+   ],
+   "upper": [
+    0.00272,
+    0.00173,
+    0.00091
+   ],
+   "column": 4
+  },
+  {
+   "id": "F4-Living:4:head",
+   "room": "F4-Living",
+   "level": "head",
+   "plan": [
+    10.9775,
+    3.9583,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:4:chest",
+    "F4-Living:3:head",
+    "F4-Living:5:head",
+    "F4-Living:10:head",
+    "F4-Kitchen:45:head",
+    "F4-Living:3:chest",
+    "F4-Living:5:chest",
+    "F4-Living:10:chest",
+    "F4-Kitchen:45:chest",
+    "F4-Dining:36:head",
+    "F4-Dining:36:chest",
+    "F4-Living:11:head",
+    "F4-Living:9:head",
+    "F4-Living:11:chest",
+    "F4-Living:9:chest"
+   ],
+   "position": [
+    10.9775,
+    1.65,
+    -3.9583
+   ],
+   "day": [
+    0.06991,
+    0.06048,
+    0.05258
+   ],
+   "lower": [
+    0.67589,
+    0.5614,
+    0.42078
+   ],
+   "upper": [
+    0.00376,
+    0.0024,
+    0.00127
+   ],
+   "column": 4
+  },
+  {
+   "id": "F4-Living:5:chest",
+   "room": "F4-Living",
+   "level": "chest",
+   "plan": [
+    12.0125,
+    3.9583,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:5:head",
+    "F4-Living:4:chest",
+    "F4-Living:11:chest",
+    "F4-Living:4:head",
+    "F4-Living:11:head",
+    "F4-Living:10:chest",
+    "F4-Living:10:head"
+   ],
+   "position": [
+    12.0125,
+    1.2,
+    -3.9583
+   ],
+   "day": [
+    0.02724,
+    0.01888,
+    0.01293
+   ],
+   "lower": [
+    0.52995,
+    0.41429,
+    0.29301
+   ],
+   "upper": [
+    0.00312,
+    0.00202,
+    0.00112
+   ],
+   "column": 5
+  },
+  {
+   "id": "F4-Living:5:head",
+   "room": "F4-Living",
+   "level": "head",
+   "plan": [
+    12.0125,
+    3.9583,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:5:chest",
+    "F4-Living:4:head",
+    "F4-Living:11:head",
+    "F4-Living:4:chest",
+    "F4-Living:11:chest",
+    "F4-Living:10:head",
+    "F4-Living:10:chest"
+   ],
+   "position": [
+    12.0125,
+    1.65,
+    -3.9583
+   ],
+   "day": [
+    0.02857,
+    0.01972,
+    0.01315
+   ],
+   "lower": [
+    0.59156,
+    0.47287,
+    0.34287
+   ],
+   "upper": [
+    0.00323,
+    0.0021,
+    0.00114
+   ],
+   "column": 5
+  },
+  {
+   "id": "F4-Living:6:chest",
+   "room": "F4-Living",
+   "level": "chest",
+   "plan": [
+    6.8375,
+    5.015,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:6:head",
+    "F4-Living:7:chest",
+    "F4-Living:0:chest",
+    "F4-Living:12:chest",
+    "F4-Living:7:head",
+    "F4-Living:0:head",
+    "F4-Living:12:head",
+    "F4-Living:13:chest",
+    "F4-Living:1:chest",
+    "F4-Living:18:chest",
+    "F4-Living:13:head",
+    "F4-Living:1:head",
+    "F4-Living:18:head"
+   ],
+   "position": [
+    6.8375,
+    1.2,
+    -5.015
+   ],
+   "day": [
+    0.05231,
+    0.04336,
+    0.03661
+   ],
+   "lower": [
+    0.57056,
+    0.46575,
+    0.33664
+   ],
+   "upper": [
+    0.00627,
+    0.00436,
+    0.0025
+   ],
+   "column": 6
+  },
+  {
+   "id": "F4-Living:6:head",
+   "room": "F4-Living",
+   "level": "head",
+   "plan": [
+    6.8375,
+    5.015,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:6:chest",
+    "F4-Living:7:head",
+    "F4-Living:0:head",
+    "F4-Living:12:head",
+    "F4-Living:7:chest",
+    "F4-Living:0:chest",
+    "F4-Living:12:chest",
+    "F4-Living:13:head",
+    "F4-Living:1:head",
+    "F4-Living:18:head",
+    "F4-Living:13:chest",
+    "F4-Living:1:chest",
+    "F4-Living:18:chest"
+   ],
+   "position": [
+    6.8375,
+    1.65,
+    -5.015
+   ],
+   "day": [
+    0.05487,
+    0.04542,
+    0.03685
+   ],
+   "lower": [
+    0.53103,
+    0.42943,
+    0.30583
+   ],
+   "upper": [
+    0.00598,
+    0.004,
+    0.00223
+   ],
+   "column": 6
+  },
+  {
+   "id": "F4-Living:7:chest",
+   "room": "F4-Living",
+   "level": "chest",
+   "plan": [
+    7.8725,
+    5.015,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:7:head",
+    "F4-Living:6:chest",
+    "F4-Living:8:chest",
+    "F4-Living:13:chest",
+    "F4-Living:1:chest",
+    "F4-Living:6:head",
+    "F4-Living:8:head",
+    "F4-Living:13:head",
+    "F4-Living:1:head",
+    "F4-Living:0:chest",
+    "F4-Living:12:chest",
+    "F4-Living:14:chest",
+    "F4-Living:2:chest",
+    "F4-Living:0:head",
+    "F4-Living:12:head",
+    "F4-Living:14:head",
+    "F4-Living:2:head"
+   ],
+   "position": [
+    7.8725,
+    1.2,
+    -5.015
+   ],
+   "day": [
+    0.05376,
+    0.0446,
+    0.03789
+   ],
+   "lower": [
+    0.63542,
+    0.52015,
+    0.38304
+   ],
+   "upper": [
+    0.0106,
+    0.00764,
+    0.00456
+   ],
+   "column": 7
+  },
+  {
+   "id": "F4-Living:7:head",
+   "room": "F4-Living",
+   "level": "head",
+   "plan": [
+    7.8725,
+    5.015,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:7:chest",
+    "F4-Living:6:head",
+    "F4-Living:8:head",
+    "F4-Living:13:head",
+    "F4-Living:1:head",
+    "F4-Living:6:chest",
+    "F4-Living:8:chest",
+    "F4-Living:13:chest",
+    "F4-Living:1:chest",
+    "F4-Living:0:head",
+    "F4-Living:12:head",
+    "F4-Living:14:head",
+    "F4-Living:2:head",
+    "F4-Living:0:chest",
+    "F4-Living:12:chest",
+    "F4-Living:14:chest",
+    "F4-Living:2:chest"
+   ],
+   "position": [
+    7.8725,
+    1.65,
+    -5.015
+   ],
+   "day": [
+    0.05586,
+    0.04615,
+    0.03801
+   ],
+   "lower": [
+    0.62582,
+    0.50915,
+    0.37392
+   ],
+   "upper": [
+    0.00747,
+    0.00519,
+    0.00305
+   ],
+   "column": 7
+  },
+  {
+   "id": "F4-Living:8:chest",
+   "room": "F4-Living",
+   "level": "chest",
+   "plan": [
+    8.9075,
+    5.015,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:8:head",
+    "F4-Living:7:chest",
+    "F4-Living:9:chest",
+    "F4-Living:14:chest",
+    "F4-Living:2:chest",
+    "F4-Living:7:head",
+    "F4-Living:9:head",
+    "F4-Living:14:head",
+    "F4-Living:2:head",
+    "F4-Living:13:chest",
+    "F4-Living:15:chest",
+    "F4-Living:1:chest",
+    "F4-Living:3:chest",
+    "F4-Living:13:head",
+    "F4-Living:15:head",
+    "F4-Living:1:head",
+    "F4-Living:3:head",
+    "F4-Landing:55:chest",
+    "F4-Landing:55:head"
+   ],
+   "position": [
+    8.9075,
+    1.2,
+    -5.015
+   ],
+   "day": [
+    0.05533,
+    0.04583,
+    0.03906
+   ],
+   "lower": [
+    0.92388,
+    0.76876,
+    0.59832
+   ],
+   "upper": [
+    0.00969,
+    0.00644,
+    0.00369
+   ],
+   "column": 8
+  },
+  {
+   "id": "F4-Living:8:head",
+   "room": "F4-Living",
+   "level": "head",
+   "plan": [
+    8.9075,
+    5.015,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:8:chest",
+    "F4-Living:7:head",
+    "F4-Living:14:head",
+    "F4-Living:2:head",
+    "F4-Living:7:chest",
+    "F4-Living:9:chest",
+    "F4-Living:14:chest",
+    "F4-Living:2:chest",
+    "F4-Living:13:head",
+    "F4-Living:1:head",
+    "F4-Living:13:chest",
+    "F4-Living:15:chest",
+    "F4-Living:1:chest",
+    "F4-Living:3:chest",
+    "F4-Landing:55:head",
+    "F4-Landing:55:chest"
+   ],
+   "position": [
+    8.9075,
+    1.65,
+    -5.015
+   ],
+   "day": [
+    0.05439,
+    0.04471,
+    0.03713
+   ],
+   "lower": [
+    0.47376,
+    0.35828,
+    0.23706
+   ],
+   "upper": [
+    0.0083,
+    0.00559,
+    0.00316
+   ],
+   "column": 8
+  },
+  {
+   "id": "F4-Living:9:chest",
+   "room": "F4-Living",
+   "level": "chest",
+   "plan": [
+    9.9425,
+    5.015,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:9:head",
+    "F4-Living:10:chest",
+    "F4-Living:8:chest",
+    "F4-Living:15:chest",
+    "F4-Living:3:chest",
+    "F4-Living:10:head",
+    "F4-Living:8:head",
+    "F4-Living:15:head",
+    "F4-Living:3:head",
+    "F4-Living:14:chest",
+    "F4-Living:16:chest",
+    "F4-Living:2:chest",
+    "F4-Living:4:chest",
+    "F4-Living:14:head",
+    "F4-Living:16:head",
+    "F4-Living:2:head",
+    "F4-Living:4:head",
+    "F4-Landing:56:chest",
+    "F4-Landing:56:head"
+   ],
+   "position": [
+    9.9425,
+    1.2,
+    -5.015
+   ],
+   "day": [
+    0.05447,
+    0.04572,
+    0.03995
+   ],
+   "lower": [
+    0.6929,
+    0.56304,
+    0.41795
+   ],
+   "upper": [
+    0.00603,
+    0.00363,
+    0.00188
+   ],
+   "column": 9
+  },
+  {
+   "id": "F4-Living:9:head",
+   "room": "F4-Living",
+   "level": "head",
+   "plan": [
+    9.9425,
+    5.015,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:9:chest",
+    "F4-Living:10:head",
+    "F4-Living:15:head",
+    "F4-Living:3:head",
+    "F4-Living:10:chest",
+    "F4-Living:8:chest",
+    "F4-Living:15:chest",
+    "F4-Living:3:chest",
+    "F4-Living:16:head",
+    "F4-Living:2:head",
+    "F4-Living:4:head",
+    "F4-Living:14:chest",
+    "F4-Living:16:chest",
+    "F4-Living:2:chest",
+    "F4-Living:4:chest",
+    "F4-Landing:56:head",
+    "F4-Landing:56:chest"
+   ],
+   "position": [
+    9.9425,
+    1.65,
+    -5.015
+   ],
+   "day": [
+    0.05505,
+    0.04607,
+    0.03925
+   ],
+   "lower": [
+    0.47988,
+    0.36469,
+    0.24124
+   ],
+   "upper": [
+    0.00724,
+    0.00475,
+    0.00257
+   ],
+   "column": 9
+  },
+  {
+   "id": "F4-Living:10:chest",
+   "room": "F4-Living",
+   "level": "chest",
+   "plan": [
+    10.9775,
+    5.015,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:10:head",
+    "F4-Living:11:chest",
+    "F4-Living:9:chest",
+    "F4-Living:16:chest",
+    "F4-Living:4:chest",
+    "F4-Living:11:head",
+    "F4-Living:9:head",
+    "F4-Living:16:head",
+    "F4-Living:4:head",
+    "F4-Living:15:chest",
+    "F4-Living:17:chest",
+    "F4-Living:3:chest",
+    "F4-Living:5:chest",
+    "F4-Living:15:head",
+    "F4-Living:17:head",
+    "F4-Living:3:head",
+    "F4-Living:5:head"
+   ],
+   "position": [
+    10.9775,
+    1.2,
+    -5.015
+   ],
+   "day": [
+    0.0483,
+    0.03997,
+    0.03451
+   ],
+   "lower": [
+    0.65975,
+    0.54123,
+    0.40042
+   ],
+   "upper": [
+    0.00532,
+    0.00354,
+    0.00196
+   ],
+   "column": 10
+  },
+  {
+   "id": "F4-Living:10:head",
+   "room": "F4-Living",
+   "level": "head",
+   "plan": [
+    10.9775,
+    5.015,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:10:chest",
+    "F4-Living:11:head",
+    "F4-Living:9:head",
+    "F4-Living:16:head",
+    "F4-Living:4:head",
+    "F4-Living:11:chest",
+    "F4-Living:9:chest",
+    "F4-Living:16:chest",
+    "F4-Living:4:chest",
+    "F4-Living:15:head",
+    "F4-Living:17:head",
+    "F4-Living:3:head",
+    "F4-Living:5:head",
+    "F4-Living:15:chest",
+    "F4-Living:17:chest",
+    "F4-Living:3:chest",
+    "F4-Living:5:chest"
+   ],
+   "position": [
+    10.9775,
+    1.65,
+    -5.015
+   ],
+   "day": [
+    0.04749,
+    0.03915,
+    0.03261
+   ],
+   "lower": [
+    0.63263,
+    0.51738,
+    0.38206
+   ],
+   "upper": [
+    0.00431,
+    0.00279,
+    0.00153
+   ],
+   "column": 10
+  },
+  {
+   "id": "F4-Living:11:chest",
+   "room": "F4-Living",
+   "level": "chest",
+   "plan": [
+    12.0125,
+    5.015,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:11:head",
+    "F4-Living:10:chest",
+    "F4-Living:17:chest",
+    "F4-Living:5:chest",
+    "F4-Living:10:head",
+    "F4-Living:17:head",
+    "F4-Living:5:head",
+    "F4-Living:16:chest",
+    "F4-Living:4:chest",
+    "F4-Living:16:head",
+    "F4-Living:4:head"
+   ],
+   "position": [
+    12.0125,
+    1.2,
+    -5.015
+   ],
+   "day": [
+    0.03724,
+    0.0295,
+    0.02449
+   ],
+   "lower": [
+    0.62115,
+    0.50665,
+    0.36999
+   ],
+   "upper": [
+    0.00392,
+    0.0025,
+    0.00129
+   ],
+   "column": 11
+  },
+  {
+   "id": "F4-Living:11:head",
+   "room": "F4-Living",
+   "level": "head",
+   "plan": [
+    12.0125,
+    5.015,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:11:chest",
+    "F4-Living:10:head",
+    "F4-Living:17:head",
+    "F4-Living:5:head",
+    "F4-Living:10:chest",
+    "F4-Living:17:chest",
+    "F4-Living:5:chest",
+    "F4-Living:16:head",
+    "F4-Living:4:head",
+    "F4-Living:16:chest",
+    "F4-Living:4:chest"
+   ],
+   "position": [
+    12.0125,
+    1.65,
+    -5.015
+   ],
+   "day": [
+    0.03546,
+    0.02786,
+    0.0225
+   ],
+   "lower": [
+    0.60042,
+    0.49184,
+    0.36051
+   ],
+   "upper": [
+    0.00285,
+    0.00182,
+    0.00097
+   ],
+   "column": 11
+  },
+  {
+   "id": "F4-Living:12:chest",
+   "room": "F4-Living",
+   "level": "chest",
+   "plan": [
+    6.8375,
+    6.0717,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:12:head",
+    "F4-Open-lounge:51:chest",
+    "F4-Living:13:chest",
+    "F4-Living:6:chest",
+    "F4-Open-lounge:51:head",
+    "F4-Living:13:head",
+    "F4-Living:6:head",
+    "F4-Open-lounge:52:chest",
+    "F4-Open-lounge:52:head",
+    "F4-Living:7:chest",
+    "F4-Living:7:head"
+   ],
+   "position": [
+    6.8375,
+    1.2,
+    -6.0717
+   ],
+   "day": [
+    0.04332,
+    0.03553,
+    0.02912
+   ],
+   "lower": [
+    0.61484,
+    0.50146,
+    0.36396
+   ],
+   "upper": [
+    0.009,
+    0.00642,
+    0.00375
+   ],
+   "column": 12
+  },
+  {
+   "id": "F4-Living:12:head",
+   "room": "F4-Living",
+   "level": "head",
+   "plan": [
+    6.8375,
+    6.0717,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:12:chest",
+    "F4-Open-lounge:51:head",
+    "F4-Living:13:head",
+    "F4-Living:6:head",
+    "F4-Open-lounge:51:chest",
+    "F4-Living:13:chest",
+    "F4-Living:6:chest",
+    "F4-Open-lounge:52:head",
+    "F4-Open-lounge:52:chest",
+    "F4-Living:7:head",
+    "F4-Living:7:chest"
+   ],
+   "position": [
+    6.8375,
+    1.65,
+    -6.0717
+   ],
+   "day": [
+    0.04387,
+    0.03572,
+    0.02873
+   ],
+   "lower": [
+    0.61986,
+    0.50931,
+    0.37324
+   ],
+   "upper": [
+    0.00716,
+    0.00469,
+    0.00258
+   ],
+   "column": 12
+  },
+  {
+   "id": "F4-Living:13:chest",
+   "room": "F4-Living",
+   "level": "chest",
+   "plan": [
+    7.8725,
+    6.0717,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:13:head",
+    "F4-Open-lounge:52:chest",
+    "F4-Living:12:chest",
+    "F4-Living:14:chest",
+    "F4-Living:7:chest",
+    "F4-Open-lounge:52:head",
+    "F4-Landing:55:chest",
+    "F4-Living:12:head",
+    "F4-Living:14:head",
+    "F4-Living:7:head",
+    "F4-Landing:55:head",
+    "F4-Open-lounge:51:chest",
+    "F4-Living:6:chest",
+    "F4-Living:8:chest",
+    "F4-Open-lounge:51:head",
+    "F4-Living:6:head",
+    "F4-Living:8:head"
+   ],
+   "position": [
+    7.8725,
+    1.2,
+    -6.0717
+   ],
+   "day": [
+    0.0446,
+    0.03657,
+    0.03015
+   ],
+   "lower": [
+    0.69854,
+    0.57633,
+    0.43196
+   ],
+   "upper": [
+    0.02313,
+    0.01825,
+    0.01294
+   ],
+   "column": 13
+  },
+  {
+   "id": "F4-Living:13:head",
+   "room": "F4-Living",
+   "level": "head",
+   "plan": [
+    7.8725,
+    6.0717,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:13:chest",
+    "F4-Open-lounge:52:head",
+    "F4-Living:12:head",
+    "F4-Living:14:head",
+    "F4-Living:7:head",
+    "F4-Open-lounge:52:chest",
+    "F4-Landing:55:head",
+    "F4-Living:12:chest",
+    "F4-Living:14:chest",
+    "F4-Living:7:chest",
+    "F4-Landing:55:chest",
+    "F4-Open-lounge:51:head",
+    "F4-Living:6:head",
+    "F4-Living:8:head",
+    "F4-Open-lounge:51:chest",
+    "F4-Living:6:chest",
+    "F4-Living:8:chest"
+   ],
+   "position": [
+    7.8725,
+    1.65,
+    -6.0717
+   ],
+   "day": [
+    0.04404,
+    0.03615,
+    0.02938
+   ],
+   "lower": [
+    0.76073,
+    0.63605,
+    0.488
+   ],
+   "upper": [
+    0.01467,
+    0.01044,
+    0.00626
+   ],
+   "column": 13
+  },
+  {
+   "id": "F4-Living:14:chest",
+   "room": "F4-Living",
+   "level": "chest",
+   "plan": [
+    8.9075,
+    6.0717,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:14:head",
+    "F4-Landing:55:chest",
+    "F4-Landing:55:head",
+    "F4-Living:13:chest",
+    "F4-Living:15:chest",
+    "F4-Living:8:chest",
+    "F4-Living:13:head",
+    "F4-Living:15:head",
+    "F4-Living:8:head",
+    "F4-Landing:56:chest",
+    "F4-Landing:56:head",
+    "F4-Living:7:chest",
+    "F4-Living:9:chest",
+    "F4-Living:7:head",
+    "F4-Living:9:head",
+    "F4-Open-lounge:52:chest",
+    "F4-Open-lounge:52:head",
+    "F4-shell:57:chest"
+   ],
+   "position": [
+    8.9075,
+    1.2,
+    -6.0717
+   ],
+   "day": [
+    0.04332,
+    0.0351,
+    0.02926
+   ],
+   "lower": [
+    0.8032,
+    0.66022,
+    0.50423
+   ],
+   "upper": [
+    0.02838,
+    0.02218,
+    0.01551
+   ],
+   "column": 14
+  },
+  {
+   "id": "F4-Living:14:head",
+   "room": "F4-Living",
+   "level": "head",
+   "plan": [
+    8.9075,
+    6.0717,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:14:chest",
+    "F4-Landing:55:head",
+    "F4-Landing:55:chest",
+    "F4-Living:13:head",
+    "F4-Living:15:head",
+    "F4-Living:8:head",
+    "F4-Living:13:chest",
+    "F4-Living:15:chest",
+    "F4-Living:8:chest",
+    "F4-Landing:56:head",
+    "F4-Landing:56:chest",
+    "F4-Living:7:head",
+    "F4-Living:7:chest",
+    "F4-Living:9:chest",
+    "F4-Open-lounge:52:head",
+    "F4-shell:57:chest",
+    "F4-Open-lounge:52:chest",
+    "F4-shell:57:head"
+   ],
+   "position": [
+    8.9075,
+    1.65,
+    -6.0717
+   ],
+   "day": [
+    0.04302,
+    0.03495,
+    0.02859
+   ],
+   "lower": [
+    0.63442,
+    0.50502,
+    0.36711
+   ],
+   "upper": [
+    0.01708,
+    0.01193,
+    0.00701
+   ],
+   "column": 14
+  },
+  {
+   "id": "F4-Living:15:chest",
+   "room": "F4-Living",
+   "level": "chest",
+   "plan": [
+    9.9425,
+    6.0717,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:15:head",
+    "F4-Landing:56:chest",
+    "F4-Landing:56:head",
+    "F4-Living:14:chest",
+    "F4-Living:16:chest",
+    "F4-Living:9:chest",
+    "F4-Living:14:head",
+    "F4-Living:16:head",
+    "F4-Living:9:head",
+    "F4-Landing:55:chest",
+    "F4-Landing:55:head",
+    "F4-Living:10:chest",
+    "F4-Living:8:chest",
+    "F4-Living:10:head",
+    "F4-Living:8:head"
+   ],
+   "position": [
+    9.9425,
+    1.2,
+    -6.0717
+   ],
+   "day": [
+    0.04079,
+    0.03389,
+    0.02889
+   ],
+   "lower": [
+    0.72339,
+    0.59433,
+    0.44678
+   ],
+   "upper": [
+    0.01386,
+    0.00946,
+    0.00562
+   ],
+   "column": 15
+  },
+  {
+   "id": "F4-Living:15:head",
+   "room": "F4-Living",
+   "level": "head",
+   "plan": [
+    9.9425,
+    6.0717,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:15:chest",
+    "F4-Landing:56:head",
+    "F4-Landing:56:chest",
+    "F4-Living:14:head",
+    "F4-Living:16:head",
+    "F4-Living:9:head",
+    "F4-Living:14:chest",
+    "F4-Living:16:chest",
+    "F4-Living:9:chest",
+    "F4-Landing:55:head",
+    "F4-Landing:55:chest",
+    "F4-Living:10:head",
+    "F4-Living:10:chest",
+    "F4-Living:8:chest"
+   ],
+   "position": [
+    9.9425,
+    1.65,
+    -6.0717
+   ],
+   "day": [
+    0.04287,
+    0.03485,
+    0.02851
+   ],
+   "lower": [
+    0.62639,
+    0.50343,
+    0.36776
+   ],
+   "upper": [
+    0.01318,
+    0.00868,
+    0.00493
+   ],
+   "column": 15
+  },
+  {
+   "id": "F4-Living:16:chest",
+   "room": "F4-Living",
+   "level": "chest",
+   "plan": [
+    10.9775,
+    6.0717,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:16:head",
+    "F4-Living:15:chest",
+    "F4-Living:17:chest",
+    "F4-Living:10:chest",
+    "F4-Living:15:head",
+    "F4-Living:17:head",
+    "F4-Landing:56:chest",
+    "F4-Living:10:head",
+    "F4-Landing:56:head",
+    "F4-Hall:49:chest",
+    "F4-Hall:49:head",
+    "F4-Living:11:chest",
+    "F4-Living:9:chest",
+    "F4-Living:11:head",
+    "F4-Living:9:head",
+    "F4-Hall:50:chest",
+    "F4-Hall:50:head"
+   ],
+   "position": [
+    10.9775,
+    1.2,
+    -6.0717
+   ],
+   "day": [
+    0.03909,
+    0.03162,
+    0.02625
+   ],
+   "lower": [
+    0.72468,
+    0.59774,
+    0.45012
+   ],
+   "upper": [
+    0.00587,
+    0.00391,
+    0.00222
+   ],
+   "column": 16
+  },
+  {
+   "id": "F4-Living:16:head",
+   "room": "F4-Living",
+   "level": "head",
+   "plan": [
+    10.9775,
+    6.0717,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:16:chest",
+    "F4-Living:15:head",
+    "F4-Living:17:head",
+    "F4-Living:10:head",
+    "F4-Living:15:chest",
+    "F4-Living:17:chest",
+    "F4-Landing:56:head",
+    "F4-Living:10:chest",
+    "F4-Landing:56:chest",
+    "F4-Hall:49:head",
+    "F4-Hall:49:chest",
+    "F4-Living:11:head",
+    "F4-Living:9:head",
+    "F4-Living:11:chest",
+    "F4-Living:9:chest",
+    "F4-Hall:50:head",
+    "F4-Hall:50:chest"
+   ],
+   "position": [
+    10.9775,
+    1.65,
+    -6.0717
+   ],
+   "day": [
+    0.03729,
+    0.02996,
+    0.02449
+   ],
+   "lower": [
+    0.78417,
+    0.65742,
+    0.50488
+   ],
+   "upper": [
+    0.00659,
+    0.00407,
+    0.0022
+   ],
+   "column": 16
+  },
+  {
+   "id": "F4-Living:17:chest",
+   "room": "F4-Living",
+   "level": "chest",
+   "plan": [
+    12.0125,
+    6.0717,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:17:head",
+    "F4-Living:16:chest",
+    "F4-Living:11:chest",
+    "F4-Living:16:head",
+    "F4-Living:11:head",
+    "F4-Hall:50:chest",
+    "F4-Hall:50:head",
+    "F4-Hall:49:chest",
+    "F4-Living:10:chest",
+    "F4-Hall:49:head",
+    "F4-Living:10:head"
+   ],
+   "position": [
+    12.0125,
+    1.2,
+    -6.0717
+   ],
+   "day": [
+    0.03347,
+    0.02719,
+    0.02244
+   ],
+   "lower": [
+    0.66148,
+    0.5539,
+    0.4147
+   ],
+   "upper": [
+    0.00222,
+    0.00154,
+    0.00087
+   ],
+   "column": 17
+  },
+  {
+   "id": "F4-Living:17:head",
+   "room": "F4-Living",
+   "level": "head",
+   "plan": [
+    12.0125,
+    6.0717,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:17:chest",
+    "F4-Living:16:head",
+    "F4-Living:11:head",
+    "F4-Living:16:chest",
+    "F4-Living:11:chest",
+    "F4-Hall:50:head",
+    "F4-Hall:50:chest",
+    "F4-Hall:49:head",
+    "F4-Living:10:head",
+    "F4-Hall:49:chest",
+    "F4-Living:10:chest"
+   ],
+   "position": [
+    12.0125,
+    1.65,
+    -6.0717
+   ],
+   "day": [
+    0.03367,
+    0.02702,
+    0.02162
+   ],
+   "lower": [
+    0.74083,
+    0.62175,
+    0.46784
+   ],
+   "upper": [
+    0.00344,
+    0.0023,
+    0.00122
+   ],
+   "column": 17
+  },
+  {
+   "id": "F4-Living:18:chest",
+   "room": "F4-Living",
+   "level": "chest",
+   "plan": [
+    5.72,
+    4.04,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:18:head",
+    "F4-Living:0:chest",
+    "F4-Dining:31:chest",
+    "F4-Living:0:head",
+    "F4-Dining:31:head",
+    "F4-Dining:32:chest",
+    "F4-Dining:32:head",
+    "F4-Living:6:chest",
+    "F4-Living:6:head"
+   ],
+   "position": [
+    5.72,
+    1.2,
+    -4.04
+   ],
+   "day": [
+    0.06198,
+    0.05135,
+    0.044
+   ],
+   "lower": [
+    0.3306,
+    0.26101,
+    0.18094
+   ],
+   "upper": [
+    0.00233,
+    0.00159,
+    0.0009
+   ],
+   "column": 18
+  },
+  {
+   "id": "F4-Living:18:head",
+   "room": "F4-Living",
+   "level": "head",
+   "plan": [
+    5.72,
+    4.04,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Living:18:chest",
+    "F4-Living:0:head",
+    "F4-Dining:31:head",
+    "F4-Living:0:chest",
+    "F4-Dining:31:chest",
+    "F4-Dining:32:head",
+    "F4-Dining:32:chest",
+    "F4-Living:6:head",
+    "F4-Living:6:chest"
+   ],
+   "position": [
+    5.72,
+    1.65,
+    -4.04
+   ],
+   "day": [
+    0.06707,
+    0.055,
+    0.04478
+   ],
+   "lower": [
+    0.33656,
+    0.26512,
+    0.1824
+   ],
+   "upper": [
+    0.00137,
+    0.00089,
+    0.00049
+   ],
+   "column": 18
+  },
+  {
+   "id": "F4-Dining:19:chest",
+   "room": "F4-Dining",
+   "level": "chest",
+   "plan": [
+    5.5808,
+    0.7383,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:19:head",
+    "F4-Dining:20:chest",
+    "F4-Dining:20:head",
+    "F4-Dining:25:chest",
+    "F4-Dining:25:head",
+    "F4-Dining:26:chest",
+    "F4-Dining:26:head"
+   ],
+   "position": [
+    5.5808,
+    1.2,
+    -0.7383
+   ],
+   "day": [
+    0.13139,
+    0.11432,
+    0.10474
+   ],
+   "lower": [
+    0.22134,
+    0.17233,
+    0.11215
+   ],
+   "upper": [
+    0.00101,
+    0.00065,
+    0.00035
+   ],
+   "column": 19
+  },
+  {
+   "id": "F4-Dining:19:head",
+   "room": "F4-Dining",
+   "level": "head",
+   "plan": [
+    5.5808,
+    0.7383,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:19:chest",
+    "F4-Dining:20:head",
+    "F4-Dining:20:chest",
+    "F4-Dining:25:head",
+    "F4-Dining:25:chest",
+    "F4-Dining:26:head",
+    "F4-Dining:26:chest"
+   ],
+   "position": [
+    5.5808,
+    1.65,
+    -0.7383
+   ],
+   "day": [
+    0.13209,
+    0.11363,
+    0.10015
+   ],
+   "lower": [
+    0.2704,
+    0.2136,
+    0.14077
+   ],
+   "upper": [
+    0.00097,
+    0.00061,
+    0.00032
+   ],
+   "column": 19
+  },
+  {
+   "id": "F4-Dining:20:chest",
+   "room": "F4-Dining",
+   "level": "chest",
+   "plan": [
+    6.5025,
+    0.7383,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:20:head",
+    "F4-Dining:19:chest",
+    "F4-Dining:21:chest",
+    "F4-Dining:19:head",
+    "F4-Dining:21:head",
+    "F4-Dining:26:chest",
+    "F4-Dining:26:head",
+    "F4-Dining:25:chest",
+    "F4-Dining:27:chest",
+    "F4-Dining:25:head",
+    "F4-Dining:27:head"
+   ],
+   "position": [
+    6.5025,
+    1.2,
+    -0.7383
+   ],
+   "day": [
+    0.17984,
+    0.17109,
+    0.18242
+   ],
+   "lower": [
+    0.21094,
+    0.16712,
+    0.11182
+   ],
+   "upper": [
+    0.00201,
+    0.0014,
+    0.0008
+   ],
+   "column": 20
+  },
+  {
+   "id": "F4-Dining:20:head",
+   "room": "F4-Dining",
+   "level": "head",
+   "plan": [
+    6.5025,
+    0.7383,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:20:chest",
+    "F4-Dining:19:head",
+    "F4-Dining:21:head",
+    "F4-Dining:19:chest",
+    "F4-Dining:21:chest",
+    "F4-Dining:26:head",
+    "F4-Dining:26:chest",
+    "F4-Dining:25:head",
+    "F4-Dining:27:head",
+    "F4-Dining:25:chest",
+    "F4-Dining:27:chest"
+   ],
+   "position": [
+    6.5025,
+    1.65,
+    -0.7383
+   ],
+   "day": [
+    0.16526,
+    0.15573,
+    0.1626
+   ],
+   "lower": [
+    0.24486,
+    0.19571,
+    0.1322
+   ],
+   "upper": [
+    0.00135,
+    0.00092,
+    0.00052
+   ],
+   "column": 20
+  },
+  {
+   "id": "F4-Dining:21:chest",
+   "room": "F4-Dining",
+   "level": "chest",
+   "plan": [
+    7.4242,
+    0.7383,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:21:head",
+    "F4-Dining:22:chest",
+    "F4-Dining:20:chest",
+    "F4-Dining:22:head",
+    "F4-Dining:20:head",
+    "F4-Dining:27:chest",
+    "F4-Dining:27:head",
+    "F4-Dining:28:chest",
+    "F4-Dining:26:chest",
+    "F4-Dining:28:head",
+    "F4-Dining:26:head"
+   ],
+   "position": [
+    7.4242,
+    1.2,
+    -0.7383
+   ],
+   "day": [
+    0.21695,
+    0.20893,
+    0.22347
+   ],
+   "lower": [
+    0.2016,
+    0.16035,
+    0.10791
+   ],
+   "upper": [
+    0.00117,
+    0.00084,
+    0.00049
+   ],
+   "column": 21
+  },
+  {
+   "id": "F4-Dining:21:head",
+   "room": "F4-Dining",
+   "level": "head",
+   "plan": [
+    7.4242,
+    0.7383,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:21:chest",
+    "F4-Dining:22:head",
+    "F4-Dining:20:head",
+    "F4-Dining:22:chest",
+    "F4-Dining:20:chest",
+    "F4-Dining:27:head",
+    "F4-Dining:27:chest",
+    "F4-Dining:28:head",
+    "F4-Dining:26:head",
+    "F4-Dining:28:chest",
+    "F4-Dining:26:chest"
+   ],
+   "position": [
+    7.4242,
+    1.65,
+    -0.7383
+   ],
+   "day": [
+    0.18618,
+    0.17844,
+    0.18837
+   ],
+   "lower": [
+    0.23286,
+    0.18576,
+    0.12534
+   ],
+   "upper": [
+    0.00132,
+    0.00093,
+    0.00055
+   ],
+   "column": 21
+  },
+  {
+   "id": "F4-Dining:22:chest",
+   "room": "F4-Dining",
+   "level": "chest",
+   "plan": [
+    8.3458,
+    0.7383,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:22:head",
+    "F4-Dining:21:chest",
+    "F4-Dining:23:chest",
+    "F4-Dining:21:head",
+    "F4-Dining:23:head",
+    "F4-Dining:28:chest",
+    "F4-Dining:28:head",
+    "F4-Dining:27:chest",
+    "F4-Dining:29:chest",
+    "F4-Dining:27:head",
+    "F4-Dining:29:head"
+   ],
+   "position": [
+    8.3458,
+    1.2,
+    -0.7383
+   ],
+   "day": [
+    0.23065,
+    0.22396,
+    0.23765
+   ],
+   "lower": [
+    0.23659,
+    0.19172,
+    0.13281
+   ],
+   "upper": [
+    0.00121,
+    0.00076,
+    0.0004
+   ],
+   "column": 22
+  },
+  {
+   "id": "F4-Dining:22:head",
+   "room": "F4-Dining",
+   "level": "head",
+   "plan": [
+    8.3458,
+    0.7383,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:22:chest",
+    "F4-Dining:21:head",
+    "F4-Dining:23:head",
+    "F4-Dining:21:chest",
+    "F4-Dining:23:chest",
+    "F4-Dining:28:head",
+    "F4-Dining:28:chest",
+    "F4-Dining:27:head",
+    "F4-Dining:29:head",
+    "F4-Dining:27:chest",
+    "F4-Dining:29:chest"
+   ],
+   "position": [
+    8.3458,
+    1.65,
+    -0.7383
+   ],
+   "day": [
+    0.20306,
+    0.19409,
+    0.20181
+   ],
+   "lower": [
+    0.24275,
+    0.19722,
+    0.13728
+   ],
+   "upper": [
+    0.00116,
+    0.00081,
+    0.00047
+   ],
+   "column": 22
+  },
+  {
+   "id": "F4-Dining:23:chest",
+   "room": "F4-Dining",
+   "level": "chest",
+   "plan": [
+    9.2675,
+    0.7383,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:23:head",
+    "F4-Dining:22:chest",
+    "F4-Dining:24:chest",
+    "F4-Dining:22:head",
+    "F4-Dining:24:head",
+    "F4-Dining:29:chest",
+    "F4-Dining:29:head",
+    "F4-Dining:28:chest",
+    "F4-Dining:30:chest",
+    "F4-Dining:28:head",
+    "F4-Dining:30:head"
+   ],
+   "position": [
+    9.2675,
+    1.2,
+    -0.7383
+   ],
+   "day": [
+    0.23839,
+    0.23021,
+    0.24379
+   ],
+   "lower": [
+    0.30488,
+    0.25624,
+    0.18924
+   ],
+   "upper": [
+    0.00099,
+    0.00065,
+    0.00034
+   ],
+   "column": 23
+  },
+  {
+   "id": "F4-Dining:23:head",
+   "room": "F4-Dining",
+   "level": "head",
+   "plan": [
+    9.2675,
+    0.7383,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:23:chest",
+    "F4-Dining:22:head",
+    "F4-Dining:24:head",
+    "F4-Dining:22:chest",
+    "F4-Dining:24:chest",
+    "F4-Dining:29:head",
+    "F4-Dining:29:chest",
+    "F4-Dining:28:head",
+    "F4-Dining:30:head",
+    "F4-Dining:28:chest",
+    "F4-Dining:30:chest"
+   ],
+   "position": [
+    9.2675,
+    1.65,
+    -0.7383
+   ],
+   "day": [
+    0.21023,
+    0.20112,
+    0.20829
+   ],
+   "lower": [
+    0.36288,
+    0.30873,
+    0.23354
+   ],
+   "upper": [
+    0.00132,
+    0.00086,
+    0.00047
+   ],
+   "column": 23
+  },
+  {
+   "id": "F4-Dining:24:chest",
+   "room": "F4-Dining",
+   "level": "chest",
+   "plan": [
+    10.1892,
+    0.7383,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:24:head",
+    "F4-Dining:23:chest",
+    "F4-Kitchen:37:chest",
+    "F4-Dining:23:head",
+    "F4-Dining:30:chest",
+    "F4-Kitchen:37:head",
+    "F4-Dining:30:head",
+    "F4-Dining:29:chest",
+    "F4-Kitchen:41:chest",
+    "F4-Dining:29:head",
+    "F4-Kitchen:41:head"
+   ],
+   "position": [
+    10.1892,
+    1.2,
+    -0.7383
+   ],
+   "day": [
+    0.23908,
+    0.22841,
+    0.23335
+   ],
+   "lower": [
+    0.36963,
+    0.31495,
+    0.23776
+   ],
+   "upper": [
+    0.00094,
+    0.00058,
+    0.00031
+   ],
+   "column": 24
+  },
+  {
+   "id": "F4-Dining:24:head",
+   "room": "F4-Dining",
+   "level": "head",
+   "plan": [
+    10.1892,
+    0.7383,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:24:chest",
+    "F4-Dining:23:head",
+    "F4-Kitchen:37:head",
+    "F4-Dining:23:chest",
+    "F4-Dining:30:head",
+    "F4-Kitchen:37:chest",
+    "F4-Dining:30:chest",
+    "F4-Dining:29:head",
+    "F4-Kitchen:41:head",
+    "F4-Dining:29:chest",
+    "F4-Kitchen:41:chest"
+   ],
+   "position": [
+    10.1892,
+    1.65,
+    -0.7383
+   ],
+   "day": [
+    0.21529,
+    0.20309,
+    0.2037
+   ],
+   "lower": [
+    0.46307,
+    0.3996,
+    0.30764
+   ],
+   "upper": [
+    0.00117,
+    0.00085,
+    0.0005
+   ],
+   "column": 24
+  },
+  {
+   "id": "F4-Dining:25:chest",
+   "room": "F4-Dining",
+   "level": "chest",
+   "plan": [
+    5.5808,
+    1.815,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:25:head",
+    "F4-Dining:26:chest",
+    "F4-Dining:26:head",
+    "F4-Dining:19:chest",
+    "F4-Dining:31:chest",
+    "F4-Dining:19:head",
+    "F4-Dining:31:head",
+    "F4-Dining:20:chest",
+    "F4-Dining:32:chest",
+    "F4-Dining:20:head",
+    "F4-Dining:32:head"
+   ],
+   "position": [
+    5.5808,
+    1.2,
+    -1.815
+   ],
+   "day": [
+    0.08363,
+    0.07307,
+    0.06705
+   ],
+   "lower": [
+    0.25096,
+    0.20046,
+    0.13886
+   ],
+   "upper": [
+    0.00164,
+    0.00115,
+    0.00064
+   ],
+   "column": 25
+  },
+  {
+   "id": "F4-Dining:25:head",
+   "room": "F4-Dining",
+   "level": "head",
+   "plan": [
+    5.5808,
+    1.815,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:25:chest",
+    "F4-Dining:26:head",
+    "F4-Dining:26:chest",
+    "F4-Dining:19:head",
+    "F4-Dining:31:head",
+    "F4-Dining:19:chest",
+    "F4-Dining:31:chest",
+    "F4-Dining:20:head",
+    "F4-Dining:32:head",
+    "F4-Dining:20:chest",
+    "F4-Dining:32:chest"
+   ],
+   "position": [
+    5.5808,
+    1.65,
+    -1.815
+   ],
+   "day": [
+    0.09775,
+    0.08328,
+    0.07235
+   ],
+   "lower": [
+    0.32413,
+    0.26177,
+    0.18039
+   ],
+   "upper": [
+    0.00135,
+    0.00098,
+    0.00057
+   ],
+   "column": 25
+  },
+  {
+   "id": "F4-Dining:26:chest",
+   "room": "F4-Dining",
+   "level": "chest",
+   "plan": [
+    6.5025,
+    1.815,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:26:head",
+    "F4-Dining:25:chest",
+    "F4-Dining:27:chest",
+    "F4-Dining:25:head",
+    "F4-Dining:27:head",
+    "F4-Dining:20:chest",
+    "F4-Dining:32:chest",
+    "F4-Dining:20:head",
+    "F4-Dining:32:head",
+    "F4-Dining:19:chest",
+    "F4-Dining:21:chest",
+    "F4-Dining:31:chest",
+    "F4-Dining:33:chest",
+    "F4-Dining:19:head",
+    "F4-Dining:21:head",
+    "F4-Dining:31:head",
+    "F4-Dining:33:head"
+   ],
+   "position": [
+    6.5025,
+    1.2,
+    -1.815
+   ],
+   "day": [
+    0.10792,
+    0.09763,
+    0.09415
+   ],
+   "lower": [
+    0.33265,
+    0.26669,
+    0.18444
+   ],
+   "upper": [
+    0.00152,
+    0.00105,
+    0.00057
+   ],
+   "column": 26
+  },
+  {
+   "id": "F4-Dining:26:head",
+   "room": "F4-Dining",
+   "level": "head",
+   "plan": [
+    6.5025,
+    1.815,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:26:chest",
+    "F4-Dining:25:head",
+    "F4-Dining:27:head",
+    "F4-Dining:25:chest",
+    "F4-Dining:27:chest",
+    "F4-Dining:20:head",
+    "F4-Dining:32:head",
+    "F4-Dining:20:chest",
+    "F4-Dining:32:chest",
+    "F4-Dining:19:head",
+    "F4-Dining:21:head",
+    "F4-Dining:31:head",
+    "F4-Dining:33:head",
+    "F4-Dining:19:chest",
+    "F4-Dining:21:chest",
+    "F4-Dining:31:chest",
+    "F4-Dining:33:chest"
+   ],
+   "position": [
+    6.5025,
+    1.65,
+    -1.815
+   ],
+   "day": [
+    0.11611,
+    0.10183,
+    0.09303
+   ],
+   "lower": [
+    0.34325,
+    0.27607,
+    0.19099
+   ],
+   "upper": [
+    0.00258,
+    0.00182,
+    0.00105
+   ],
+   "column": 26
+  },
+  {
+   "id": "F4-Dining:27:chest",
+   "room": "F4-Dining",
+   "level": "chest",
+   "plan": [
+    7.4242,
+    1.815,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:27:head",
+    "F4-Dining:28:chest",
+    "F4-Dining:26:chest",
+    "F4-Dining:28:head",
+    "F4-Dining:26:head",
+    "F4-Dining:21:chest",
+    "F4-Dining:33:chest",
+    "F4-Dining:21:head",
+    "F4-Dining:33:head",
+    "F4-Dining:22:chest",
+    "F4-Dining:34:chest",
+    "F4-Dining:20:chest",
+    "F4-Dining:32:chest",
+    "F4-Dining:22:head",
+    "F4-Dining:34:head",
+    "F4-Dining:20:head",
+    "F4-Dining:32:head"
+   ],
+   "position": [
+    7.4242,
+    1.2,
+    -1.815
+   ],
+   "day": [
+    0.12598,
+    0.11737,
+    0.11718
+   ],
+   "lower": [
+    0.29223,
+    0.23265,
+    0.15846
+   ],
+   "upper": [
+    0.00183,
+    0.00119,
+    0.00063
+   ],
+   "column": 27
+  },
+  {
+   "id": "F4-Dining:27:head",
+   "room": "F4-Dining",
+   "level": "head",
+   "plan": [
+    7.4242,
+    1.815,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:27:chest",
+    "F4-Dining:28:head",
+    "F4-Dining:26:head",
+    "F4-Dining:28:chest",
+    "F4-Dining:26:chest",
+    "F4-Dining:21:head",
+    "F4-Dining:33:head",
+    "F4-Dining:21:chest",
+    "F4-Dining:33:chest",
+    "F4-Dining:22:head",
+    "F4-Dining:34:head",
+    "F4-Dining:20:head",
+    "F4-Dining:32:head",
+    "F4-Dining:22:chest",
+    "F4-Dining:34:chest",
+    "F4-Dining:20:chest",
+    "F4-Dining:32:chest"
+   ],
+   "position": [
+    7.4242,
+    1.65,
+    -1.815
+   ],
+   "day": [
+    0.13104,
+    0.1186,
+    0.11137
+   ],
+   "lower": [
+    0.2936,
+    0.23145,
+    0.1545
+   ],
+   "upper": [
+    0.00218,
+    0.00131,
+    0.00067
+   ],
+   "column": 27
+  },
+  {
+   "id": "F4-Dining:28:chest",
+   "room": "F4-Dining",
+   "level": "chest",
+   "plan": [
+    8.3458,
+    1.815,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:28:head",
+    "F4-Dining:27:chest",
+    "F4-Dining:29:chest",
+    "F4-Dining:27:head",
+    "F4-Dining:29:head",
+    "F4-Dining:22:chest",
+    "F4-Dining:34:chest",
+    "F4-Dining:22:head",
+    "F4-Dining:34:head",
+    "F4-Dining:21:chest",
+    "F4-Dining:33:chest",
+    "F4-Dining:23:chest",
+    "F4-Dining:35:chest",
+    "F4-Dining:21:head",
+    "F4-Dining:33:head",
+    "F4-Dining:23:head",
+    "F4-Dining:35:head"
+   ],
+   "position": [
+    8.3458,
+    1.2,
+    -1.815
+   ],
+   "day": [
+    0.13964,
+    0.13246,
+    0.13364
+   ],
+   "lower": [
+    0.31682,
+    0.25495,
+    0.17633
+   ],
+   "upper": [
+    0.00237,
+    0.00167,
+    0.00095
+   ],
+   "column": 28
+  },
+  {
+   "id": "F4-Dining:28:head",
+   "room": "F4-Dining",
+   "level": "head",
+   "plan": [
+    8.3458,
+    1.815,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:28:chest",
+    "F4-Dining:27:head",
+    "F4-Dining:29:head",
+    "F4-Dining:27:chest",
+    "F4-Dining:29:chest",
+    "F4-Dining:22:head",
+    "F4-Dining:34:head",
+    "F4-Dining:22:chest",
+    "F4-Dining:34:chest",
+    "F4-Dining:21:head",
+    "F4-Dining:33:head",
+    "F4-Dining:23:head",
+    "F4-Dining:35:head",
+    "F4-Dining:21:chest",
+    "F4-Dining:33:chest",
+    "F4-Dining:23:chest",
+    "F4-Dining:35:chest"
+   ],
+   "position": [
+    8.3458,
+    1.65,
+    -1.815
+   ],
+   "day": [
+    0.14661,
+    0.13245,
+    0.12456
+   ],
+   "lower": [
+    0.30883,
+    0.24746,
+    0.16742
+   ],
+   "upper": [
+    0.00171,
+    0.0012,
+    0.0007
+   ],
+   "column": 28
+  },
+  {
+   "id": "F4-Dining:29:chest",
+   "room": "F4-Dining",
+   "level": "chest",
+   "plan": [
+    9.2675,
+    1.815,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:29:head",
+    "F4-Dining:28:chest",
+    "F4-Dining:30:chest",
+    "F4-Dining:28:head",
+    "F4-Dining:30:head",
+    "F4-Dining:23:chest",
+    "F4-Dining:35:chest",
+    "F4-Dining:23:head",
+    "F4-Dining:35:head",
+    "F4-Dining:22:chest",
+    "F4-Dining:24:chest",
+    "F4-Dining:34:chest",
+    "F4-Dining:36:chest",
+    "F4-Dining:22:head",
+    "F4-Dining:24:head",
+    "F4-Dining:34:head",
+    "F4-Dining:36:head"
+   ],
+   "position": [
+    9.2675,
+    1.2,
+    -1.815
+   ],
+   "day": [
+    0.15656,
+    0.14629,
+    0.1443
+   ],
+   "lower": [
+    0.40213,
+    0.33404,
+    0.24211
+   ],
+   "upper": [
+    0.00206,
+    0.00137,
+    0.00075
+   ],
+   "column": 29
+  },
+  {
+   "id": "F4-Dining:29:head",
+   "room": "F4-Dining",
+   "level": "head",
+   "plan": [
+    9.2675,
+    1.815,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:29:chest",
+    "F4-Dining:28:head",
+    "F4-Dining:30:head",
+    "F4-Dining:28:chest",
+    "F4-Dining:30:chest",
+    "F4-Dining:23:head",
+    "F4-Dining:35:head",
+    "F4-Dining:23:chest",
+    "F4-Dining:35:chest",
+    "F4-Dining:22:head",
+    "F4-Dining:24:head",
+    "F4-Dining:34:head",
+    "F4-Dining:36:head",
+    "F4-Dining:22:chest",
+    "F4-Dining:24:chest",
+    "F4-Dining:34:chest",
+    "F4-Dining:36:chest"
+   ],
+   "position": [
+    9.2675,
+    1.65,
+    -1.815
+   ],
+   "day": [
+    0.15716,
+    0.14201,
+    0.13243
+   ],
+   "lower": [
+    0.40193,
+    0.33432,
+    0.2428
+   ],
+   "upper": [
+    0.00149,
+    0.00101,
+    0.00055
+   ],
+   "column": 29
+  },
+  {
+   "id": "F4-Dining:30:chest",
+   "room": "F4-Dining",
+   "level": "chest",
+   "plan": [
+    10.1892,
+    1.815,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:30:head",
+    "F4-Dining:29:chest",
+    "F4-Kitchen:41:chest",
+    "F4-Dining:29:head",
+    "F4-Dining:24:chest",
+    "F4-Dining:36:chest",
+    "F4-Kitchen:41:head",
+    "F4-Dining:24:head",
+    "F4-Dining:36:head",
+    "F4-Dining:23:chest",
+    "F4-Dining:35:chest",
+    "F4-Kitchen:37:chest",
+    "F4-Kitchen:45:chest",
+    "F4-Dining:23:head",
+    "F4-Dining:35:head",
+    "F4-Kitchen:37:head",
+    "F4-Kitchen:45:head"
+   ],
+   "position": [
+    10.1892,
+    1.2,
+    -1.815
+   ],
+   "day": [
+    0.15968,
+    0.14779,
+    0.14253
+   ],
+   "lower": [
+    0.42905,
+    0.36228,
+    0.2696
+   ],
+   "upper": [
+    0.00162,
+    0.00106,
+    0.00059
+   ],
+   "column": 30
+  },
+  {
+   "id": "F4-Dining:30:head",
+   "room": "F4-Dining",
+   "level": "head",
+   "plan": [
+    10.1892,
+    1.815,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:30:chest",
+    "F4-Dining:29:head",
+    "F4-Kitchen:41:head",
+    "F4-Dining:29:chest",
+    "F4-Dining:24:head",
+    "F4-Dining:36:head",
+    "F4-Kitchen:41:chest",
+    "F4-Dining:24:chest",
+    "F4-Dining:36:chest",
+    "F4-Dining:23:head",
+    "F4-Dining:35:head",
+    "F4-Kitchen:37:head",
+    "F4-Kitchen:45:head",
+    "F4-Dining:23:chest",
+    "F4-Dining:35:chest",
+    "F4-Kitchen:37:chest",
+    "F4-Kitchen:45:chest"
+   ],
+   "position": [
+    10.1892,
+    1.65,
+    -1.815
+   ],
+   "day": [
+    0.15879,
+    0.14381,
+    0.13196
+   ],
+   "lower": [
+    0.4477,
+    0.37617,
+    0.27804
+   ],
+   "upper": [
+    0.00181,
+    0.00121,
+    0.00066
+   ],
+   "column": 30
+  },
+  {
+   "id": "F4-Dining:31:chest",
+   "room": "F4-Dining",
+   "level": "chest",
+   "plan": [
+    5.5808,
+    2.8917,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:31:head",
+    "F4-Dining:32:chest",
+    "F4-Dining:32:head",
+    "F4-Dining:25:chest",
+    "F4-Living:18:chest",
+    "F4-Dining:25:head",
+    "F4-Living:18:head",
+    "F4-Dining:26:chest",
+    "F4-Dining:26:head",
+    "F4-Living:0:chest",
+    "F4-Living:0:head"
+   ],
+   "position": [
+    5.5808,
+    1.2,
+    -2.8917
+   ],
+   "day": [
+    0.06355,
+    0.05582,
+    0.04924
+   ],
+   "lower": [
+    0.29838,
+    0.24704,
+    0.17783
+   ],
+   "upper": [
+    0.00101,
+    0.00066,
+    0.00035
+   ],
+   "column": 31
+  },
+  {
+   "id": "F4-Dining:31:head",
+   "room": "F4-Dining",
+   "level": "head",
+   "plan": [
+    5.5808,
+    2.8917,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:31:chest",
+    "F4-Dining:32:head",
+    "F4-Dining:32:chest",
+    "F4-Dining:25:head",
+    "F4-Living:18:head",
+    "F4-Dining:25:chest",
+    "F4-Living:18:chest",
+    "F4-Dining:26:head",
+    "F4-Dining:26:chest",
+    "F4-Living:0:head",
+    "F4-Living:0:chest"
+   ],
+   "position": [
+    5.5808,
+    1.65,
+    -2.8917
+   ],
+   "day": [
+    0.07873,
+    0.06648,
+    0.05559
+   ],
+   "lower": [
+    0.43575,
+    0.36211,
+    0.26365
+   ],
+   "upper": [
+    0.00142,
+    0.00096,
+    0.00051
+   ],
+   "column": 31
+  },
+  {
+   "id": "F4-Dining:32:chest",
+   "room": "F4-Dining",
+   "level": "chest",
+   "plan": [
+    6.5025,
+    2.8917,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:32:head",
+    "F4-Dining:31:chest",
+    "F4-Dining:33:chest",
+    "F4-Dining:31:head",
+    "F4-Dining:33:head",
+    "F4-Dining:26:chest",
+    "F4-Living:0:chest",
+    "F4-Dining:26:head",
+    "F4-Living:0:head",
+    "F4-Living:18:chest",
+    "F4-Dining:25:chest",
+    "F4-Dining:27:chest",
+    "F4-Living:18:head",
+    "F4-Dining:25:head",
+    "F4-Dining:27:head",
+    "F4-Living:1:chest",
+    "F4-Living:1:head"
+   ],
+   "position": [
+    6.5025,
+    1.2,
+    -2.8917
+   ],
+   "day": [
+    0.07963,
+    0.06941,
+    0.06298
+   ],
+   "lower": [
+    0.42535,
+    0.35059,
+    0.25537
+   ],
+   "upper": [
+    0.00313,
+    0.00195,
+    0.00105
+   ],
+   "column": 32
+  },
+  {
+   "id": "F4-Dining:32:head",
+   "room": "F4-Dining",
+   "level": "head",
+   "plan": [
+    6.5025,
+    2.8917,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:32:chest",
+    "F4-Dining:31:head",
+    "F4-Dining:33:head",
+    "F4-Dining:31:chest",
+    "F4-Dining:33:chest",
+    "F4-Dining:26:head",
+    "F4-Living:0:head",
+    "F4-Dining:26:chest",
+    "F4-Living:0:chest",
+    "F4-Living:18:head",
+    "F4-Dining:25:head",
+    "F4-Dining:27:head",
+    "F4-Living:18:chest",
+    "F4-Dining:25:chest",
+    "F4-Dining:27:chest",
+    "F4-Living:1:head",
+    "F4-Living:1:chest"
+   ],
+   "position": [
+    6.5025,
+    1.65,
+    -2.8917
+   ],
+   "day": [
+    0.08408,
+    0.07237,
+    0.06272
+   ],
+   "lower": [
+    0.51269,
+    0.42876,
+    0.32128
+   ],
+   "upper": [
+    0.00194,
+    0.00131,
+    0.00073
+   ],
+   "column": 32
+  },
+  {
+   "id": "F4-Dining:33:chest",
+   "room": "F4-Dining",
+   "level": "chest",
+   "plan": [
+    7.4242,
+    2.8917,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:33:head",
+    "F4-Dining:34:chest",
+    "F4-Dining:32:chest",
+    "F4-Dining:34:head",
+    "F4-Dining:32:head",
+    "F4-Dining:27:chest",
+    "F4-Living:1:chest",
+    "F4-Dining:27:head",
+    "F4-Living:0:chest",
+    "F4-Living:1:head",
+    "F4-Living:0:head",
+    "F4-Dining:28:chest",
+    "F4-Dining:26:chest",
+    "F4-Dining:28:head",
+    "F4-Dining:26:head"
+   ],
+   "position": [
+    7.4242,
+    1.2,
+    -2.8917
+   ],
+   "day": [
+    0.08991,
+    0.08072,
+    0.07601
+   ],
+   "lower": [
+    0.39364,
+    0.322,
+    0.23151
+   ],
+   "upper": [
+    0.00275,
+    0.00193,
+    0.00108
+   ],
+   "column": 33
+  },
+  {
+   "id": "F4-Dining:33:head",
+   "room": "F4-Dining",
+   "level": "head",
+   "plan": [
+    7.4242,
+    2.8917,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:33:chest",
+    "F4-Dining:34:head",
+    "F4-Dining:32:head",
+    "F4-Dining:34:chest",
+    "F4-Dining:32:chest",
+    "F4-Dining:27:head",
+    "F4-Living:1:head",
+    "F4-Dining:27:chest",
+    "F4-Living:0:head",
+    "F4-Living:1:chest",
+    "F4-Living:0:chest",
+    "F4-Dining:28:head",
+    "F4-Dining:26:head",
+    "F4-Dining:28:chest",
+    "F4-Dining:26:chest"
+   ],
+   "position": [
+    7.4242,
+    1.65,
+    -2.8917
+   ],
+   "day": [
+    0.09224,
+    0.08098,
+    0.0719
+   ],
+   "lower": [
+    0.38813,
+    0.31225,
+    0.21991
+   ],
+   "upper": [
+    0.00331,
+    0.00242,
+    0.00142
+   ],
+   "column": 33
+  },
+  {
+   "id": "F4-Dining:34:chest",
+   "room": "F4-Dining",
+   "level": "chest",
+   "plan": [
+    8.3458,
+    2.8917,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:34:head",
+    "F4-Dining:33:chest",
+    "F4-Dining:35:chest",
+    "F4-Dining:33:head",
+    "F4-Dining:35:head",
+    "F4-Dining:28:chest",
+    "F4-Living:1:chest",
+    "F4-Dining:28:head",
+    "F4-Living:2:chest",
+    "F4-Living:1:head",
+    "F4-Living:2:head",
+    "F4-Dining:27:chest",
+    "F4-Dining:29:chest",
+    "F4-Dining:27:head",
+    "F4-Dining:29:head"
+   ],
+   "position": [
+    8.3458,
+    1.2,
+    -2.8917
+   ],
+   "day": [
+    0.09515,
+    0.08641,
+    0.08259
+   ],
+   "lower": [
+    0.39643,
+    0.32098,
+    0.22707
+   ],
+   "upper": [
+    0.00368,
+    0.00265,
+    0.00159
+   ],
+   "column": 34
+  },
+  {
+   "id": "F4-Dining:34:head",
+   "room": "F4-Dining",
+   "level": "head",
+   "plan": [
+    8.3458,
+    2.8917,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:34:chest",
+    "F4-Dining:33:head",
+    "F4-Dining:35:head",
+    "F4-Dining:33:chest",
+    "F4-Dining:35:chest",
+    "F4-Dining:28:head",
+    "F4-Living:1:head",
+    "F4-Dining:28:chest",
+    "F4-Living:2:head",
+    "F4-Living:1:chest",
+    "F4-Living:2:chest",
+    "F4-Dining:27:head",
+    "F4-Dining:29:head",
+    "F4-Dining:27:chest",
+    "F4-Dining:29:chest"
+   ],
+   "position": [
+    8.3458,
+    1.65,
+    -2.8917
+   ],
+   "day": [
+    0.10053,
+    0.08927,
+    0.0803
+   ],
+   "lower": [
+    0.36665,
+    0.29151,
+    0.19892
+   ],
+   "upper": [
+    0.00216,
+    0.00147,
+    0.00084
+   ],
+   "column": 34
+  },
+  {
+   "id": "F4-Dining:35:chest",
+   "room": "F4-Dining",
+   "level": "chest",
+   "plan": [
+    9.2675,
+    2.8917,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:35:head",
+    "F4-Dining:34:chest",
+    "F4-Dining:36:chest",
+    "F4-Dining:34:head",
+    "F4-Dining:36:head",
+    "F4-Dining:29:chest",
+    "F4-Living:2:chest",
+    "F4-Dining:29:head",
+    "F4-Living:2:head",
+    "F4-Living:3:chest",
+    "F4-Living:3:head",
+    "F4-Dining:28:chest",
+    "F4-Dining:30:chest",
+    "F4-Dining:28:head",
+    "F4-Dining:30:head",
+    "F4-Living:1:chest"
+   ],
+   "position": [
+    9.2675,
+    1.2,
+    -2.8917
+   ],
+   "day": [
+    0.10487,
+    0.09498,
+    0.08933
+   ],
+   "lower": [
+    0.45522,
+    0.37199,
+    0.26616
+   ],
+   "upper": [
+    0.00325,
+    0.00223,
+    0.0013
+   ],
+   "column": 35
+  },
+  {
+   "id": "F4-Dining:35:head",
+   "room": "F4-Dining",
+   "level": "head",
+   "plan": [
+    9.2675,
+    2.8917,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:35:chest",
+    "F4-Dining:34:head",
+    "F4-Dining:36:head",
+    "F4-Dining:34:chest",
+    "F4-Dining:36:chest",
+    "F4-Dining:29:head",
+    "F4-Living:2:head",
+    "F4-Dining:29:chest",
+    "F4-Living:2:chest",
+    "F4-Living:3:head",
+    "F4-Living:3:chest",
+    "F4-Dining:28:head",
+    "F4-Dining:30:head",
+    "F4-Dining:28:chest",
+    "F4-Dining:30:chest",
+    "F4-Living:1:head"
+   ],
+   "position": [
+    9.2675,
+    1.65,
+    -2.8917
+   ],
+   "day": [
+    0.1053,
+    0.09355,
+    0.08379
+   ],
+   "lower": [
+    0.45635,
+    0.37426,
+    0.27042
+   ],
+   "upper": [
+    0.00341,
+    0.00222,
+    0.00125
+   ],
+   "column": 35
+  },
+  {
+   "id": "F4-Dining:36:chest",
+   "room": "F4-Dining",
+   "level": "chest",
+   "plan": [
+    10.1892,
+    2.8917,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:36:head",
+    "F4-Dining:35:chest",
+    "F4-Kitchen:45:chest",
+    "F4-Dining:35:head",
+    "F4-Dining:30:chest",
+    "F4-Living:3:chest",
+    "F4-Kitchen:45:head",
+    "F4-Dining:30:head",
+    "F4-Living:3:head",
+    "F4-Living:4:chest",
+    "F4-Living:4:head",
+    "F4-Dining:29:chest",
+    "F4-Kitchen:41:chest",
+    "F4-Dining:29:head",
+    "F4-Kitchen:41:head",
+    "F4-Living:2:chest",
+    "F4-Living:2:head"
+   ],
+   "position": [
+    10.1892,
+    1.2,
+    -2.8917
+   ],
+   "day": [
+    0.10788,
+    0.09691,
+    0.08994
+   ],
+   "lower": [
+    0.50272,
+    0.41561,
+    0.30302
+   ],
+   "upper": [
+    0.00332,
+    0.00225,
+    0.00128
+   ],
+   "column": 36
+  },
+  {
+   "id": "F4-Dining:36:head",
+   "room": "F4-Dining",
+   "level": "head",
+   "plan": [
+    10.1892,
+    2.8917,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Dining:36:chest",
+    "F4-Dining:35:head",
+    "F4-Kitchen:45:head",
+    "F4-Dining:35:chest",
+    "F4-Dining:30:head",
+    "F4-Living:3:head",
+    "F4-Kitchen:45:chest",
+    "F4-Dining:30:chest",
+    "F4-Living:3:chest",
+    "F4-Living:4:head",
+    "F4-Living:4:chest",
+    "F4-Dining:29:head",
+    "F4-Kitchen:41:head",
+    "F4-Dining:29:chest",
+    "F4-Kitchen:41:chest",
+    "F4-Living:2:head",
+    "F4-Living:2:chest"
+   ],
+   "position": [
+    10.1892,
+    1.65,
+    -2.8917
+   ],
+   "day": [
+    0.10952,
+    0.0968,
+    0.08604
+   ],
+   "lower": [
+    0.53644,
+    0.44966,
+    0.33504
+   ],
+   "upper": [
+    0.0026,
+    0.00174,
+    0.00095
+   ],
+   "column": 36
+  },
+  {
+   "id": "F4-Kitchen:37:chest",
+   "room": "F4-Kitchen",
+   "level": "chest",
+   "plan": [
+    11.1875,
+    0.7383,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Kitchen:37:head",
+    "F4-Dining:24:chest",
+    "F4-Kitchen:38:chest",
+    "F4-Kitchen:41:chest",
+    "F4-Dining:24:head",
+    "F4-Kitchen:38:head",
+    "F4-Kitchen:41:head",
+    "F4-Dining:30:chest",
+    "F4-Kitchen:42:chest",
+    "F4-Dining:30:head",
+    "F4-Kitchen:42:head"
+   ],
+   "position": [
+    11.1875,
+    1.2,
+    -0.7383
+   ],
+   "day": [
+    0.2315,
+    0.21711,
+    0.20412
+   ],
+   "lower": [
+    0.50611,
+    0.43596,
+    0.32935
+   ],
+   "upper": [
+    0.00133,
+    0.00091,
+    0.00049
+   ],
+   "column": 37
+  },
+  {
+   "id": "F4-Kitchen:37:head",
+   "room": "F4-Kitchen",
+   "level": "head",
+   "plan": [
+    11.1875,
+    0.7383,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Kitchen:37:chest",
+    "F4-Dining:24:head",
+    "F4-Kitchen:38:head",
+    "F4-Kitchen:41:head",
+    "F4-Dining:24:chest",
+    "F4-Kitchen:38:chest",
+    "F4-Kitchen:41:chest",
+    "F4-Dining:30:head",
+    "F4-Kitchen:42:head",
+    "F4-Dining:30:chest",
+    "F4-Kitchen:42:chest"
+   ],
+   "position": [
+    11.1875,
+    1.65,
+    -0.7383
+   ],
+   "day": [
+    0.17497,
+    0.1594,
+    0.14411
+   ],
+   "lower": [
+    0.4653,
+    0.39399,
+    0.29136
+   ],
+   "upper": [
+    0.00099,
+    0.00062,
+    0.00032
+   ],
+   "column": 37
+  },
+  {
+   "id": "F4-Kitchen:38:chest",
+   "room": "F4-Kitchen",
+   "level": "chest",
+   "plan": [
+    12.2625,
+    0.7383,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Kitchen:38:head",
+    "F4-Kitchen:37:chest",
+    "F4-Kitchen:39:chest",
+    "F4-Kitchen:42:chest",
+    "F4-Kitchen:37:head",
+    "F4-Kitchen:39:head",
+    "F4-Kitchen:42:head",
+    "F4-Kitchen:41:chest",
+    "F4-Kitchen:43:chest",
+    "F4-Kitchen:41:head",
+    "F4-Kitchen:43:head"
+   ],
+   "position": [
+    12.2625,
+    1.2,
+    -0.7383
+   ],
+   "day": [
+    0.1811,
+    0.1784,
+    0.19138
+   ],
+   "lower": [
+    0.50367,
+    0.44127,
+    0.34307
+   ],
+   "upper": [
+    0.00111,
+    0.00077,
+    0.00042
+   ],
+   "column": 38
+  },
+  {
+   "id": "F4-Kitchen:38:head",
+   "room": "F4-Kitchen",
+   "level": "head",
+   "plan": [
+    12.2625,
+    0.7383,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Kitchen:38:chest",
+    "F4-Kitchen:37:head",
+    "F4-Kitchen:39:head",
+    "F4-Kitchen:42:head",
+    "F4-Kitchen:37:chest",
+    "F4-Kitchen:39:chest",
+    "F4-Kitchen:42:chest",
+    "F4-Kitchen:41:head",
+    "F4-Kitchen:43:head",
+    "F4-Kitchen:41:chest",
+    "F4-Kitchen:43:chest"
+   ],
+   "position": [
+    12.2625,
+    1.65,
+    -0.7383
+   ],
+   "day": [
+    0.19397,
+    0.1826,
+    0.18266
+   ],
+   "lower": [
+    0.50503,
+    0.43849,
+    0.33864
+   ],
+   "upper": [
+    0.00058,
+    0.00039,
+    0.00022
+   ],
+   "column": 38
+  },
+  {
+   "id": "F4-Kitchen:39:chest",
+   "room": "F4-Kitchen",
+   "level": "chest",
+   "plan": [
+    13.3375,
+    0.7383,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Kitchen:39:head",
+    "F4-Kitchen:38:chest",
+    "F4-Kitchen:40:chest",
+    "F4-Kitchen:43:chest",
+    "F4-Kitchen:38:head",
+    "F4-Kitchen:40:head",
+    "F4-Kitchen:43:head",
+    "F4-Kitchen:42:chest",
+    "F4-Kitchen:44:chest",
+    "F4-Kitchen:42:head",
+    "F4-Kitchen:44:head"
+   ],
+   "position": [
+    13.3375,
+    1.2,
+    -0.7383
+   ],
+   "day": [
+    0.25084,
+    0.24912,
+    0.26436
+   ],
+   "lower": [
+    0.46514,
+    0.40713,
+    0.31942
+   ],
+   "upper": [
+    0.00038,
+    0.00017,
+    6e-05
+   ],
+   "column": 39
+  },
+  {
+   "id": "F4-Kitchen:39:head",
+   "room": "F4-Kitchen",
+   "level": "head",
+   "plan": [
+    13.3375,
+    0.7383,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Kitchen:39:chest",
+    "F4-Kitchen:38:head",
+    "F4-Kitchen:40:head",
+    "F4-Kitchen:43:head",
+    "F4-Kitchen:38:chest",
+    "F4-Kitchen:40:chest",
+    "F4-Kitchen:43:chest",
+    "F4-Kitchen:42:head",
+    "F4-Kitchen:44:head",
+    "F4-Kitchen:42:chest",
+    "F4-Kitchen:44:chest"
+   ],
+   "position": [
+    13.3375,
+    1.65,
+    -0.7383
+   ],
+   "day": [
+    0.23661,
+    0.22608,
+    0.231
+   ],
+   "lower": [
+    0.50333,
+    0.43978,
+    0.34459
+   ],
+   "upper": [
+    0.00028,
+    0.0002,
+    0.00012
+   ],
+   "column": 39
+  },
+  {
+   "id": "F4-Kitchen:40:chest",
+   "room": "F4-Kitchen",
+   "level": "chest",
+   "plan": [
+    14.4125,
+    0.7383,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Kitchen:40:head",
+    "F4-Kitchen:39:chest",
+    "F4-Kitchen:44:chest",
+    "F4-Kitchen:39:head",
+    "F4-Kitchen:44:head",
+    "F4-Kitchen:43:chest",
+    "F4-Kitchen:43:head"
+   ],
+   "position": [
+    14.4125,
+    1.2,
+    -0.7383
+   ],
+   "day": [
+    0.40051,
+    0.38611,
+    0.37967
+   ],
+   "lower": [
+    0.39671,
+    0.33728,
+    0.25451
+   ],
+   "upper": [
+    0.00037,
+    0.00025,
+    0.00014
+   ],
+   "column": 40
+  },
+  {
+   "id": "F4-Kitchen:40:head",
+   "room": "F4-Kitchen",
+   "level": "head",
+   "plan": [
+    14.4125,
+    0.7383,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Kitchen:40:chest",
+    "F4-Kitchen:39:head",
+    "F4-Kitchen:44:head",
+    "F4-Kitchen:39:chest",
+    "F4-Kitchen:44:chest",
+    "F4-Kitchen:43:head",
+    "F4-Kitchen:43:chest"
+   ],
+   "position": [
+    14.4125,
+    1.65,
+    -0.7383
+   ],
+   "day": [
+    0.29064,
+    0.27217,
+    0.26516
+   ],
+   "lower": [
+    0.39928,
+    0.33581,
+    0.25064
+   ],
+   "upper": [
+    0.0007,
+    0.00053,
+    0.00034
+   ],
+   "column": 40
+  },
+  {
+   "id": "F4-Kitchen:41:chest",
+   "room": "F4-Kitchen",
+   "level": "chest",
+   "plan": [
+    11.1875,
+    1.815,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Kitchen:41:head",
+    "F4-Dining:30:chest",
+    "F4-Kitchen:42:chest",
+    "F4-Kitchen:37:chest",
+    "F4-Kitchen:45:chest",
+    "F4-Dining:30:head",
+    "F4-Kitchen:42:head",
+    "F4-Kitchen:37:head",
+    "F4-Kitchen:45:head",
+    "F4-Dining:24:chest",
+    "F4-Dining:36:chest",
+    "F4-Kitchen:38:chest",
+    "F4-Kitchen:46:chest",
+    "F4-Dining:24:head",
+    "F4-Dining:36:head",
+    "F4-Kitchen:38:head",
+    "F4-Kitchen:46:head"
+   ],
+   "position": [
+    11.1875,
+    1.2,
+    -1.815
+   ],
+   "day": [
+    0.13081,
+    0.1225,
+    0.12101
+   ],
+   "lower": [
+    0.52192,
+    0.45092,
+    0.34411
+   ],
+   "upper": [
+    0.00121,
+    0.00082,
+    0.00046
+   ],
+   "column": 41
+  },
+  {
+   "id": "F4-Kitchen:41:head",
+   "room": "F4-Kitchen",
+   "level": "head",
+   "plan": [
+    11.1875,
+    1.815,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Kitchen:41:chest",
+    "F4-Dining:30:head",
+    "F4-Kitchen:42:head",
+    "F4-Kitchen:37:head",
+    "F4-Kitchen:45:head",
+    "F4-Dining:30:chest",
+    "F4-Kitchen:42:chest",
+    "F4-Kitchen:37:chest",
+    "F4-Kitchen:45:chest",
+    "F4-Dining:24:head",
+    "F4-Dining:36:head",
+    "F4-Kitchen:38:head",
+    "F4-Kitchen:46:head",
+    "F4-Dining:24:chest",
+    "F4-Dining:36:chest",
+    "F4-Kitchen:38:chest",
+    "F4-Kitchen:46:chest"
+   ],
+   "position": [
+    11.1875,
+    1.65,
+    -1.815
+   ],
+   "day": [
+    0.14097,
+    0.12868,
+    0.1192
+   ],
+   "lower": [
+    0.48769,
+    0.41293,
+    0.30642
+   ],
+   "upper": [
+    0.00225,
+    0.00157,
+    0.00087
+   ],
+   "column": 41
+  },
+  {
+   "id": "F4-Kitchen:42:chest",
+   "room": "F4-Kitchen",
+   "level": "chest",
+   "plan": [
+    12.2625,
+    1.815,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Kitchen:42:head",
+    "F4-Kitchen:41:chest",
+    "F4-Kitchen:43:chest",
+    "F4-Kitchen:38:chest",
+    "F4-Kitchen:46:chest",
+    "F4-Kitchen:41:head",
+    "F4-Kitchen:43:head",
+    "F4-Kitchen:38:head",
+    "F4-Kitchen:46:head",
+    "F4-Kitchen:37:chest",
+    "F4-Kitchen:39:chest",
+    "F4-Kitchen:45:chest",
+    "F4-Kitchen:47:chest",
+    "F4-Kitchen:37:head",
+    "F4-Kitchen:39:head",
+    "F4-Kitchen:45:head",
+    "F4-Kitchen:47:head"
+   ],
+   "position": [
+    12.2625,
+    1.2,
+    -1.815
+   ],
+   "day": [
+    0.11322,
+    0.10654,
+    0.1049
+   ],
+   "lower": [
+    0.52448,
+    0.45842,
+    0.35565
+   ],
+   "upper": [
+    0.00089,
+    0.00062,
+    0.00036
+   ],
+   "column": 42
+  },
+  {
+   "id": "F4-Kitchen:42:head",
+   "room": "F4-Kitchen",
+   "level": "head",
+   "plan": [
+    12.2625,
+    1.815,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Kitchen:42:chest",
+    "F4-Kitchen:41:head",
+    "F4-Kitchen:43:head",
+    "F4-Kitchen:38:head",
+    "F4-Kitchen:46:head",
+    "F4-Kitchen:41:chest",
+    "F4-Kitchen:43:chest",
+    "F4-Kitchen:38:chest",
+    "F4-Kitchen:46:chest",
+    "F4-Kitchen:37:head",
+    "F4-Kitchen:39:head",
+    "F4-Kitchen:45:head",
+    "F4-Kitchen:47:head",
+    "F4-Kitchen:37:chest",
+    "F4-Kitchen:39:chest",
+    "F4-Kitchen:45:chest",
+    "F4-Kitchen:47:chest"
+   ],
+   "position": [
+    12.2625,
+    1.65,
+    -1.815
+   ],
+   "day": [
+    0.13211,
+    0.12146,
+    0.11234
+   ],
+   "lower": [
+    0.67784,
+    0.59707,
+    0.47165
+   ],
+   "upper": [
+    0.00099,
+    0.00065,
+    0.00035
+   ],
+   "column": 42
+  },
+  {
+   "id": "F4-Kitchen:43:chest",
+   "room": "F4-Kitchen",
+   "level": "chest",
+   "plan": [
+    13.3375,
+    1.815,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Kitchen:43:head",
+    "F4-Kitchen:42:chest",
+    "F4-Kitchen:44:chest",
+    "F4-Kitchen:39:chest",
+    "F4-Kitchen:47:chest",
+    "F4-Kitchen:42:head",
+    "F4-Kitchen:44:head",
+    "F4-Kitchen:39:head",
+    "F4-Kitchen:47:head",
+    "F4-Kitchen:48:chest",
+    "F4-Kitchen:48:head",
+    "F4-Kitchen:38:chest",
+    "F4-Kitchen:40:chest",
+    "F4-Kitchen:46:chest",
+    "F4-Kitchen:38:head",
+    "F4-Kitchen:40:head",
+    "F4-Kitchen:46:head"
+   ],
+   "position": [
+    13.3375,
+    1.2,
+    -1.815
+   ],
+   "day": [
+    0.12352,
+    0.11665,
+    0.11601
+   ],
+   "lower": [
+    0.56503,
+    0.49335,
+    0.38387
+   ],
+   "upper": [
+    0.0002,
+    0.00013,
+    6e-05
+   ],
+   "column": 43
+  },
+  {
+   "id": "F4-Kitchen:43:head",
+   "room": "F4-Kitchen",
+   "level": "head",
+   "plan": [
+    13.3375,
+    1.815,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Kitchen:43:chest",
+    "F4-Kitchen:42:head",
+    "F4-Kitchen:44:head",
+    "F4-Kitchen:39:head",
+    "F4-Kitchen:47:head",
+    "F4-Kitchen:42:chest",
+    "F4-Kitchen:44:chest",
+    "F4-Kitchen:39:chest",
+    "F4-Kitchen:47:chest",
+    "F4-Kitchen:48:head",
+    "F4-Kitchen:48:chest",
+    "F4-Kitchen:38:head",
+    "F4-Kitchen:40:head",
+    "F4-Kitchen:46:head",
+    "F4-Kitchen:38:chest",
+    "F4-Kitchen:40:chest",
+    "F4-Kitchen:46:chest"
+   ],
+   "position": [
+    13.3375,
+    1.65,
+    -1.815
+   ],
+   "day": [
+    0.13955,
+    0.12839,
+    0.11953
+   ],
+   "lower": [
+    0.67503,
+    0.59786,
+    0.47938
+   ],
+   "upper": [
+    0.00044,
+    0.00029,
+    0.00016
+   ],
+   "column": 43
+  },
+  {
+   "id": "F4-Kitchen:44:chest",
+   "room": "F4-Kitchen",
+   "level": "chest",
+   "plan": [
+    14.4125,
+    1.815,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Kitchen:44:head",
+    "F4-Kitchen:43:chest",
+    "F4-Kitchen:40:chest",
+    "F4-Kitchen:48:chest",
+    "F4-Kitchen:43:head",
+    "F4-Kitchen:40:head",
+    "F4-Kitchen:48:head",
+    "F4-Kitchen:39:chest",
+    "F4-Kitchen:47:chest",
+    "F4-Kitchen:39:head",
+    "F4-Kitchen:47:head"
+   ],
+   "position": [
+    14.4125,
+    1.2,
+    -1.815
+   ],
+   "day": [
+    0.11643,
+    0.1065,
+    0.10491
+   ],
+   "lower": [
+    0.41856,
+    0.35269,
+    0.26501
+   ],
+   "upper": [
+    0.00016,
+    0.0001,
+    5e-05
+   ],
+   "column": 44
+  },
+  {
+   "id": "F4-Kitchen:44:head",
+   "room": "F4-Kitchen",
+   "level": "head",
+   "plan": [
+    14.4125,
+    1.815,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Kitchen:44:chest",
+    "F4-Kitchen:43:head",
+    "F4-Kitchen:40:head",
+    "F4-Kitchen:48:head",
+    "F4-Kitchen:43:chest",
+    "F4-Kitchen:40:chest",
+    "F4-Kitchen:48:chest",
+    "F4-Kitchen:39:head",
+    "F4-Kitchen:47:head",
+    "F4-Kitchen:39:chest",
+    "F4-Kitchen:47:chest"
+   ],
+   "position": [
+    14.4125,
+    1.65,
+    -1.815
+   ],
+   "day": [
+    0.13245,
+    0.11823,
+    0.10841
+   ],
+   "lower": [
+    0.48001,
+    0.40662,
+    0.30904
+   ],
+   "upper": [
+    0.00045,
+    0.00035,
+    0.0002
+   ],
+   "column": 44
+  },
+  {
+   "id": "F4-Kitchen:45:chest",
+   "room": "F4-Kitchen",
+   "level": "chest",
+   "plan": [
+    11.1875,
+    2.8917,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Kitchen:45:head",
+    "F4-Dining:36:chest",
+    "F4-Kitchen:46:chest",
+    "F4-Kitchen:41:chest",
+    "F4-Living:4:chest",
+    "F4-Dining:36:head",
+    "F4-Kitchen:46:head",
+    "F4-Kitchen:41:head",
+    "F4-Living:4:head",
+    "F4-Dining:30:chest",
+    "F4-Kitchen:42:chest",
+    "F4-Dining:30:head",
+    "F4-Kitchen:42:head",
+    "F4-Living:3:chest",
+    "F4-Living:3:head"
+   ],
+   "position": [
+    11.1875,
+    1.2,
+    -2.8917
+   ],
+   "day": [
+    0.10364,
+    0.09407,
+    0.08822
+   ],
+   "lower": [
+    0.50012,
+    0.41754,
+    0.30537
+   ],
+   "upper": [
+    0.00215,
+    0.00151,
+    0.00087
+   ],
+   "column": 45
+  },
+  {
+   "id": "F4-Kitchen:45:head",
+   "room": "F4-Kitchen",
+   "level": "head",
+   "plan": [
+    11.1875,
+    2.8917,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Kitchen:45:chest",
+    "F4-Dining:36:head",
+    "F4-Kitchen:46:head",
+    "F4-Kitchen:41:head",
+    "F4-Living:4:head",
+    "F4-Dining:36:chest",
+    "F4-Kitchen:46:chest",
+    "F4-Kitchen:41:chest",
+    "F4-Living:4:chest",
+    "F4-Dining:30:head",
+    "F4-Kitchen:42:head",
+    "F4-Dining:30:chest",
+    "F4-Kitchen:42:chest",
+    "F4-Living:3:head",
+    "F4-Living:3:chest"
+   ],
+   "position": [
+    11.1875,
+    1.65,
+    -2.8917
+   ],
+   "day": [
+    0.11047,
+    0.0994,
+    0.08917
+   ],
+   "lower": [
+    0.46793,
+    0.38603,
+    0.27549
+   ],
+   "upper": [
+    0.0018,
+    0.00117,
+    0.00064
+   ],
+   "column": 45
+  },
+  {
+   "id": "F4-Kitchen:46:chest",
+   "room": "F4-Kitchen",
+   "level": "chest",
+   "plan": [
+    12.2625,
+    2.8917,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Kitchen:46:head",
+    "F4-Kitchen:45:chest",
+    "F4-Kitchen:47:chest",
+    "F4-Kitchen:42:chest",
+    "F4-Kitchen:45:head",
+    "F4-Kitchen:47:head",
+    "F4-Kitchen:42:head",
+    "F4-Kitchen:41:chest",
+    "F4-Kitchen:43:chest",
+    "F4-Kitchen:41:head",
+    "F4-Kitchen:43:head"
+   ],
+   "position": [
+    12.2625,
+    1.2,
+    -2.8917
+   ],
+   "day": [
+    0.11313,
+    0.10458,
+    0.09801
+   ],
+   "lower": [
+    0.46277,
+    0.39652,
+    0.29432
+   ],
+   "upper": [
+    0.00044,
+    0.0003,
+    0.00015
+   ],
+   "column": 46
+  },
+  {
+   "id": "F4-Kitchen:46:head",
+   "room": "F4-Kitchen",
+   "level": "head",
+   "plan": [
+    12.2625,
+    2.8917,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Kitchen:46:chest",
+    "F4-Kitchen:45:head",
+    "F4-Kitchen:47:head",
+    "F4-Kitchen:42:head",
+    "F4-Kitchen:45:chest",
+    "F4-Kitchen:47:chest",
+    "F4-Kitchen:42:chest",
+    "F4-Kitchen:41:head",
+    "F4-Kitchen:43:head",
+    "F4-Kitchen:41:chest",
+    "F4-Kitchen:43:chest"
+   ],
+   "position": [
+    12.2625,
+    1.65,
+    -2.8917
+   ],
+   "day": [
+    0.12284,
+    0.1112,
+    0.09892
+   ],
+   "lower": [
+    0.44124,
+    0.37069,
+    0.26553
+   ],
+   "upper": [
+    0.00038,
+    0.00028,
+    0.00016
+   ],
+   "column": 46
+  },
+  {
+   "id": "F4-Kitchen:47:chest",
+   "room": "F4-Kitchen",
+   "level": "chest",
+   "plan": [
+    13.3375,
+    2.8917,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Kitchen:47:head",
+    "F4-Kitchen:48:chest",
+    "F4-Kitchen:48:head",
+    "F4-Kitchen:46:chest",
+    "F4-Kitchen:43:chest",
+    "F4-Kitchen:46:head",
+    "F4-Kitchen:43:head",
+    "F4-Kitchen:42:chest",
+    "F4-Kitchen:44:chest",
+    "F4-Kitchen:42:head",
+    "F4-Kitchen:44:head"
+   ],
+   "position": [
+    13.3375,
+    1.2,
+    -2.8917
+   ],
+   "day": [
+    0.09857,
+    0.09253,
+    0.08947
+   ],
+   "lower": [
+    0.82202,
+    0.74471,
+    0.61674
+   ],
+   "upper": [
+    0.00017,
+    0.00012,
+    6e-05
+   ],
+   "column": 47
+  },
+  {
+   "id": "F4-Kitchen:47:head",
+   "room": "F4-Kitchen",
+   "level": "head",
+   "plan": [
+    13.3375,
+    2.8917,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Kitchen:47:chest",
+    "F4-Kitchen:48:head",
+    "F4-Kitchen:48:chest",
+    "F4-Kitchen:46:head",
+    "F4-Kitchen:43:head",
+    "F4-Kitchen:46:chest",
+    "F4-Kitchen:43:chest",
+    "F4-Kitchen:42:head",
+    "F4-Kitchen:44:head",
+    "F4-Kitchen:42:chest",
+    "F4-Kitchen:44:chest"
+   ],
+   "position": [
+    13.3375,
+    1.65,
+    -2.8917
+   ],
+   "day": [
+    0.10887,
+    0.10015,
+    0.09175
+   ],
+   "lower": [
+    1.62321,
+    1.50358,
+    1.29852
+   ],
+   "upper": [
+    0.00034,
+    0.00023,
+    0.00012
+   ],
+   "column": 47
+  },
+  {
+   "id": "F4-Kitchen:48:chest",
+   "room": "F4-Kitchen",
+   "level": "chest",
+   "plan": [
+    14.0925,
+    2.8917,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Kitchen:48:head",
+    "F4-Kitchen:47:chest",
+    "F4-Kitchen:47:head",
+    "F4-Kitchen:44:chest",
+    "F4-Kitchen:44:head",
+    "F4-Kitchen:43:chest",
+    "F4-Kitchen:43:head"
+   ],
+   "position": [
+    14.0925,
+    1.2,
+    -2.8917
+   ],
+   "day": [
+    0.11081,
+    0.10453,
+    0.10027
+   ],
+   "lower": [
+    0.54826,
+    0.48987,
+    0.38991
+   ],
+   "upper": [
+    0.00033,
+    0.00025,
+    0.00014
+   ],
+   "column": 48
+  },
+  {
+   "id": "F4-Kitchen:48:head",
+   "room": "F4-Kitchen",
+   "level": "head",
+   "plan": [
+    14.0925,
+    2.8917,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Kitchen:48:chest",
+    "F4-Kitchen:47:head",
+    "F4-Kitchen:47:chest",
+    "F4-Kitchen:44:head",
+    "F4-Kitchen:44:chest",
+    "F4-Kitchen:43:head",
+    "F4-Kitchen:43:chest"
+   ],
+   "position": [
+    14.0925,
+    1.65,
+    -2.8917
+   ],
+   "day": [
+    0.11319,
+    0.10407,
+    0.09466
+   ],
+   "lower": [
+    0.39755,
+    0.34281,
+    0.25512
+   ],
+   "upper": [
+    0.00014,
+    0.0001,
+    5e-05
+   ],
+   "column": 48
+  },
+  {
+   "id": "F4-Hall:49:chest",
+   "room": "F4-Hall",
+   "level": "chest",
+   "plan": [
+    11.21,
+    7.29,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Hall:49:head",
+    "F4-Hall:50:chest",
+    "F4-Hall:50:head",
+    "F4-Living:16:chest",
+    "F4-Living:16:head",
+    "F4-Living:17:chest",
+    "F4-Living:17:head"
+   ],
+   "position": [
+    11.21,
+    1.2,
+    -7.29
+   ],
+   "day": [
+    0.0236,
+    0.01786,
+    0.01421
+   ],
+   "lower": [
+    0.55703,
+    0.44089,
+    0.321
+   ],
+   "upper": [
+    0.00055,
+    0.00031,
+    0.00014
+   ],
+   "column": 49
+  },
+  {
+   "id": "F4-Hall:49:head",
+   "room": "F4-Hall",
+   "level": "head",
+   "plan": [
+    11.21,
+    7.29,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Hall:49:chest",
+    "F4-Hall:50:head",
+    "F4-Hall:50:chest",
+    "F4-Living:16:head",
+    "F4-Living:16:chest",
+    "F4-Living:17:head",
+    "F4-Living:17:chest"
+   ],
+   "position": [
+    11.21,
+    1.65,
+    -7.29
+   ],
+   "day": [
+    0.0252,
+    0.01858,
+    0.01402
+   ],
+   "lower": [
+    0.68213,
+    0.55953,
+    0.42168
+   ],
+   "upper": [
+    0.00072,
+    0.00045,
+    0.00023
+   ],
+   "column": 49
+  },
+  {
+   "id": "F4-Hall:50:chest",
+   "room": "F4-Hall",
+   "level": "chest",
+   "plan": [
+    12.09,
+    7.29,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Hall:50:head",
+    "F4-Hall:49:chest",
+    "F4-Hall:49:head",
+    "F4-Living:17:chest",
+    "F4-Living:17:head",
+    "F4-Living:16:chest",
+    "F4-Living:16:head"
+   ],
+   "position": [
+    12.09,
+    1.2,
+    -7.29
+   ],
+   "day": [
+    0.0253,
+    0.01917,
+    0.01541
+   ],
+   "lower": [
+    0.50958,
+    0.39825,
+    0.28944
+   ],
+   "upper": [
+    0.00104,
+    0.00069,
+    0.00037
+   ],
+   "column": 50
+  },
+  {
+   "id": "F4-Hall:50:head",
+   "room": "F4-Hall",
+   "level": "head",
+   "plan": [
+    12.09,
+    7.29,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Hall:50:chest",
+    "F4-Hall:49:head",
+    "F4-Hall:49:chest",
+    "F4-Living:17:head",
+    "F4-Living:17:chest",
+    "F4-Living:16:head",
+    "F4-Living:16:chest"
+   ],
+   "position": [
+    12.09,
+    1.65,
+    -7.29
+   ],
+   "day": [
+    0.02613,
+    0.0197,
+    0.01552
+   ],
+   "lower": [
+    0.63351,
+    0.51252,
+    0.38502
+   ],
+   "upper": [
+    0.00083,
+    0.0005,
+    0.00025
+   ],
+   "column": 50
+  },
+  {
+   "id": "F4-Open-lounge:51:chest",
+   "room": "F4-Open-lounge",
+   "level": "chest",
+   "plan": [
+    6.76,
+    7.025,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Open-lounge:51:head",
+    "F4-Open-lounge:53:chest",
+    "F4-Open-lounge:52:chest",
+    "F4-Living:12:chest",
+    "F4-Open-lounge:53:head",
+    "F4-Open-lounge:52:head",
+    "F4-Living:12:head",
+    "F4-Open-lounge:54:chest",
+    "F4-Open-lounge:54:head",
+    "F4-Living:13:chest",
+    "F4-Living:13:head"
+   ],
+   "position": [
+    6.76,
+    1.2,
+    -7.025
+   ],
+   "day": [
+    0.03446,
+    0.02719,
+    0.02197
+   ],
+   "lower": [
+    0.55908,
+    0.44908,
+    0.32794
+   ],
+   "upper": [
+    0.00819,
+    0.00552,
+    0.00317
+   ],
+   "column": 51
+  },
+  {
+   "id": "F4-Open-lounge:51:head",
+   "room": "F4-Open-lounge",
+   "level": "head",
+   "plan": [
+    6.76,
+    7.025,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Open-lounge:51:chest",
+    "F4-Open-lounge:53:head",
+    "F4-Open-lounge:52:head",
+    "F4-Living:12:head",
+    "F4-Open-lounge:53:chest",
+    "F4-Open-lounge:52:chest",
+    "F4-Living:12:chest",
+    "F4-Open-lounge:54:head",
+    "F4-Open-lounge:54:chest",
+    "F4-Living:13:head",
+    "F4-Living:13:chest"
+   ],
+   "position": [
+    6.76,
+    1.65,
+    -7.025
+   ],
+   "day": [
+    0.03427,
+    0.02709,
+    0.02152
+   ],
+   "lower": [
+    0.63115,
+    0.51408,
+    0.38478
+   ],
+   "upper": [
+    0.00681,
+    0.00437,
+    0.0023
+   ],
+   "column": 51
+  },
+  {
+   "id": "F4-Open-lounge:52:chest",
+   "room": "F4-Open-lounge",
+   "level": "chest",
+   "plan": [
+    7.64,
+    7.025,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Open-lounge:52:head",
+    "F4-Open-lounge:54:chest",
+    "F4-Open-lounge:51:chest",
+    "F4-Open-lounge:54:head",
+    "F4-Living:13:chest",
+    "F4-Open-lounge:51:head",
+    "F4-Living:13:head",
+    "F4-Open-lounge:53:chest",
+    "F4-Living:12:chest",
+    "F4-Landing:55:chest",
+    "F4-Open-lounge:53:head",
+    "F4-Living:12:head",
+    "F4-Landing:55:head",
+    "F4-shell:57:chest",
+    "F4-shell:57:head",
+    "F4-Living:14:chest",
+    "F4-Living:14:head"
+   ],
+   "position": [
+    7.64,
+    1.2,
+    -7.025
+   ],
+   "day": [
+    0.03549,
+    0.02854,
+    0.02321
+   ],
+   "lower": [
+    0.62847,
+    0.51121,
+    0.37978
+   ],
+   "upper": [
+    0.01102,
+    0.00789,
+    0.00487
+   ],
+   "column": 52
+  },
+  {
+   "id": "F4-Open-lounge:52:head",
+   "room": "F4-Open-lounge",
+   "level": "head",
+   "plan": [
+    7.64,
+    7.025,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Open-lounge:52:chest",
+    "F4-Open-lounge:54:head",
+    "F4-Open-lounge:51:head",
+    "F4-Open-lounge:54:chest",
+    "F4-Living:13:head",
+    "F4-Open-lounge:51:chest",
+    "F4-Living:13:chest",
+    "F4-Open-lounge:53:head",
+    "F4-Living:12:head",
+    "F4-Landing:55:head",
+    "F4-Open-lounge:53:chest",
+    "F4-Living:12:chest",
+    "F4-Landing:55:chest",
+    "F4-shell:57:head",
+    "F4-Living:14:head",
+    "F4-Living:14:chest"
+   ],
+   "position": [
+    7.64,
+    1.65,
+    -7.025
+   ],
+   "day": [
+    0.03633,
+    0.02883,
+    0.02307
+   ],
+   "lower": [
+    0.70315,
+    0.58169,
+    0.44338
+   ],
+   "upper": [
+    0.01104,
+    0.00735,
+    0.00424
+   ],
+   "column": 52
+  },
+  {
+   "id": "F4-Open-lounge:53:chest",
+   "room": "F4-Open-lounge",
+   "level": "chest",
+   "plan": [
+    6.76,
+    7.875,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Open-lounge:53:head",
+    "F4-Open-lounge:51:chest",
+    "F4-Open-lounge:54:chest",
+    "F4-Open-lounge:51:head",
+    "F4-Open-lounge:54:head",
+    "F4-Open-lounge:52:chest",
+    "F4-Open-lounge:52:head"
+   ],
+   "position": [
+    6.76,
+    1.2,
+    -7.875
+   ],
+   "day": [
+    0.03121,
+    0.02472,
+    0.01999
+   ],
+   "lower": [
+    0.46577,
+    0.3642,
+    0.25604
+   ],
+   "upper": [
+    0.00686,
+    0.00448,
+    0.00255
+   ],
+   "column": 53
+  },
+  {
+   "id": "F4-Open-lounge:53:head",
+   "room": "F4-Open-lounge",
+   "level": "head",
+   "plan": [
+    6.76,
+    7.875,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Open-lounge:53:chest",
+    "F4-Open-lounge:51:head",
+    "F4-Open-lounge:54:head",
+    "F4-Open-lounge:51:chest",
+    "F4-Open-lounge:54:chest",
+    "F4-Open-lounge:52:head",
+    "F4-Open-lounge:52:chest"
+   ],
+   "position": [
+    6.76,
+    1.65,
+    -7.875
+   ],
+   "day": [
+    0.03122,
+    0.02474,
+    0.01961
+   ],
+   "lower": [
+    0.48758,
+    0.38577,
+    0.27579
+   ],
+   "upper": [
+    0.00513,
+    0.00303,
+    0.00153
+   ],
+   "column": 53
+  },
+  {
+   "id": "F4-Open-lounge:54:chest",
+   "room": "F4-Open-lounge",
+   "level": "chest",
+   "plan": [
+    7.64,
+    7.875,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Open-lounge:54:head",
+    "F4-Open-lounge:52:chest",
+    "F4-Open-lounge:53:chest",
+    "F4-Open-lounge:52:head",
+    "F4-Open-lounge:53:head",
+    "F4-Open-lounge:51:chest",
+    "F4-shell:57:chest",
+    "F4-Open-lounge:51:head",
+    "F4-shell:57:head"
+   ],
+   "position": [
+    7.64,
+    1.2,
+    -7.875
+   ],
+   "day": [
+    0.02929,
+    0.02352,
+    0.01916
+   ],
+   "lower": [
+    0.46257,
+    0.36372,
+    0.25886
+   ],
+   "upper": [
+    0.01385,
+    0.01063,
+    0.0076
+   ],
+   "column": 54
+  },
+  {
+   "id": "F4-Open-lounge:54:head",
+   "room": "F4-Open-lounge",
+   "level": "head",
+   "plan": [
+    7.64,
+    7.875,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Open-lounge:54:chest",
+    "F4-Open-lounge:52:head",
+    "F4-Open-lounge:53:head",
+    "F4-Open-lounge:52:chest",
+    "F4-Open-lounge:53:chest",
+    "F4-shell:57:chest",
+    "F4-Open-lounge:51:head",
+    "F4-Open-lounge:51:chest"
+   ],
+   "position": [
+    7.64,
+    1.65,
+    -7.875
+   ],
+   "day": [
+    0.03093,
+    0.02443,
+    0.01935
+   ],
+   "lower": [
+    0.50449,
+    0.40033,
+    0.286
+   ],
+   "upper": [
+    0.01451,
+    0.01017,
+    0.00631
+   ],
+   "column": 54
+  },
+  {
+   "id": "F4-Landing:55:chest",
+   "room": "F4-Landing",
+   "level": "chest",
+   "plan": [
+    8.85,
+    6.575,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Landing:55:head",
+    "F4-Living:14:chest",
+    "F4-Living:14:head",
+    "F4-Living:13:chest",
+    "F4-Landing:56:chest",
+    "F4-shell:57:chest",
+    "F4-Living:13:head",
+    "F4-Landing:56:head",
+    "F4-Living:15:chest",
+    "F4-Living:15:head",
+    "F4-Open-lounge:52:chest",
+    "F4-Open-lounge:52:head",
+    "F4-shell:57:head",
+    "F4-Living:8:chest",
+    "F4-Living:8:head"
+   ],
+   "position": [
+    8.85,
+    1.2,
+    -6.575
+   ],
+   "day": [
+    0.03787,
+    0.03065,
+    0.02532
+   ],
+   "lower": [
+    0.67651,
+    0.54647,
+    0.40847
+   ],
+   "upper": [
+    0.03632,
+    0.02761,
+    0.01881
+   ],
+   "column": 55
+  },
+  {
+   "id": "F4-Landing:55:head",
+   "room": "F4-Landing",
+   "level": "head",
+   "plan": [
+    8.85,
+    6.575,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Landing:55:chest",
+    "F4-Living:14:head",
+    "F4-Living:14:chest",
+    "F4-Living:13:head",
+    "F4-Landing:56:head",
+    "F4-shell:57:chest",
+    "F4-shell:57:head",
+    "F4-Living:13:chest",
+    "F4-Landing:56:chest",
+    "F4-Living:15:head",
+    "F4-Living:15:chest",
+    "F4-Open-lounge:52:head",
+    "F4-Open-lounge:52:chest",
+    "F4-Living:8:head",
+    "F4-Living:8:chest"
+   ],
+   "position": [
+    8.85,
+    1.65,
+    -6.575
+   ],
+   "day": [
+    0.03876,
+    0.03083,
+    0.02466
+   ],
+   "lower": [
+    0.72452,
+    0.59576,
+    0.45215
+   ],
+   "upper": [
+    0.03484,
+    0.02714,
+    0.01891
+   ],
+   "column": 55
+  },
+  {
+   "id": "F4-Landing:56:chest",
+   "room": "F4-Landing",
+   "level": "chest",
+   "plan": [
+    9.95,
+    6.575,
+    1.2
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Landing:56:head",
+    "F4-Living:15:chest",
+    "F4-Living:15:head",
+    "F4-Landing:55:chest",
+    "F4-Living:16:chest",
+    "F4-Living:14:chest",
+    "F4-Landing:55:head",
+    "F4-Living:16:head",
+    "F4-Living:14:head",
+    "F4-Living:9:chest",
+    "F4-Living:9:head",
+    "F4-shell:57:chest",
+    "F4-shell:57:head"
+   ],
+   "position": [
+    9.95,
+    1.2,
+    -6.575
+   ],
+   "day": [
+    0.03865,
+    0.03133,
+    0.02597
+   ],
+   "lower": [
+    0.64983,
+    0.53203,
+    0.39682
+   ],
+   "upper": [
+    0.01998,
+    0.01397,
+    0.00846
+   ],
+   "column": 56
+  },
+  {
+   "id": "F4-Landing:56:head",
+   "room": "F4-Landing",
+   "level": "head",
+   "plan": [
+    9.95,
+    6.575,
+    1.65
+   ],
+   "floor": 0.0,
+   "sees": [
+    "F4-Landing:56:chest",
+    "F4-Living:15:head",
+    "F4-Living:15:chest",
+    "F4-Landing:55:head",
+    "F4-Living:16:head",
+    "F4-Living:14:head",
+    "F4-Landing:55:chest",
+    "F4-Living:16:chest",
+    "F4-Living:14:chest",
+    "F4-Living:9:head",
+    "F4-shell:57:chest",
+    "F4-Living:9:chest",
+    "F4-shell:57:head"
+   ],
+   "position": [
+    9.95,
+    1.65,
+    -6.575
+   ],
+   "day": [
+    0.03826,
+    0.03087,
+    0.02516
+   ],
+   "lower": [
+    0.73438,
+    0.60697,
+    0.45923
+   ],
+   "upper": [
+    0.01789,
+    0.01226,
+    0.00705
+   ],
+   "column": 56
+  },
+  {
+   "id": "F4-shell:57:chest",
+   "room": "F4-shell",
+   "level": "chest",
+   "plan": [
+    8.825,
+    7.7,
+    1.5583
+   ],
+   "floor": 0.3583,
+   "sees": [
+    "F4-shell:57:head",
+    "F4-Landing:55:head",
+    "F4-Landing:55:chest",
+    "F4-Open-lounge:54:head",
+    "F4-Open-lounge:54:chest",
+    "F4-shell:58:chest",
+    "F4-Open-lounge:52:chest",
+    "F4-Landing:56:head",
+    "F4-Landing:56:chest",
+    "F4-Living:14:head",
+    "F4-Living:14:chest",
+    "F4-shell:58:head"
+   ],
+   "position": [
+    8.825,
+    1.5583,
+    -7.7
+   ],
+   "day": [
+    0.03123,
+    0.02432,
+    0.0191
+   ],
+   "lower": [
+    0.39415,
+    0.29624,
+    0.20659
+   ],
+   "upper": [
+    0.10677,
+    0.08728,
+    0.0665
+   ],
+   "column": 57
+  },
+  {
+   "id": "F4-shell:57:head",
+   "room": "F4-shell",
+   "level": "head",
+   "plan": [
+    8.825,
+    7.7,
+    2.0083
+   ],
+   "floor": 0.3583,
+   "sees": [
+    "F4-shell:57:chest",
+    "F4-shell:58:chest",
+    "F4-Landing:55:head",
+    "F4-shell:58:head",
+    "F4-Landing:55:chest",
+    "F4-Open-lounge:52:head",
+    "F4-Open-lounge:54:chest",
+    "F4-Open-lounge:52:chest",
+    "F4-Landing:56:head",
+    "F4-Living:14:head",
+    "F4-Landing:56:chest"
+   ],
+   "position": [
+    8.825,
+    2.0083,
+    -7.7
+   ],
+   "day": [
+    0.0314,
+    0.02385,
+    0.0184
+   ],
+   "lower": [
+    0.30995,
+    0.22995,
+    0.15386
+   ],
+   "upper": [
+    0.14018,
+    0.11611,
+    0.0897
+   ],
+   "column": 57
+  },
+  {
+   "id": "F4-shell:58:chest",
+   "room": "F4-shell",
+   "level": "chest",
+   "plan": [
+    8.825,
+    8.8,
+    2.3917
+   ],
+   "floor": 1.1917,
+   "sees": [
+    "F4-shell:58:head",
+    "F4-shell:59:chest",
+    "F4-shell:57:head",
+    "F5-shell:62:chest",
+    "F4-shell:59:head",
+    "F4-shell:57:chest",
+    "F5-shell:62:head",
+    "F4-shell:60:head"
+   ],
+   "position": [
+    8.825,
+    2.3917,
+    -8.8
+   ],
+   "day": [
+    0.02975,
+    0.02217,
+    0.01701
+   ],
+   "lower": [
+    0.1198,
+    0.07758,
+    0.04419
+   ],
+   "upper": [
+    0.23854,
+    0.19049,
+    0.13863
+   ],
+   "column": 58
+  },
+  {
+   "id": "F4-shell:58:head",
+   "room": "F4-shell",
+   "level": "head",
+   "plan": [
+    8.825,
+    8.8,
+    2.8417
+   ],
+   "floor": 1.1917,
+   "sees": [
+    "F4-shell:58:chest",
+    "F4-shell:59:chest",
+    "F4-shell:59:head",
+    "F5-shell:62:chest",
+    "F5-shell:62:head",
+    "F4-shell:57:head",
+    "F4-shell:60:chest",
+    "F4-shell:60:head",
+    "F4-shell:57:chest"
+   ],
+   "position": [
+    8.825,
+    2.8417,
+    -8.8
+   ],
+   "day": [
+    0.02927,
+    0.02134,
+    0.01623
+   ],
+   "lower": [
+    0.09646,
+    0.06029,
+    0.03335
+   ],
+   "upper": [
+    0.29559,
+    0.24031,
+    0.17671
+   ],
+   "column": 58
+  },
+  {
+   "id": "F4-shell:59:chest",
+   "room": "F4-shell",
+   "level": "chest",
+   "plan": [
+    8.85,
+    9.875,
+    2.725
+   ],
+   "floor": 1.525,
+   "sees": [
+    "F4-shell:59:head",
+    "F4-shell:58:head",
+    "F4-shell:60:chest",
+    "F4-shell:58:chest",
+    "F4-shell:60:head",
+    "F5-shell:62:chest",
+    "F5-shell:62:head"
+   ],
+   "position": [
+    8.85,
+    2.725,
+    -9.875
+   ],
+   "day": [
+    0.02928,
+    0.02121,
+    0.01563
+   ],
+   "lower": [
+    0.08831,
+    0.05669,
+    0.03206
+   ],
+   "upper": [
+    0.27096,
+    0.21613,
+    0.15317
+   ],
+   "column": 59
+  },
+  {
+   "id": "F4-shell:59:head",
+   "room": "F4-shell",
+   "level": "head",
+   "plan": [
+    8.85,
+    9.875,
+    3.175
+   ],
+   "floor": 1.525,
+   "sees": [
+    "F4-shell:59:chest",
+    "F4-shell:60:head",
+    "F4-shell:58:head",
+    "F4-shell:60:chest",
+    "F4-shell:58:chest",
+    "F5-shell:62:chest",
+    "F5-shell:62:head"
+   ],
+   "position": [
+    8.85,
+    3.175,
+    -9.875
+   ],
+   "day": [
+    0.02952,
+    0.02088,
+    0.01454
+   ],
+   "lower": [
+    0.07147,
+    0.04512,
+    0.02422
+   ],
+   "upper": [
+    0.3113,
+    0.25102,
+    0.17966
+   ],
+   "column": 59
+  },
+  {
+   "id": "F4-shell:60:chest",
+   "room": "F4-shell",
+   "level": "chest",
+   "plan": [
+    9.95,
+    9.875,
+    2.725
+   ],
+   "floor": 1.525,
+   "sees": [
+    "F4-shell:60:head",
+    "F4-shell:59:chest",
+    "F5-shell:62:chest",
+    "F4-shell:59:head",
+    "F5-shell:62:head",
+    "F4-shell:58:head"
+   ],
+   "position": [
+    9.95,
+    2.725,
+    -9.875
+   ],
+   "day": [
+    0.02548,
+    0.01878,
+    0.01464
+   ],
+   "lower": [
+    0.07993,
+    0.04538,
+    0.0233
+   ],
+   "upper": [
+    0.26383,
+    0.2093,
+    0.14813
+   ],
+   "column": 60
+  },
+  {
+   "id": "F4-shell:60:head",
+   "room": "F4-shell",
+   "level": "head",
+   "plan": [
+    9.95,
+    9.875,
+    3.175
+   ],
+   "floor": 1.525,
+   "sees": [
+    "F4-shell:60:chest",
+    "F5-shell:62:chest",
+    "F4-shell:59:head",
+    "F5-shell:62:head",
+    "F4-shell:59:chest",
+    "F4-shell:58:head",
+    "F4-shell:58:chest"
+   ],
+   "position": [
+    9.95,
+    3.175,
+    -9.875
+   ],
+   "day": [
+    0.02944,
+    0.02175,
+    0.01659
+   ],
+   "lower": [
+    0.07161,
+    0.04108,
+    0.02022
+   ],
+   "upper": [
+    0.31068,
+    0.24875,
+    0.17734
+   ],
+   "column": 60
+  },
+  {
+   "id": "F5-shell:61:chest",
+   "room": "F5-shell",
+   "level": "chest",
+   "plan": [
+    9.975,
+    7.7,
+    3.725
+   ],
+   "floor": 2.525,
+   "sees": [
+    "F5-shell:61:head",
+    "F5-shell:62:head",
+    "F5-Arrival-landing:64:chest",
+    "F5-shell:62:chest",
+    "F5-Arrival-landing:64:head",
+    "F5-Arrival-landing:65:chest",
+    "F5-Arrival-landing:65:head"
+   ],
+   "position": [
+    9.975,
+    3.725,
+    -7.7
+   ],
+   "day": [
+    0.05436,
+    0.04366,
+    0.03714
+   ],
+   "lower": [
+    0.03093,
+    0.01657,
+    0.00764
+   ],
+   "upper": [
+    0.44405,
+    0.3668,
+    0.27559
+   ],
+   "column": 61
+  },
+  {
+   "id": "F5-shell:61:head",
+   "room": "F5-shell",
+   "level": "head",
+   "plan": [
+    9.975,
+    7.7,
+    4.175
+   ],
+   "floor": 2.525,
+   "sees": [
+    "F5-shell:61:chest",
+    "F5-Arrival-landing:64:chest",
+    "F5-Arrival-landing:64:head",
+    "F5-shell:62:head",
+    "F5-Arrival-landing:65:chest",
+    "F5-Arrival-landing:65:head",
+    "F5-shell:62:chest",
+    "F5-Arrival-landing:63:chest",
+    "F5-Arrival-landing:63:head"
+   ],
+   "position": [
+    9.975,
+    4.175,
+    -7.7
+   ],
+   "day": [
+    0.06525,
+    0.05202,
+    0.04203
+   ],
+   "lower": [
+    0.03162,
+    0.0174,
+    0.00815
+   ],
+   "upper": [
+    0.4983,
+    0.41452,
+    0.31116
+   ],
+   "column": 61
+  },
+  {
+   "id": "F5-shell:62:chest",
+   "room": "F5-shell",
+   "level": "chest",
+   "plan": [
+    9.975,
+    8.8,
+    3.0583
+   ],
+   "floor": 1.8583,
+   "sees": [
+    "F5-shell:62:head",
+    "F4-shell:60:head",
+    "F4-shell:60:chest",
+    "F4-shell:58:head",
+    "F5-shell:61:chest",
+    "F4-shell:58:chest",
+    "F4-shell:59:head",
+    "F5-shell:61:head",
+    "F4-shell:59:chest"
+   ],
+   "position": [
+    9.975,
+    3.0583,
+    -8.8
+   ],
+   "day": [
+    0.02786,
+    0.02022,
+    0.01644
+   ],
+   "lower": [
+    0.06472,
+    0.03251,
+    0.01378
+   ],
+   "upper": [
+    0.3107,
+    0.24718,
+    0.17941
+   ],
+   "column": 62
+  },
+  {
+   "id": "F5-shell:62:head",
+   "room": "F5-shell",
+   "level": "head",
+   "plan": [
+    9.975,
+    8.8,
+    3.5083
+   ],
+   "floor": 1.8583,
+   "sees": [
+    "F5-shell:62:chest",
+    "F5-shell:61:chest",
+    "F4-shell:60:head",
+    "F5-shell:61:head",
+    "F4-shell:58:head",
+    "F4-shell:60:chest",
+    "F4-shell:59:head",
+    "F4-shell:58:chest",
+    "F4-shell:59:chest"
+   ],
+   "position": [
+    9.975,
+    3.5083,
+    -8.8
+   ],
+   "day": [
+    0.03368,
+    0.02545,
+    0.02009
+   ],
+   "lower": [
+    0.05244,
+    0.02843,
+    0.01332
+   ],
+   "upper": [
+    0.37534,
+    0.30607,
+    0.2256
+   ],
+   "column": 62
+  },
+  {
+   "id": "F5-Arrival-landing:63:chest",
+   "room": "F5-Arrival-landing",
+   "level": "chest",
+   "plan": [
+    8.6362,
+    6.615,
+    4.2
+   ],
+   "floor": 3.0,
+   "sees": [
+    "F5-Arrival-landing:63:head",
+    "F5-Arrival-landing:64:chest",
+    "F5-Arrival-landing:64:head",
+    "F5-shell:61:head"
+   ],
+   "position": [
+    8.6362,
+    4.2,
+    -6.615
+   ],
+   "day": [
+    0.10789,
+    0.08784,
+    0.07201
+   ],
+   "lower": [
+    0.01225,
+    0.00687,
+    0.00312
+   ],
+   "upper": [
+    0.4566,
+    0.37906,
+    0.28184
+   ],
+   "column": 63
+  },
+  {
+   "id": "F5-Arrival-landing:63:head",
+   "room": "F5-Arrival-landing",
+   "level": "head",
+   "plan": [
+    8.6362,
+    6.615,
+    4.65
+   ],
+   "floor": 3.0,
+   "sees": [
+    "F5-Arrival-landing:63:chest",
+    "F5-Arrival-landing:64:head",
+    "F5-Arrival-landing:64:chest",
+    "F5-shell:61:head"
+   ],
+   "position": [
+    8.6362,
+    4.65,
+    -6.615
+   ],
+   "day": [
+    0.10333,
+    0.08258,
+    0.06444
+   ],
+   "lower": [
+    0.01422,
+    0.00772,
+    0.00345
+   ],
+   "upper": [
+    0.48805,
+    0.40954,
+    0.30624
+   ],
+   "column": 63
+  },
+  {
+   "id": "F5-Arrival-landing:64:chest",
+   "room": "F5-Arrival-landing",
+   "level": "chest",
+   "plan": [
+    9.7487,
+    6.615,
+    4.2
+   ],
+   "floor": 3.0,
+   "sees": [
+    "F5-Arrival-landing:64:head",
+    "F5-shell:61:head",
+    "F5-Arrival-landing:63:chest",
+    "F5-Arrival-landing:65:chest",
+    "F5-Arrival-landing:63:head",
+    "F5-Arrival-landing:65:head",
+    "F5-shell:61:chest"
+   ],
+   "position": [
+    9.7487,
+    4.2,
+    -6.615
+   ],
+   "day": [
+    0.10982,
+    0.09174,
+    0.07975
+   ],
+   "lower": [
+    0.01029,
+    0.0059,
+    0.00281
+   ],
+   "upper": [
+    0.47593,
+    0.39551,
+    0.2988
+   ],
+   "column": 64
+  },
+  {
+   "id": "F5-Arrival-landing:64:head",
+   "room": "F5-Arrival-landing",
+   "level": "head",
+   "plan": [
+    9.7487,
+    6.615,
+    4.65
+   ],
+   "floor": 3.0,
+   "sees": [
+    "F5-Arrival-landing:64:chest",
+    "F5-Arrival-landing:63:head",
+    "F5-Arrival-landing:65:head",
+    "F5-Arrival-landing:63:chest",
+    "F5-Arrival-landing:65:chest",
+    "F5-shell:61:head",
+    "F5-shell:61:chest"
+   ],
+   "position": [
+    9.7487,
+    4.65,
+    -6.615
+   ],
+   "day": [
+    0.10161,
+    0.08249,
+    0.06706
+   ],
+   "lower": [
+    0.01344,
+    0.0071,
+    0.0032
+   ],
+   "upper": [
+    0.50544,
+    0.42267,
+    0.32086
+   ],
+   "column": 64
+  },
+  {
+   "id": "F5-Arrival-landing:65:chest",
+   "room": "F5-Arrival-landing",
+   "level": "chest",
+   "plan": [
+    10.8612,
+    6.615,
+    4.2
+   ],
+   "floor": 3.0,
+   "sees": [
+    "F5-Arrival-landing:65:head",
+    "F5-Arrival-landing:64:chest",
+    "F5-Arrival-landing:66:chest",
+    "F5-Arrival-landing:64:head",
+    "F5-Arrival-landing:66:head",
+    "F5-shell:61:head",
+    "F5-shell:61:chest"
+   ],
+   "position": [
+    10.8612,
+    4.2,
+    -6.615
+   ],
+   "day": [
+    0.06363,
+    0.05113,
+    0.0437
+   ],
+   "lower": [
+    0.0089,
+    0.00484,
+    0.00216
+   ],
+   "upper": [
+    0.44559,
+    0.35527,
+    0.25905
+   ],
+   "column": 65
+  },
+  {
+   "id": "F5-Arrival-landing:65:head",
+   "room": "F5-Arrival-landing",
+   "level": "head",
+   "plan": [
+    10.8612,
+    6.615,
+    4.65
+   ],
+   "floor": 3.0,
+   "sees": [
+    "F5-Arrival-landing:65:chest",
+    "F5-Arrival-landing:64:head",
+    "F5-Arrival-landing:66:head",
+    "F5-Arrival-landing:64:chest",
+    "F5-Arrival-landing:66:chest",
+    "F5-shell:61:head",
+    "F5-shell:61:chest"
+   ],
+   "position": [
+    10.8612,
+    4.65,
+    -6.615
+   ],
+   "day": [
+    0.06379,
+    0.04967,
+    0.03856
+   ],
+   "lower": [
+    0.00877,
+    0.00487,
+    0.00218
+   ],
+   "upper": [
+    0.53695,
+    0.43865,
+    0.32738
+   ],
+   "column": 65
+  },
+  {
+   "id": "F5-Arrival-landing:66:chest",
+   "room": "F5-Arrival-landing",
+   "level": "chest",
+   "plan": [
+    11.9738,
+    6.615,
+    4.2
+   ],
+   "floor": 3.0,
+   "sees": [
+    "F5-Arrival-landing:66:head",
+    "F5-Arrival-landing:65:chest",
+    "F5-Arrival-landing:65:head"
+   ],
+   "position": [
+    11.9738,
+    4.2,
+    -6.615
+   ],
+   "day": [
+    0.02663,
+    0.01716,
+    0.0114
+   ],
+   "lower": [
+    0.00283,
+    0.00164,
+    0.00076
+   ],
+   "upper": [
+    0.36482,
+    0.27644,
+    0.19527
+   ],
+   "column": 66
+  },
+  {
+   "id": "F5-Arrival-landing:66:head",
+   "room": "F5-Arrival-landing",
+   "level": "head",
+   "plan": [
+    11.9738,
+    6.615,
+    4.65
+   ],
+   "floor": 3.0,
+   "sees": [
+    "F5-Arrival-landing:66:chest",
+    "F5-Arrival-landing:65:head",
+    "F5-Arrival-landing:65:chest"
+   ],
+   "position": [
+    11.9738,
+    4.65,
+    -6.615
+   ],
+   "day": [
+    0.02989,
+    0.01909,
+    0.01201
+   ],
+   "lower": [
+    0.00347,
+    0.00192,
+    0.00086
+   ],
+   "upper": [
+    0.48188,
+    0.38013,
+    0.27936
+   ],
+   "column": 66
+  }
+ ]
+}

@@ -28,6 +28,10 @@ export function createFamily({state,keys,scene,camera,metadata,indian,doorItems,
 
   function add(person,body){
     const {bones}=body,jaw=jawOf(bones);
+    // Cut-out strands of hair get soft edges from the multisampled picture.
+    body.state.avatar.traverse(part=>{if(part.isMesh)for(const m of [part.material].flat())if(m.alphaTest>0)
+      Object.assign(m,{alphaToCoverage:true,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.ZeroFactor,
+        blendSrcAlpha:THREE.OneFactor,blendDstAlpha:THREE.OneFactor,blendEquationAlpha:THREE.MaxEquation});});
     people.push(Object.assign(person,{body,jaw,arms:armsOf(bones),head:boneOf(bones,"Head"),wait:0,passable:0,pressed:0,path:null,stuck:0,
       glance:{at:0,goal:0,left:random(1,4)}}));
     current??=person;
@@ -101,12 +105,13 @@ export function createFamily({state,keys,scene,camera,metadata,indian,doorItems,
     });
   }
   // Everybody to the place where the visit starts. Who has no seat there stands near the father.
-  function start(){
+  function start({away=false}={}){
     const seats=startSeats();
     for(const person of people){
+      if(away&&person===current)continue;
       const seat=seats.get(person.id);if(seat){settleOn(person,seat);continue;}
       if(person===current)continue;
-      const home=[...state.position],spot=[.8,1.1,1.4].flatMap(far=>[...Array(8).keys()].map(i=>[home[0]+far*Math.sin(i*.785),home[1]+far*Math.cos(i*.785),home[2]]))
+      const home=away?[9.7,5.35,0]:[...state.position],spot=[.8,1.1,1.4].flatMap(far=>[...Array(8).keys()].map(i=>[home[0]+far*Math.sin(i*.785),home[1]+far*Math.cos(i*.785),home[2]]))
         .find(point=>free(point)&&others().every(other=>gap(own(other).position,point)>.6));
       as(person,()=>Object.assign(state,{position:spot||home,yaw:0,avatarYaw:0}));
     }
@@ -115,7 +120,7 @@ export function createFamily({state,keys,scene,camera,metadata,indian,doorItems,
     // The first view: from behind him, with the others in it.
     const to=others().filter(person=>level(own(person).position,state.position))
       .map(person=>Math.atan2(own(person).position[0]-state.position[0],own(person).position[1]-state.position[1]));
-    if(to.length){const turns=to.map(yaw=>wrap(yaw-to[0]));state.yaw=to[0]+(Math.min(...turns)+Math.max(...turns))/2;}
+    if(to.length&&!away){const turns=to.map(yaw=>wrap(yaw-to[0]));state.yaw=to[0]+(Math.min(...turns)+Math.max(...turns))/2;}
   }
 
   // The father without the others: at the usual place, or, where furniture stands there now, at the nearest open one.

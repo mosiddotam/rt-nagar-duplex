@@ -1,3 +1,5 @@
+import {DAY_WARM_ORIGINS, DAY_WARM_DECODE_GLSL, validateDayWarm} from "./day-warm.mjs";
+
 export const DAYLIGHT_GLSL = `vec3 compressedDaylight(vec3 light,float ceiling){
   float luminance=max(dot(light,vec3(.2126,.7152,.0722)),0.);
   return ceiling>0.?light/(1.+luminance/ceiling):light;
@@ -8,7 +10,7 @@ export function daylightScale(rgb, ceiling) {
 }
 
 export function moonlitRoom(definition) {
-  return ["F4-shell", "F4-Landing", "F5-shell"].includes(definition.id);
+  return false;
 }
 
 function blindVisibility(definition, shade) {
@@ -19,8 +21,9 @@ function blindVisibility(definition, shade) {
 
 export function presetDayCeiling(preset, definition, shade = 0) {
   const visibility = blindVisibility(definition, shade);
+  if (preset === "evening" && definition.indian) return (definition.id === "terrace" ? .035 : .03) * visibility;
   return (preset === "day" && definition.indian) ||
-    (preset === "night" && moonlitRoom(definition)) ? 1.5 * visibility : 0;
+    (preset === "night" && moonlitRoom(definition)) ? (definition.id === "terrace" ? 1.5 : 3) * visibility : 0;
 }
 
 export function presetLightWeights(preset, fire, definition, disabled = false, shade = 0) {
@@ -31,20 +34,36 @@ export function presetLightWeights(preset, fire, definition, disabled = false, s
     night: [0, .18, .24, fire ? 2 : 0],
   }[preset];
   if (!settings) throw Error("Unknown lighting preset: " + preset);
-  const terrace = definition.id === "terrace" || definition.id === "F5-shell";
+  const terrace = definition.id === "terrace";
   const lowerDay = definition.floor === "F4" && preset === "day";
   const nativeDay = definition.indian && preset === "day";
-  const enclosed = ["F4-Bath-2", "F4-Common-WC", "F4-Closet", "F4-Master-bath", "F5-Bathroom"].includes(definition.id);
+  const enclosed = ["F4-Bath-2", "F4-Common-WC", "F4-Closet", "F4-Master-bath", "F5-Bathroom", "F5-Home-theater"].includes(definition.id);
   return settings.map((value, index) => {
     if (index === 0 && preset === "night" && moonlitRoom(definition))
       value = (definition.indian ? 6.3 : .7) * .04;
     if (index === 0 && preset === "evening" && definition.id === "F4-shell") value = .16;
+    if (index === 0 && preset === "evening" && definition.id === "F5-shell") value = .13; // between F4-shell and the landing: one wall, no step
     if (terrace) value *= index === 0 ? definition.indian ? 1 : 2.4 : index === 2 ? 1.6 : 1;
-    if (nativeDay && index === 0) value = 6.3;
+    if (terrace && definition.indian && index === 0 && preset === "evening") value = .3;
+    if (nativeDay && index === 0) {
+      const weight = definition.interior_day_weight;
+      if (weight != null && (!Number.isFinite(weight) || weight < 6 || weight > 12))
+        throw Error("Interior daylight weight must be between 6 and 12");
+      value = terrace ? 6.3 : weight ?? 12;
+    }
     else if (lowerDay && index === 0) value *= 1.5;
     if ((lowerDay || nativeDay) && (index === 1 || index === 2)) {
       if (definition.indian && ["F4-Closet", "F4-Master-bath"].includes(definition.id)) value = .7;
       else value *= definition.indian ? enclosed ? 1 : 1 / 9 : 1 / 3;
+    }
+    if (nativeDay && (index === 1 || index === 2)) {
+      if (["F4-Living", "F4-Kitchen", "F4-Dining", "F4-Hall", "F4-Open-lounge", "F4-Landing",
+        "F4-shell", "F5-shell", "F5-Arrival-landing"].includes(definition.id))
+        value = .72 * .55;
+      else if (["F4-Master-bed", "F4-Bed-2", "F4-Bed-3", "F5-Upper-bedroom"].includes(definition.id))
+        value = 0;
+      else if (definition.id === "F5-Home-theater")
+        value = .72;
     }
     if (index === 0) value *= visibility;
     return disabled && (index === 1 || index === 2) ? 0 : value;
@@ -54,6 +73,8 @@ export function presetLightWeights(preset, fire, definition, disabled = false, s
 export function createIndianMaterials(THREE) {
   const materials = new Map();
   const roomWeights = new Map(), roomLayouts = new Map(), dayCeilings = new Map();
+  const warmEnabled = {value: new THREE.Vector3(0, 0, 0)};
+  let warmTints = null;
   function dayCeiling(room) {
     if (!dayCeilings.has(room)) dayCeilings.set(room, {value: 0});
     return dayCeilings.get(room);
@@ -90,6 +111,8 @@ export function createIndianMaterials(THREE) {
     const key = `${room}|${mode}|${source.uuid}`;
     if (materials.has(key)) return materials.get(key);
     const material = source.clone();
+    if (mode === "baked" && /plaster/i.test(material.name))
+      material.envMapIntensity = 0;
     if (material.name === "IND metal") material.metalness = .6;
     const artwork = /^IND painting .* fabric$/.test(material.name);
     if (artwork) {
@@ -142,8 +165,12 @@ export function createIndianMaterials(THREE) {
     for (const group of ["fire", l1[1]])
       if (light.tint?.[group]?.length !== 3 || !light.tint[group].every(Number.isFinite))
         throw Error("Missing Indian scalar-light tint: " + room + "/" + group);
+    const warm = light.warmRange != null || light.warmTint != null ?
+      validateDayWarm({origins: [...DAY_WARM_ORIGINS], range: light.warmRange,
+        tint: light.warmTint}, warmTints) : null;
+    if (warm) warmTints ??= warm.tint.map(tint => [...tint]);
     const signature = JSON.stringify([l1, groups.map(group => light.range[group]),
-      light.tint.fire, light.tint[l1[1]]]);
+      light.tint.fire, light.tint[l1[1]], warm]);
     if (roomLayouts.has(room) && roomLayouts.get(room) !== signature)
       throw Error("Indian static and moving pieces disagree on their room light ranges: " + room);
     roomLayouts.set(room, signature);
@@ -160,6 +187,13 @@ export function createIndianMaterials(THREE) {
       indianWeights: {value: weights(room)},
       indianDayCeiling: dayCeiling(room),
     };
+    if (warm) Object.assign(uniforms, {
+      dayWarmRanges: {value: new THREE.Vector3(...warm.range)},
+      dayWarmEnabled: warmEnabled,
+      dayWarmHallTint: {value: new THREE.Vector3(...warm.tint[0])},
+      dayWarmGalleryTint: {value: new THREE.Vector3(...warm.tint[1])},
+      dayWarmLandingTint: {value: new THREE.Vector3(...warm.tint[2])},
+    });
     const compile = material.onBeforeCompile;
     material.onBeforeCompile = shader => {
       compile(shader);
@@ -167,7 +201,8 @@ export function createIndianMaterials(THREE) {
           !shader.fragmentShader.includes("#include <lights_fragment_end>"))
         throw Error("The installed shader cannot interpolate Indian vertex lighting");
       Object.assign(shader.uniforms, uniforms);
-      shader.vertexShader = `attribute vec4 _l0;attribute vec4 _l1;
+      shader.vertexShader = (warm ? "attribute vec4 _l2;\n" + DAY_WARM_DECODE_GLSL : "") +
+        `attribute vec4 _l0;attribute vec4 _l1;
 uniform vec4 indianRanges;uniform vec3 indianFireTint;uniform vec3 indianLampTint;
 uniform vec3 indianWeights[4];uniform float indianDayCeiling;varying vec3 indianDiffuse;
 ${DAYLIGHT_GLSL}
@@ -176,19 +211,28 @@ vec4 indian0=_l0*_l0;vec4 indian1=_l1*_l1;
 indianDiffuse=compressedDaylight(indian0.rgb*indianRanges.x*indianWeights[0],indianDayCeiling)
   +indian0.a*indianRanges.y*indianFireTint*indianWeights[3]
   +indian1.rgb*indianRanges.z*indianWeights[${l1[0] === "lower" ? 1 : 2}]
-  +indian1.a*indianRanges.w*indianLampTint*indianWeights[${l1[1] === "lower" ? 1 : 2}];`);
+  +indian1.a*indianRanges.w*indianLampTint*indianWeights[${l1[1] === "lower" ? 1 : 2}];
+${warm ? "indianDiffuse+=decodedDayWarm(_l2.rgb);" : ""}`);
       shader.fragmentShader = "varying vec3 indianDiffuse;\n" + shader.fragmentShader.replace(
         "#include <lights_fragment_end>",
         /^IND painting .* fabric$/.test(material.name) ?
           "irradiance += indianDiffuse / max(1.,dot(indianDiffuse,vec3(.2126,.7152,.0722))/.85) * PI;\n#include <lights_fragment_end>" :
           "irradiance += indianDiffuse * PI;\n#include <lights_fragment_end>");
     };
+    const programKey = material.customProgramCacheKey;
+    material.customProgramCacheKey = () => programKey() + "-warm-" + Number(Boolean(warm));
     return material;
   }
   return {
     baked: (source, room) => get(source, room, "baked"),
     probe: (source, room) => get(source, room, "probe"),
     vertex,
+    setDayWarm(enabled) {
+      if (!Array.isArray(enabled) || enabled.length !== 3 ||
+          !enabled.every(value => typeof value === "boolean"))
+        throw Error("Indian day-warm lighting needs three origin switch states");
+      warmEnabled.value.set(...enabled.map(Number));
+    },
     setWeights(room, values, ceiling = 0) {
       if (values.length !== 4 || !values.every(value => value.isColor))
         throw Error("Indian vertex lighting needs all four colour weights");

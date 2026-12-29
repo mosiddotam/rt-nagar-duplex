@@ -4,7 +4,8 @@
    loader: a GLTFLoader with the DRACO decoder set. Same axes as the rooms: x east, y up, z = minus north, metres.
    Unlit shaders: they use no lamps, shadows or environment of the scene. */
 const WEIGHTS = {
-  day: { day: 1.13, dusk: 0, lamp: 0, lit: 0, on: [0, 0], sky: 1.13, far: 1.24 },
+  /* the sun stands behind the fronts opposite: seen from upstairs, houses (up) and far city (land) are lifted so that the view keeps its colour */
+  day: { day: 1.13, up: 1.75, land: 1.45, dusk: 0, lamp: 0, lit: 0, on: [0, 0], sky: 1.13, far: 1.24 },
   evening: { day: 0, dusk: 0.17, lamp: 1, lit: 1.15, on: [1, 0], sky: 0.17, far: 1 },
   night: { day: 0, dusk: 0.036, lamp: 1, lit: 1.0, on: [0, 1], sky: 0.030, far: 1 },
 };
@@ -46,7 +47,7 @@ const LEAF_F = /* glsl */`
     gl_FragColor = vec4(t.rgb*vTint*lit(vL0.rgb, vL0.a, vLamp)*1.12, a*uReveal); ${TAIL}
   }`;
 const FAR_V = /* glsl */`varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }`;
-const FAR_F = /* glsl */`uniform sampler2D uPic; uniform float uScale, uFade, uReveal; varying vec2 vUv; void main() { vec3 a = texture2D(uPic, vUv).rgb; gl_FragColor = vec4(a*a*uScale*uFade, uReveal); ${TAIL}
+const FAR_F = /* glsl */`uniform sampler2D uPic; uniform float uScale, uFade, uLand, uReveal; varying vec2 vUv; void main() { vec3 a = texture2D(uPic, vUv).rgb; gl_FragColor = vec4(a*a*uScale*uFade*mix(uLand, 1., smoothstep(.46, .60, vUv.y)), uReveal); ${TAIL}
   gl_FragColor.rgb += (fract(52.9829189*fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5)/255.; }`;
 
 export async function createOutside({ THREE, loader, renderer, base = './assets/outside/', time = 'day', version = '' }) {
@@ -54,13 +55,13 @@ export async function createOutside({ THREE, loader, renderer, base = './assets/
   const response = await fetch(url('outside.json'));
   if (!response.ok) throw new Error(`outside: manifest HTTP ${response.status}`);
   const info = await response.json(), keep = o => (trash.push(o), o);
-  const picture = f => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(`outside: ${f} did not load`)); i.crossOrigin = 'anonymous'; i.src = url(f); });
-  const pixels = i => { const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(i, 0, 0); return x.getImageData(0, 0, c.width, c.height).data; };
+  const picture = async f => { const r = await fetch(url(f)); if (!r.ok) throw new Error(`outside: ${f} HTTP ${r.status}`); return createImageBitmap(await r.blob(), { imageOrientation: 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); };
+  const pixels = i => { const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(i, 0, 0); return x.getImageData(0, 0, c.width, c.height).data; };
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  const flat = async (f, colour, mips = true) => { const t = keep(new THREE.Texture(await picture(f))); t.colorSpace = colour ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.generateMipmaps = mips; t.minFilter = mips ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter; t.anisotropy = mips ? aniso : 1; t.needsUpdate = true; return t; };
+  const flat = async (f, colour, mips = true) => { const r = await fetch(url(f)); if (!r.ok) throw new Error(`outside: ${f} HTTP ${r.status}`); const bitmap = await createImageBitmap(await r.blob(), { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); const t = keep(new THREE.Texture(bitmap)); t.flipY = false; t.colorSpace = colour ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.generateMipmaps = mips; t.minFilter = mips ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter; t.anisotropy = mips ? aniso : 1; t.needsUpdate = true; return t; };
   /* rows are turned over so that v runs upwards, picture by picture */
-  const stack = (i, mask, n, wrap) => { const s = i.naturalWidth, a = pixels(i), b = mask && pixels(mask), out = new Uint8Array(s*s*4*n), row = s*4; for (let k = 0; k < n; k++) for (let y = 0; y < s; y++) { const from = (k*s + s - 1 - y)*row, to = (k*s + y)*row; out.set(a.subarray(from, from + row), to); if (b) for (let x = 3; x < row; x += 4) out[to + x] = b[from + x - 3]; }
-    const t = keep(new THREE.DataArrayTexture(out, s, s, n)); t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = wrap ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = aniso; t.needsUpdate = true; return t; };
+  const stack = (i, mask, n, wrap) => { const s = i.width, a = pixels(i), b = mask && pixels(mask), out = new Uint8Array(s*s*4*n), row = s*4; for (let k = 0; k < n; k++) for (let y = 0; y < s; y++) { const from = (k*s + s - 1 - y)*row, to = (k*s + y)*row; out.set(a.subarray(from, from + row), to); if (b) for (let x = 3; x < row; x += 4) out[to + x] = b[from + x - 3]; }
+    i.close(); mask?.close(); const t = keep(new THREE.DataArrayTexture(out, s, s, n)); t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = wrap ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = aniso; t.needsUpdate = true; return t; };
   const lightMaps = new Map();
   const light = t => {
     const key = t === 'day' ? 'day' : 'night';
@@ -73,22 +74,25 @@ export async function createOutside({ THREE, loader, renderer, base = './assets/
   const lightDay = time === 'day' ? initialLight : null, lightNight = time === 'day' ? null : initialLight;
   const R = info.light, vec = a => new THREE.Vector3(...a), shared = { uDay: { value: 1 }, uDusk: { value: 0 }, uLamp: { value: 0 }, uReveal: { value: 0 }, uRange: { value: new THREE.Vector3(R.day, R.dusk, R.lamp) }, uDuskCol: { value: vec(R.duskcol || [1, 1, 1]) }, uWarm: { value: vec(R.warm || [1, .77, .5]) }, uTime: { value: 0 } };
   const solid = keep(new THREE.ShaderMaterial({ name: 'outside solid', vertexShader: SOLID_V, fragmentShader: SOLID_F.replaceAll('LAYERS', info.layers.toFixed(1)), uniforms: { ...shared, uSurf: { value: stack(surf, null, info.layers, true) }, uWin: { value: stack(win, glass, info.cells, false) }, uWinLit: { value: stack(winLit, null, info.cells, false) }, uLightDay: { value: lightDay }, uLightNight: { value: lightNight }, uOn: { value: new THREE.Vector2() }, uLit: { value: 0 }, uSky: { value: 1 }, uLow: { value: new THREE.Vector3() }, uMid: { value: new THREE.Vector3() }, uTown: { value: new THREE.Vector3(.42, .38, .32) } } }));
-  const both = leaf.naturalWidth, colour = pixels(leaf), cut = pixels(shape), rgba = new Uint8Array(both*both*4); for (let y = 0; y < both; y++) { const from = (both - 1 - y)*both*4, to = y*both*4; rgba.set(colour.subarray(from, from + both*4), to); for (let x = 3; x < both*4; x += 4) rgba[to + x] = cut[from + x - 3]; }
-  const leaves = keep(new THREE.DataTexture(rgba, both, both, THREE.RGBAFormat, THREE.UnsignedByteType)); Object.assign(leaves, { colorSpace: THREE.SRGBColorSpace, magFilter: THREE.LinearFilter, minFilter: THREE.LinearMipmapLinearFilter, generateMipmaps: true, anisotropy: Math.min(4, aniso), needsUpdate: true });
+  const both = leaf.width, colour = pixels(leaf), cut = pixels(shape), rgba = new Uint8Array(both*both*4); for (let y = 0; y < both; y++) { const from = (both - 1 - y)*both*4, to = y*both*4; rgba.set(colour.subarray(from, from + both*4), to); for (let x = 3; x < both*4; x += 4) rgba[to + x] = cut[from + x - 3]; }
+  leaf.close(); shape.close(); const leaves = keep(new THREE.DataTexture(rgba, both, both, THREE.RGBAFormat, THREE.UnsignedByteType)); Object.assign(leaves, { colorSpace: THREE.SRGBColorSpace, magFilter: THREE.LinearFilter, minFilter: THREE.LinearMipmapLinearFilter, generateMipmaps: true, anisotropy: Math.min(4, aniso), needsUpdate: true });
   const green = keep(new THREE.ShaderMaterial({ name: 'outside leaves', vertexShader: LEAF_V, fragmentShader: LEAF_F, uniforms: { ...shared, uLeaves: { value: leaves } }, side: THREE.DoubleSide, alphaToCoverage: true }));
   gltf.scene.traverse(o => { if (!o.isMesh) return; keep(o.geometry); o.material.dispose(); o.material = o.name.includes('leaves') ? green : solid; o.matrixAutoUpdate = false; o.castShadow = o.receiveShadow = false; o.raycast = () => {}; o.renderOrder = o.material === green ? 1 : 0; });
   group.add(gltf.scene);
   /* far away: ground, houses and sky as one round picture, laid on a floor, a wall and a dome */
-  const LO = -26, HI = 24, WALL = 88, FLOOR = -12.05 - info.centre[1], rad = Math.PI/180, far = (rings, lo, hi) => { const n = 240, pos = [], uv = [], ix = []; rings.forEach(([r, h, e]) => { for (let i = 0; i <= n; i++) { const a = (i/n - .5)*2*Math.PI; pos.push(r*Math.sin(a), h, -r*Math.cos(a)); uv.push(i/n, (e - lo)/(hi - lo)); } }); for (let j = 0; j < rings.length - 1; j++) for (let i = 0; i < n; i++) { const p = j*(n + 1) + i, q = p + n + 1; ix.push(p, p + 1, q + 1, p, q + 1, q); } const g = keep(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); return g; };
+  const LO = -26, HI = 24, WALL = 88, FLOOR = -12.25 - info.centre[1], rad = Math.PI/180, far = (rings, lo, hi) => { const n = 240, pos = [], uv = [], ix = []; rings.forEach(([r, h, e]) => { for (let i = 0; i <= n; i++) { const a = (i/n - .5)*2*Math.PI; pos.push(r*Math.sin(a), h, -r*Math.cos(a)); uv.push(i/n, (e - lo)/(hi - lo)); } }); for (let j = 0; j < rings.length - 1; j++) for (let i = 0; i < n; i++) { const p = j*(n + 1) + i, q = p + n + 1; ix.push(p, p + 1, q + 1, p, q + 1, q); } const g = keep(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); return g; };
   const floorEdge = Math.atan2(FLOOR, WALL)/rad, band = [], dome = []; for (let i = 0; i <= 16; i++) { const e = LO + .4 + (floorEdge - LO - .4)*i/16; band.push([-FLOOR/Math.tan(-e*rad), FLOOR, e]); } for (let i = 1; i <= 24; i++) { const e = floorEdge + (HI - floorEdge)*i/24; band.push([WALL, WALL*Math.tan(e*rad), e]); }
   const top = WALL/Math.cos(HI*rad); for (let i = 0; i <= 14; i++) { const e = HI + (90 - HI)*i/14; dome.push(i ? [top*Math.cos(e*rad), top*Math.sin(e*rad), e] : [...band.at(-1)]); }
-  const sky = (name, geometry) => { const m = keep(new THREE.ShaderMaterial({ name, vertexShader: FAR_V, fragmentShader: FAR_F, uniforms: { uPic: { value: null }, uScale: { value: 1 }, uFade: { value: 1 }, uReveal: shared.uReveal }, side: THREE.DoubleSide })), o = new THREE.Mesh(geometry, m); o.name = name; o.position.set(...info.centre); o.updateMatrix(); o.matrixAutoUpdate = false; o.frustumCulled = false; o.renderOrder = 2; o.raycast = () => {}; group.add(o); return m; };
-  const wall = sky('outside far', far(band, LO, HI)), roof = sky('outside sky', far(dome, HI, 90)), views = new Map(); let now = null, asked = 0;
+  const sky = (name, geometry) => { const m = keep(new THREE.ShaderMaterial({ name, vertexShader: FAR_V, fragmentShader: FAR_F, uniforms: { uPic: { value: null }, uScale: { value: 1 }, uFade: { value: 1 }, uLand: { value: 1 }, uReveal: shared.uReveal }, side: THREE.DoubleSide })), o = new THREE.Mesh(geometry, m); o.name = name; o.position.set(...info.centre); o.updateMatrix(); o.matrixAutoUpdate = false; o.frustumCulled = false; o.renderOrder = 2; o.raycast = () => {}; group.add(o); return m; };
+  const wall = sky('outside far', far(band, LO, HI)), roof = sky('outside sky', far(dome, HI, 90)), views = new Map(); let now = null, asked = 0, lift = 1;
+  const raise = () => { const w = WEIGHTS[now]; if (!w) return; shared.uDay.value = w.day + ((w.up || w.day) - w.day)*lift; wall.uniforms.uLand.value = 1 + ((w.land || 1) - 1)*lift; };
   const view = t => { if (!views.has(t)) views.set(t, Promise.all([flat(`outside-${t}-band.jpg`, false), flat(`outside-${t}-top.jpg`, false, false)]).then(p => { p.forEach(q => { q.wrapS = THREE.RepeatWrapping; }); return p; }).catch(e => { views.delete(t); throw e; })); return views.get(t); };
   const api = {
     group, info, get time() { return now; },
     /* changes the time of day; keeps showing the old one until the new sky has arrived */
-    async set(t) { const w = WEIGHTS[t]; if (!w) throw new Error(`outside: unknown time ${t}`); const my = ++asked, [[b, d], map] = await Promise.all([view(t), light(t)]); if (my !== asked) return; const s = info.sky[t], u = solid.uniforms; u[t === 'day' ? 'uLightDay' : 'uLightNight'].value = map; shared.uDay.value = w.day; shared.uDusk.value = w.dusk; shared.uLamp.value = w.lamp; u.uOn.value.set(...w.on); u.uLit.value = w.lit; u.uSky.value = w.sky; u.uLow.value.set(...s.low); u.uMid.value.set(...s.mid); wall.uniforms.uPic.value = b; roof.uniforms.uPic.value = d; wall.uniforms.uScale.value = roof.uniforms.uScale.value = info.pano[t]; wall.uniforms.uFade.value = roof.uniforms.uFade.value = w.far; now = t; },
+    async set(t) { const w = WEIGHTS[t]; if (!w) throw new Error(`outside: unknown time ${t}`); const my = ++asked, [[b, d], map] = await Promise.all([view(t), light(t)]); if (my !== asked) return; const s = info.sky[t], u = solid.uniforms; u[t === 'day' ? 'uLightDay' : 'uLightNight'].value = map; shared.uDusk.value = w.dusk; shared.uLamp.value = w.lamp; u.uOn.value.set(...w.on); u.uLit.value = w.lit; u.uSky.value = w.sky; u.uLow.value.set(...s.low); u.uMid.value.set(...s.mid); wall.uniforms.uPic.value = b; roof.uniforms.uPic.value = d; wall.uniforms.uScale.value = roof.uniforms.uScale.value = info.pano[t]; wall.uniforms.uFade.value = roof.uniforms.uFade.value = w.far; now = t; raise(); },
+    /* 1 = seen from the homes (default), 0 = from the street: plain sunlight, matches ground lit by its own bake */
+    setDayLift(f) { lift = Math.min(1, Math.max(0, f)); raise(); },
     prepare(t) {
       if (!WEIGHTS[t]) return Promise.reject(new Error(`outside: unknown time ${t}`));
       return Promise.all([view(t), light(t)]).then(() => {});
@@ -103,10 +107,13 @@ export async function createOutside({ THREE, loader, renderer, base = './assets/
         }
       }
     },
+    /* the plain street in front of the house (road, footpaths, garden walls, trees, lamps, vehicles) and the plain front yard: off as soon as the detailed ones stand there */
+    setNearStreetVisible(on) { gltf.scene.traverse(o => { if (/near.street$/.test(o.name)) o.visible = !!on; }); },
+    setOwnPlotVisible(on) { gltf.scene.traverse(o => { if (/own.plot$/.test(o.name)) o.visible = !!on; }); },
     tick(seconds) { shared.uTime.value = seconds; },
     /* sends every picture to the graphics card once more */
     refresh() { trash.forEach(o => { if (o.isTexture) o.needsUpdate = true; }); },
-    dispose() { group.removeFromParent(); trash.forEach(o => o.dispose()); trash.length = 0; views.clear(); lightMaps.clear(); },
+    dispose() { group.removeFromParent(); trash.forEach(o => { if (o.isTexture) o.image?.close?.(); o.dispose(); }); trash.length = 0; views.clear(); lightMaps.clear(); },
   };
   await api.set(time); api.reveal(0); return api;
 }
