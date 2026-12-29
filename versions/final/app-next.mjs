@@ -2714,7 +2714,7 @@ function frame(now){
   for(const control of controls.filter(c=>c.kind==="water"&&c.on))
     control.object.traverse(obj=>{if(obj.isMesh)obj.material.uniforms.clock.value=now*.001;});
   mirrorFrame++;
-  updateCamera(dt);theater?.update(dt);glideView(dt);tickOutside(now);renderer.render(scene,camera);
+  if(state.ready)updateCamera(dt);theater?.update(dt);glideView(dt);tickOutside(now);renderer.render(scene,camera);
   if(state.ready&&!state.menu){state.frameCount++;state.seconds+=elapsed;}
   frames++;
   if(now-fpsStart>1000){state.fps=frames*1000/(now-fpsStart);$("fps").textContent=Math.round(state.fps)+" FPS";frames=0;fpsStart=now;}
