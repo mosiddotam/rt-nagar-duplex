@@ -124,7 +124,9 @@ const SUN_BODY=/* glsl */`if(coreSunOn.x>.5&&(vCorePos.x<3.1||vCorePos.z>-2.1)){
   RE_Direct(coreLight,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}}}
 `;
 
-export function createCore({scene,camera,renderer,state,metadata,doorItems,solidMeshes,roomModels,indianPack,indianMaterials,notify,audio,culling,solidDistance,doorsBlock,typicalHomes=false,sun=()=>null,casters=()=>{},homeReady=()=>true,gateSolids=()=>[],floors=null,liftWaits="4",version="",url="./indian-pack/core/",files=["core.glb","ground.glb"],detailFiles=["ground-detail.glb"],laterFiles=["lobby-detail.glb?v=80eeb51985b92a5d"],onApproach=null,cleanCube=null}){
+import {pageLifecycle} from "../finished/page-lifecycle.mjs";
+
+export function createCore({scene,camera,renderer,state,metadata,doorItems,solidMeshes,roomModels,indianPack,indianMaterials,notify,audio,culling,solidDistance,doorsBlock,typicalHomes=false,sun=()=>null,casters=()=>{},homeReady=()=>true,gateSolids=()=>[],floors=null,liftWaits="4",version="",url="./indian-pack/core/",files=["core.glb","ground.glb"],detailFiles=["ground-detail.glb"],laterFiles=["lobby-detail.glb?v=80eeb51985b92a5d"],onApproach=null,cleanCube=null,prepareArrival=null}){
   const group=new THREE.Group();group.name="Shared core";group.visible=false;group.userData.alwaysDraw=true;
   const car=new THREE.Group();car.name="Lift car";group.add(car);
   const atFirst=LEVELS.find(l=>l.id===String(liftWaits)).z,lift={z:atFirst,v:0,a:0,doors:0,open:false,calls:new Set(),target:null,way:0,rest:0,from:atFirst};
@@ -220,12 +222,23 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
   const inDoorway=()=>{const p=state.position;return p[0]>12.6&&p[0]<13.98&&p[1]>4.76&&p[1]<5.53&&Math.abs(p[2]-lift.z)<.4;};
 
   // ---- Lift ----------------------------------------------------------------------------------------------------------
-  const TOP=1.65,PULL=.95;
+  // STAY: how long the doors stand open at a stop while others wait. A button pressed in the car ends that.
+  const TOP=1.65,PULL=.95,STAY=3;
   const stopping=()=>lift.v**2/(2*PULL)+lift.v*.35;
+  // prepareArrival(id): what the app wants to have ready before he steps out there, as a promise, or nothing. It is asked as soon as the floor is
+  // chosen. On arrival the doors wait for it, 2 s at most; then they open in any case, and at once if it fails.
+  const GRACE=2000,pending=new Set();
+  function prepare({id}){
+    if(!prepareArrival||pending.has(id))return;
+    const job=(async()=>prepareArrival(id))();pending.add(id);
+    job.catch(error=>console.warn("Floor "+id+" could not be prepared for his arrival",error)).finally(()=>pending.delete(id));
+  }
+  const waits=()=>!lift.open&&inCar()&&pending.has(levelAt(lift.z).id);
   function call(level){
-    if(lift.target==null&&Math.abs(lift.z-level.z)<.01){if(!lift.open)sound.door(true);lift.open=true;lift.rest=0;return;}
+    prepare(level);
+    if(lift.target==null&&Math.abs(lift.z-level.z)<.01){if(!lift.open)sound.door(true);lift.open=true;lift.rest=0;lift.stay=STAY;return;}
     if(!lift.calls.has(level.z)){lift.calls.add(level.z);sound.click();redraw();}
-    if(inCar())approach(level);
+    if(inCar()){lift.stay=0;approach(level);}
   }
   // Goes on in the direction it is going, stops where it is asked to on the way, then turns round.
   function next(){
@@ -236,10 +249,14 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
   }
   function moveLift(dt){
     if(lift.target==null){
+      if(lift.until){
+        if(waits()&&performance.now()<lift.until)return;
+        lift.until=0;if(!lift.open){lift.open=true;sound.door(true);redraw();}
+      }
       if(lift.open&&(inDoorway()||state.menu))lift.rest=0;
       if(lift.open){
         lift.rest+=dt;
-        if(lift.rest>(lift.calls.size?.7:inCar()?9:5)+1.1){lift.open=false;sound.door(false);}
+        if(lift.rest>(lift.calls.size?Math.max(.7,lift.stay||0):inCar()?9:5)+1.1){lift.open=false;sound.door(false);}
       }else if(lift.doors>0&&inDoorway()){lift.open=true;lift.rest=0;sound.door(true);}
       lift.doors=clamp(lift.doors+(lift.open?1:-1)*dt/(lift.open?1.1:1.5),0,1);
       if(lift.doors||lift.open)return;
@@ -256,9 +273,9 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
     const step=Math.min(left,lift.v*dt),before=levelAt(lift.z).key;
     lift.z+=lift.way*step;
     if(left-step<.0015){
-      lift.z=lift.target;lift.calls.delete(lift.target);lift.target=null;lift.v=0;lift.open=true;lift.rest=0;
+      lift.z=lift.target;lift.calls.delete(lift.target);lift.target=null;lift.v=0;lift.open=false;lift.until=waits()?performance.now()+GRACE:0;lift.open=!lift.until;lift.rest=0;lift.stay=STAY;
       const more=next();lift.way=more==null?0:Math.sign(more-lift.z);
-      sound.hum(false);sounds.play("lift stop",{at:liftAt()});sound.bell();sound.door(true);redraw();
+      sound.hum(false);sounds.play("lift stop",{at:liftAt()});sound.bell();if(lift.open)sound.door(true);redraw();
     }else if(levelAt(lift.z).key!==before)redraw();
   }
 
@@ -497,7 +514,7 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
       for(const q of fresh)q.wait=false;
       if(!stale.includes("core-ground"))stale.push("core-ground");
       return true;
-    }).catch(error=>{detailed=null;console.error("The details of the ground floor could not load yet",error);return false;});
+    }).catch(error=>{detailed=null;if(!pageLifecycle.leaving)console.error("The details of the ground floor could not load yet",error);return false;});
   }
   // Small things of everyday life (plates at the doors, letter boxes, footwear, the painted band in the parking) and the stairs in the
   // light of their panels. Nobody needs them for the first picture, so they come after the start. Until the graphics card has them the
@@ -517,7 +534,7 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
       for(const q of fresh)q.wait=false;
       for(const room of ["core-stair","core","core-ground"])if(!stale.includes(room))stale.push(room);
       return true;
-    }).catch(error=>{furnished=null;furnishAfter=performance.now()+20000;console.error("The small things in the lobbies could not load yet",error);return false;});
+    }).catch(error=>{furnished=null;furnishAfter=performance.now()+20000;if(!pageLifecycle.leaving)console.error("The small things in the lobbies could not load yet",error);return false;});
   }
   // The front door of floor 4 belongs to the home. For those who arrive from the street the home comes after the lobby.
   function findFront(){
@@ -950,10 +967,15 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
     seen.age+=dt;
     const a=[head.x,-head.z,head.y],riding=inCar(),stairs=inStair(),wide=inPark();
     const forward=[Math.sin(state.yaw)*Math.cos(state.pitch),Math.cos(state.yaw)*Math.cos(state.pitch),-Math.sin(state.pitch)];
+    // How far the view reaches beyond the lift's doorway.
+    const between=a[1]>5.07-MARGIN&&a[1]<(riding?5.226:5.23)+MARGIN,passed=seen.between&&!between,beyond=()=>{const was=seen.offset.length();doorway.spare=0;return was-reach(a,[seen.offset.x/was,-seen.offset.z/was,seen.offset.y/was],was);};seen.between=between;
+    // He comes out from between the leaves: where the view was a moment ago it may stay, until the doors begin to shut.
+    if(passed&&!cut&&seen.offset&&lift.doors>.3&&Math.abs(lift.z-state.position[2])<1.5){doorway.spare=Math.max(doorway.spare,beyond());doorway.pace=0;}
     if(lift.open&&lift.doors>=.98&&Math.abs(lift.z-state.position[2])<1.5){doorway.spare=cut?3:Math.min(3,doorway.spare+2.4*dt);doorway.pace=0;}
     else if(cut||!seen.offset)doorway.spare=0;
-    else if(doorway.spare>0){
-      if(!doorway.pace){const was=seen.offset.length(),spare=doorway.spare;doorway.spare=0;const free=reach(a,[seen.offset.x/was,-seen.offset.z/was,seen.offset.y/was],was);doorway.spare=Math.min(spare,was-free);doorway.pace=Math.max(1.6,doorway.spare/.4);}
+    // While they open again for him they move away from the view, so it stays.
+    else if(doorway.spare>0&&!lift.open){
+      if(!doorway.pace){const spare=doorway.spare;doorway.spare=Math.min(spare,beyond());doorway.pace=Math.max(1.6,doorway.spare/.4);}
       doorway.spare=Math.max(0,doorway.spare-doorway.pace*dt);
     }
     // spare: how far the camera may be beyond the door while it stands open; at once nothing when the view is new.
@@ -989,6 +1011,9 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
     let distance=roomy(a,[ray.x,-ray.z,ray.y],length,stairs?2.2:1.5);
     // The home beyond an open front door has furniture that these boxes don't know.
     if(!riding&&!wide&&a[2]>BOTTOM+2&&open()&&a[0]<14.1&&a[0]+ray.x*distance<12.6)distance=Math.min(distance,Math.max(.12,solidDistance(head,ray,length)-.1));
+    // Coming in from the home or the street the view was right a moment ago. What is too far now goes within 0.4 s, not in one picture.
+    if(cut)seen.over=0;else if(enters){seen.over=Math.max(0,length-distance);seen.pace=Math.max(1.6,seen.over/.4);}
+    if(seen.over>0){distance=Math.min(length,distance+seen.over);seen.over=Math.max(0,seen.over-seen.pace*dt);}
     if(distance<length)seen.offset.setLength(Math.max(distance,.02));
     const wish=riding?86:wide?66:80,fov=cut?wish:THREE.MathUtils.damp(camera.fov,wish,5,dt);if(Math.abs(camera.fov-fov)>.001){camera.fov=fov;camera.updateProjectionMatrix();}
     camera.position.copy(head).addScaledVector(ray,distance);
@@ -1003,7 +1028,7 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
   // ---- Every frame ---------------------------------------------------------------------------------------------------------
   function update(dt){
     if(!ready)return;
-    const busy=lift.target!=null||lift.doors>0||lift.open||lift.calls.size;
+    const busy=lift.target!=null||lift.doors>0||lift.open||lift.until||lift.calls.size;
     if(busy){
       const riding=inCar();moveLift(dt);
       if(riding){state.position[2]=lift.z;state.cameraGround=lift.z;}

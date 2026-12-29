@@ -11,6 +11,7 @@ export function createFlames(center,height){
   geometry.setAttribute("shape",new THREE.InstancedBufferAttribute(new Float32Array(TONGUES.flatMap(t=>[t[2],t[3]*height,t[4]])),3));
   geometry.instanceCount=TONGUES.length;
   geometry.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,height/2,0),height);
+  geometry.boundingBox=geometry.boundingSphere.getBoundingBox(new THREE.Box3()); // the sheets turn: room-culling has to know their whole reach
   const material=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,
     blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
     uniforms:{clock:{value:0}},

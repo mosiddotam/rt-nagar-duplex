@@ -44,7 +44,8 @@ import {createFloorMoves} from "./stage3/floor-moves.mjs";
 import {createNeighbourStreaming} from "./stage3/neighbour-streaming.mjs";
 let createNeighbours;
 import {createSharedTextures} from "./stage3/shared-textures.mjs";
-import {createAtlasQueue,createTransientAtlas} from "./stage3/transient-atlas.mjs";
+import {createAtlasBatch,createAtlasQueue,createTransientAtlas} from "./stage3/transient-atlas.mjs";
+import {pageLifecycle} from "./finished/page-lifecycle.mjs";
 import {nextRoomReflection} from "./stage3/reflection-priority.mjs";
 import {createIndianMaterials,presetLightWeights as duplexLightWeights,presetDayCeiling,presetLampCeiling,openNeighbours,daylightScale,moonlitRoom,DAYLIGHT_GLSL} from "./indian-lighting.mjs";
 import {loadIndianParts,createIndianInteractions} from "./indian-interactions.mjs";
@@ -148,23 +149,23 @@ const RELEASE_ASSET_HASHES=Object.freeze({
   "assets/previews/F4-Bed-2-day.png": "a0263cbfa2c751aa12cc6079e9096dce32102fa1230ca5fa360db9cf1434d1f3",
   "assets/previews/F4-Bed-3-day.png": "930aee159550da30f187ab711254ba44d233d962b3af2c3e207d85f07a0750b8",
   "assets/previews/F4-Common-WC-day.png": "9259ad4d6666c83a04a0dc361bb412b306e44ada1efe714def21716825760d1a",
-  "assets/previews/F4-Dining-day-entry.png": "cffb352c2fc460bc5badfe6aee7604449b77b82da3d1f38837b8df0e9c718cd3",
-  "assets/previews/F4-Dining-day.png": "1f0902f6a82cacfe81cf515bc177ccc50020d2e69246c5b98b9a6ee6e408c80e",
+  "assets/previews/F4-Dining-day-entry.png": "bd2b9d623a8ad82b047216a8c41c68a5d9e6424df6e1392597cf8606df3b47b4",
+  "assets/previews/F4-Dining-day.png": "e45caaf59f38a69df827b9ce3b4ee4d228490524e206e9402e323477d933968b",
   "assets/previews/F4-Dining-fire.png": "a37162d1ad434720de04ea1774d259f618b361ce58b5e20b489d88cfe26ca274",
-  "assets/previews/F4-Dining-lower-entry.png": "eea4e25fd19b806f2f7028aeb398ef0398bf7f6f238986a7510239dcb63843b4",
-  "assets/previews/F4-Dining-lower.png": "2243eb09d772f04c88c75a6d30133bc186164a86f1991f7ec61925d12f88c927",
+  "assets/previews/F4-Dining-lower-entry.png": "df98f806db4fa9e42579108d54cf18d1558896e06e9a0cf73856f404af6bc6fe",
+  "assets/previews/F4-Dining-lower.png": "83be9ea1a2fa9f911c7227690883e5619e29e9ca5a9b5916de638eccd696db35",
   "assets/previews/F4-Dining-upper-entry.png": "697c2c6480a47aada699884c80ace5a836dd1924b8fc8695a488fb418ddcdd6b",
   "assets/previews/F4-Dining-upper.png": "4306c4241bf3ec455147361a898107d888fb7073f2356de83368472f8b3e2f8c",
   "assets/previews/F4-Hall-day.png": "0530bd7a2657f6b60e102f14634d4f029c7d08a413ca0a77104419feb31027e4",
   "assets/previews/F4-Hall-fire.png": "a37162d1ad434720de04ea1774d259f618b361ce58b5e20b489d88cfe26ca274",
   "assets/previews/F4-Hall-lower.png": "dbc35f9aea698730774d54f255e2d15e7c59ac49d764dc2fbe684c014a3aae85",
   "assets/previews/F4-Hall-upper.png": "fbc960a7c97329b4fcce5f3029b23f054eb224c5430e37ee92074c12569fd551",
-  "assets/previews/F4-Kitchen-day-entry.png": "5172db96f8d8cdc8f781501481f617c60cc419cc4b177558e84afc57fec5769b",
-  "assets/previews/F4-Kitchen-day.png": "e4b14d5829aad2c742732a3ae9c427d1aa9d1d1501a0222dc88694c8b16190b0",
+  "assets/previews/F4-Kitchen-day-entry.png": "fb944f015d335593e432de1a0ecb93978aed47839e639e79b906630e82c6e3da",
+  "assets/previews/F4-Kitchen-day.png": "2598247be10bf0724b0c09d1bbb1360a06d9aa68c562ea57611c18436b3c2142",
   "assets/previews/F4-Kitchen-fire-entry.png": "0b7720031cc0c00b8380d291bbae6f9e8e8f304bd051a2fcbeed657728db4a2c",
   "assets/previews/F4-Kitchen-fire.png": "a37162d1ad434720de04ea1774d259f618b361ce58b5e20b489d88cfe26ca274",
-  "assets/previews/F4-Kitchen-lower-entry.png": "da40aa4f2d0c05f0e236e638c6d8d709351582b31f813e46ce6881056da2eee1",
-  "assets/previews/F4-Kitchen-lower.png": "00f01e61a2a0aa6de563d6eb9a90a72024d955bdc1b4b8ebd9b62344dd1d4269",
+  "assets/previews/F4-Kitchen-lower-entry.png": "83f082f5ecb2b8f6d16fa55c804ab0c4a9bfc672c609c452a07be0844c253387",
+  "assets/previews/F4-Kitchen-lower.png": "1a845274a56788a945867a986c3b84cc3a46c394c7e7f6cca0d40de6bec1249e",
   "assets/previews/F4-Kitchen-upper-entry.png": "77f6abf21b395e6e35887a42d2f3c42b340c87293746723e7257b10fbbdfdcd5",
   "assets/previews/F4-Kitchen-upper.png": "7a61e85b96a944d6ede34f8f4bfdf11cebb72d3dec638e057eb6c2dfeb22e0a0",
   "assets/previews/F4-Landing-day-entry.png": "c578d2e3033ece0aa34fba107c80ecc499c532c860127c7eb1cbfeaf3a00cc95",
@@ -173,12 +174,12 @@ const RELEASE_ASSET_HASHES=Object.freeze({
   "assets/previews/F4-Landing-lower.png": "180350c0a874d4c8510873e7cc88c2eb04c849abca2e7a47b199a24feef60d69",
   "assets/previews/F4-Landing-upper-entry.png": "e1b8f39cbcada2ff5c19eb33243cad5a360adff6c3186365b5bf2b048616caa9",
   "assets/previews/F4-Landing-upper.png": "68dc03aa227c3f09b6cc99602c6764b399e9cf9a8b7dc03b187d895c7e61a87f",
-  "assets/previews/F4-Living-day-entry.png": "c09e21cbeba5223906c2dc4632e7785b548b29cf4a2cb513da80ae34ea297a9c",
-  "assets/previews/F4-Living-day.png": "72b9653456732a4ebf53778bd16c79797f3b555a2ef229ff636a523a696184f8",
+  "assets/previews/F4-Living-day-entry.png": "7f853d7dd26e1865cc125b7bed12f26b0344bff317abe264dc8c5a21c0e1c1f6",
+  "assets/previews/F4-Living-day.png": "694727ea669899ebe2d551d88c26b8d86d532593056e5cbf07098e9740a5c14e",
   "assets/previews/F4-Living-fire-entry.png": "910aed0fdc568f86578a8b347079f29367dc899d2813b907eebc0b0308fd2acc",
   "assets/previews/F4-Living-fire.png": "a37162d1ad434720de04ea1774d259f618b361ce58b5e20b489d88cfe26ca274",
-  "assets/previews/F4-Living-lower-entry.png": "296134b4d6cee2ecf520ed3a5c106518ebceb083553a574d0824ced66c3c0ef9",
-  "assets/previews/F4-Living-lower.png": "8e75ccd830515ec876c209dc3d2bd8fc39cd4f140736cee81a2668704259e39f",
+  "assets/previews/F4-Living-lower-entry.png": "02134c79f5f3c037728f6c704087e67ee1f4de1bd0a8ca239e5d454fc8ef6d8f",
+  "assets/previews/F4-Living-lower.png": "bb33975c47f58d6f23b3e9fc1e93b183c205381d8d09bf60918ac1d471ddf415",
   "assets/previews/F4-Living-upper-entry.png": "263a0fccb0b3a0612561bb78ab8360cb219c71bca684ad064f2c55166173c75f",
   "assets/previews/F4-Living-upper.png": "869b59be0f5bd445406545e2f7227ecbd9709a5825d161567156cc5cbeeebd53",
   "assets/previews/F4-Master-bath-day.png": "849a3f5a75a22ef4c5d5ea4eb71263a0f9a1f2fca84e6aeef22accdbc720eecd",
@@ -243,9 +244,9 @@ const RELEASE_ASSET_HASHES=Object.freeze({
   "typical/indian-pack/rooms/T-Bed-3-shell.glb": "0736f58053098a2c58e78e0bf05368f8bcb64d28b2f52fab362ad8bf827d0c48",
   "typical/indian-pack/rooms/T-Bed-3-indian.glb": "b15f229cd73c17ba88e462a664b7b635d374a3f1d50b2f070589ab46f1a2c291",
   "assets/T-Bed-3-day.png": "673fae4d114847bc642bdaf0e8f6d0ecd216df7e86d8b0c0f96ab3c9060e75e5",
-  "assets/previews/T-Bed-3-day.png": "77fdcd84d4ad6dd5096512aa27f45ca2c1ac67dd369d320b6c3234dc93fbfcfa",
+  "assets/previews/T-Bed-3-day.png": "be9df6fd90958dbd168bd17f03399bb3814f8aa80b6c6d8d0aad0742b2bbedbf",
   "assets/T-Bed-3-lower.png": "dd10cbee7935677b1968e0421a36da95952f3ab079a38522da68e0100c6363a5",
-  "assets/previews/T-Bed-3-lower.png": "f81b87f7a00dd045e0425b1dca5fa139ad634a30cc57ca4703d8b2a6141ca467",
+  "assets/previews/T-Bed-3-lower.png": "26c19158ba059332dedeb96f3b9eb31fbe5efdbaa3da5f10a753d769d99dcf54",
   "typical/indian-pack/rooms/T-Common-bath-shell.glb": "46e128315c9b67990c6b25c2e0e731e1aceaba811270aa75967f5edae62f3bf7",
   "typical/indian-pack/rooms/T-Common-bath-indian.glb": "60091c9af6d98b1fef82f0db6d5a46d217d069046dc397838985c7c2c2a18bfc",
   "assets/T-Common-bath-day.png": "f02b057747e8d3ba2cb0c3d5c94b98eabaec0321338df65021afd1107cc5d18b",
@@ -261,27 +262,27 @@ const RELEASE_ASSET_HASHES=Object.freeze({
   "typical/indian-pack/rooms/T-Living-shell.glb": "97a285ebe9ce32e8970110852be545ad0bbbe3292b83656682f4c7b1a19ea76c",
   "typical/indian-pack/rooms/T-Living-indian.glb": "d2b43b0b40a55b48e365588c8b531d57057357ba1fdcb5251c6f6bccb1799029",
   "assets/T-Living-day.png": "f8f04103e23ee843b004c386470cc49fa93a445dc3ed0089dcfff950983a9c51",
-  "assets/previews/T-Living-day.png": "db35dae7106c128be00a526f1a088a160b57f84c7e61ac7da2c7d85d3372ff1b",
+  "assets/previews/T-Living-day.png": "a0d2ef103859816e47db00ea0de7393fc96bcbb090e53f9f343c2483509247b0",
   "assets/T-Living-lower.png": "b5f3afd16991c94ad6e12f62dcee17df8077454b91d2d119be932e360719531e",
-  "assets/previews/T-Living-lower.png": "6b29da4d04b0409fbfb0587c58d93271c538eecb152a7351a5e63f251f7e4a44",
+  "assets/previews/T-Living-lower.png": "052744c0f83fc5918066e7f414982a4233c7b4142160da38e3d091b31957785d",
   "typical/indian-pack/rooms/T-Dining-shell.glb": "374a415961c2d5ba6ab8eeb4367dd2e4d27822d19da953537a27c10ab23598a9",
   "typical/indian-pack/rooms/T-Dining-indian.glb": "f11a814628a7829a844e89725122048f93c15daf3ae0e0e17ddbd4f1ae7589d0",
   "assets/T-Dining-day.png": "c4dcab20080b71a3b66362e8546f1ff13cd5ed8514b23da3e45c15a9de21dd1d",
-  "assets/previews/T-Dining-day.png": "6b8f264aef8090b335e81d2f009b9df82e8acb11b3e4a9f72659cb0bbdfa4ece",
+  "assets/previews/T-Dining-day.png": "7b0e0197574b161e0c86c592e712cdd9c56d992f9f2ae8e480f72930603d0ac2",
   "assets/T-Dining-lower.png": "e3bae492f4b7b89c4638ccae5e30b919524d6de079fea4ef61f81717987b26ac",
-  "assets/previews/T-Dining-lower.png": "d0f5ab4829743a275ec594ee681feb1c9e12191b13c727c585b32d8c447abe5e",
+  "assets/previews/T-Dining-lower.png": "f081db6de895d00810fa462cbc766e671bb1ca09f32eb02751bf62bc51d03717",
   "typical/indian-pack/rooms/T-Kitchen-shell.glb": "764140f2da51acbaa6a89f659ba64988ea0cd7ab5e44b29c7b5979811654fd42",
   "typical/indian-pack/rooms/T-Kitchen-indian.glb": "8ec310497a5f81ca43035813506c44ecd7d64f434ced4e26efbba0f429c86522",
   "assets/T-Kitchen-day.png": "20b74a29440dbf02c0bd965b7dac73074ae23461bd459a6fd07e298132c3470d",
-  "assets/previews/T-Kitchen-day.png": "f41e19e9d0f114e82eb054f3519fa3420ddb6254aaae7b6a6f5d3a943c1cb764",
+  "assets/previews/T-Kitchen-day.png": "eb1536c6029e9706efaceacaa326ef6cd7f006d743f027c94d1d96700e54e61d",
   "assets/T-Kitchen-lower.png": "34d1ab3e9a07041df8aa5ef9d0ebcfec1d0bd40b9f8cbfc82d399d26f591ebc1",
-  "assets/previews/T-Kitchen-lower.png": "fd13494f6c4b172ca31b87241b3240d0b07c2240f21da7589b0fb86cb6f6eb62",
+  "assets/previews/T-Kitchen-lower.png": "c8014898fca5e759265615510e9436ba8cff79b879274175130da80c53e0e177",
   "typical/indian-pack/rooms/T-Bedroom-lobby-shell.glb": "034aff18782b8a575d0749ac06afaced9a2368105dffdc0c5afdbbb6dfcb24a7",
   "typical/indian-pack/rooms/T-Bedroom-lobby-indian.glb": "cc8c3f316b9e3763ccb62ab9a7a068014fa3dd4903b5eee86a14b29b102fcfab",
   "assets/T-Bedroom-lobby-day.png": "5ba0a43fa8e93c9ce788b34a8785c5e15da87b045ce6113e96dfb160dc5f58e2",
-  "assets/previews/T-Bedroom-lobby-day.png": "024a3ccb3a0529ba1b74150cf73b24987f06db1c14049a1558e0dc4719081d56",
+  "assets/previews/T-Bedroom-lobby-day.png": "f3386962fd787b47ba94324fbec8882b2a05b23c944f7d7bdf27b445eb08d8fc",
   "assets/T-Bedroom-lobby-lower.png": "aac34b54b0e6127b1828992758715f65c00c978593723427528a71977901b6e2",
-  "assets/previews/T-Bedroom-lobby-lower.png": "42b67e4d7ba7e8868f524e3c7e1cf9f771e3a1e090861a0aa65a0f1103db3b9b",
+  "assets/previews/T-Bedroom-lobby-lower.png": "cca8497f67f8f1db02840e6d8c17e4f747be3712c81ef2de3920c69df37c663c",
   "typical/indian-pack/rooms/T-Bed-4-shell.glb": "5d3facae5a2a2876c4d736274b655aba6db762b3244dc497a0ed320cd6511794",
   "typical/indian-pack/rooms/T-Bed-4-indian.glb": "a0f7b3593119f4efc0b885e17bf35fed1d53e496b8fe6c4eef8783384d57efad",
   "assets/T-Bed-4-day.png": "bd8bbd1403f7bccc7bd88944d23e6037075845c938ef38461ce42edfeb68da45",
@@ -797,7 +798,9 @@ function blackAtlas(){
   return zeroAtlas;
 }
 function atlasPriority(definition){
-  if(definition.floor!==floorOf(state.position[2]))return 0;
+  const priorityFloor=neighbourCovered&&nativeCoverFloor||floorOf(state.position[2]);
+  if(nativeOpenPins>0&&nativeOpenZones.has(definition.id)&&(!neighbourCovered||nativeCoverFloor==="F4"))return 3;
+  if(definition.floor!==priorityFloor)return 0;
   const [x,y]=state.position,r=definition.rect;
   return !definition.id.endsWith("shell")&&x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3]?2:1;
 }
@@ -1148,6 +1151,10 @@ function blendLights(only=null){
     roomShades.set(pack.name,shade);
     const ceiling=presetDayCeiling(state.preset,definition,shade,dark);
     if(pack.streamed){
+      if(nativeOpenZones.has(pack.name)){
+        if(retainedNativeRooms.has(pack.name))void updateNativeOpenLighting();
+        continue;
+      }
       pack.streamed.update(atlasSettings(definition,pack,front)).catch(error=>{
         console.error("Room lighting update failed",pack.name,error);
         notify("Lighting could not change. Choose the light setting again to retry. "+error.message,15000);
@@ -1707,7 +1714,20 @@ function loadPack(definition){
     room.environmentPreset=null;
     room.model.visible=true;room.presented=true;
     if(state.ready&&!definition.template_id)indexSolids();
+    freshPlan();
   });
+}
+// The first plan of what is hidden is worked out while most of the duplex is still on its way, and what isn't there yet
+// can't hide anything. When its last room is in, the plan is worked out once more, from what is really there.
+let planIsFresh=false;
+async function freshPlan(){
+  if(planIsFresh||!roomCulling||!metadata.pack_manifest.every(pack=>roomModels.get(pack.id)?.presented))return;
+  planIsFresh=true;
+  try{
+    const {measureScene}=await import("./stage3/room-culling.mjs");
+    await measureScene({scene,metadata,doors:doorItems}).catch(error=>console.warn("The home is measured in one go:",error));
+    roomCulling.refresh();
+  }catch(error){console.warn("The first plan of hidden rooms is kept:",error);}
 }
 function disposeLightmaps(textures){
   for(const texture of textures){
@@ -2092,7 +2112,7 @@ function clearView(from,to){
 function createBuilding(){
   const typicalHomes=metadata.typical_homes===true&&Boolean(indian.show);
   core=createCore({scene,camera,renderer,cleanCube,state,metadata,doorItems,solidMeshes,roomModels,indianPack,indianMaterials,notify,doorsBlock,typicalHomes,
-    version:"059f11408ecbe657",liftWaits:arriving?"G":"4",homeReady:()=>state.homeOpen,gateSolids:streetSolids,floors:()=>typical?.runtime,
+    version:"059f11408ecbe657",liftWaits:arriving?"G":"4",homeReady:()=>state.homeOpen,prepareArrival:id=>id==="4"?prepareDuplexLighting(true):undefined,gateSolids:streetSolids,floors:()=>typical?.runtime,
     sun:()=>street?.status.visible?street.sun:null,casters:list=>street?.addCasters(list),
     audio(){ensureAudio();return audio;},culling:()=>roomCulling,solidDistance(from,direction,far){cast.set(from,direction);return solidDistance(.025,far);}});
   street=createStreet({THREE,loader:streetLoader,renderer,scene,camera,state,notify,play:streetSound,version:"0040b565d0a446ee",leaves:"./assets/outside/adbd67e61f4c57f1ab0acfa783e4d79b775864dabb9d41e7c130fe4356aca373/",
@@ -2917,7 +2937,9 @@ function requestSwitch(person){
     const rooms=metadata.pack_manifest.filter(d=>d.floor===floorOf(p[2])&&d.room===roomAt(p)&&
       !d.clay&&!roomModels.get(d.id).presented);
     if(nativeEntry&&rooms.length){notify("Preparing "+person.name+"'s room...");await prepareRooms(rooms);}
-    if(stillCurrent()&&family.current===current&&mayLeave())switchTo(person);
+    const change=()=>{if(stillCurrent()&&family.current===current&&mayLeave())switchTo(person);};
+    if(floorOf(p[2])==="F4")await awaitDuplexLighting(change);
+    else change();
   }).catch(error=>{
     console.error("Person room preparation failed: "+person.name,error);
     notify("Could not prepare this room. Try switching again. "+error.message,15000);
@@ -3856,7 +3878,7 @@ function frame(now){
   if(arriving&&state.ready&&!state.entered){showStreet();street.update(dt);core.update(0);}      // the cover shows the street
   if(moving)lastMovementAt=now;
   // The home's reflections wait while he is on the ground floor; on the way up in the lift there is time enough.
-  if(state.ready){refreshNativeAtlasRetention();checkRoomLight(now);refreshBlindLights();if(state.position[2]>-10.5)refreshReflections();prefetchRooms(now);}
+  if(state.ready){refreshNativeAtlasRetention();prewarmDuplexStairs();checkRoomLight(now);refreshBlindLights();if(state.position[2]>-10.5)refreshReflections();prefetchRooms(now);}
   animateAvatar(moving,dt,distance,direction);
   family?.update(dt);
   updateSound();hearStreet();
@@ -3942,6 +3964,15 @@ $("go-to").onchange=async event=>{
   try{await withNeighbourCover(place,()=>moveOnFloor(floorOf(place.position[2]),current=>goToPlace(place,current)));}
   catch(error){console.error("Floor navigation failed",error);notify("This home could not load. Use Go to to retry. "+error.message,15000);}
 };
+// A door, drawer or chair left open can stand where he would arrive. Then he arrives at the nearest free spot of the same room.
+function arrivalSpot(p){
+  if(!doorItems.some(d=>interactionCollision(p,d,d.progress,WALK_RADIUS)))return [...p];
+  for(let far=.1;far<1.6;far+=.1)for(let i=0;i<24;i++){
+    const angle=i*Math.PI/12,q=[p[0]+far*Math.cos(angle),p[1]+far*Math.sin(angle),p[2]];
+    if(roomAt(q)===roomAt(p)&&!blocked(q,metadata.colliders,WALK_RADIUS)&&!doorsBlock(q))return q;
+  }
+  return [...p];
+}
 async function goToPlace(place,stillCurrent){
   const floor=floorOf(place.position[2]);
   const definition=metadata.pack_manifest.find(p=>p.floor===floor&&p.room===(place.roomKey||place.label.split(" / ")[1]))||
@@ -3964,7 +3995,7 @@ async function goToPlace(place,stillCurrent){
   }catch(error){notify("Room lighting could not load: "+error.message,60000);console.error(error);return;}
   if(!stillCurrent())return;
   standingTurns.delete(state.avatar);
-  state.position=[...place.position];state.sitting=null;state.seatApproach=null;state.avatarTransition=null;state.seatStandPending=false;
+  state.position=arrivalSpot(place.position);state.sitting=null;state.seatApproach=null;state.avatarTransition=null;state.seatStandPending=false;
   recordedMotion.wasSeated=false;recordedMotion.wasMoving=false;recordedMotion.transition=null;recordedMotion.play("idle",.15);
   state.jump={height:0,velocity:0,active:false};state.pitch=state.mode==="first"?firstPersonPitch():place.pitch??.12;
   for(const leg of legs){leg.anchor=null;leg.lastTarget=null;leg.plantedRotation=null;}
@@ -3973,7 +4004,7 @@ async function goToPlace(place,stillCurrent){
   state.switching=null;family.clearSpot(state.position);
   state.yaw=place.yaw??state.yaw;state.avatarYaw=state.yaw;setMenu(false);notify(place.label);
   if(place.label==="F4 / Kitchen"){
-    state.position=[12.9,2.25,0];state.yaw=Math.PI/6;state.avatarYaw=state.yaw;state.pitch=0;
+    state.position=arrivalSpot([12.9,2.25,0]);state.yaw=Math.PI/6;state.avatarYaw=state.yaw;state.pitch=0;
   }
 }
 document.querySelectorAll("[data-preset]").forEach(button=>button.onclick=()=>{state.preset=button.dataset.preset;blendLights();});
@@ -4194,7 +4225,7 @@ const neighbourViews=createNeighbourStreaming({
   },
   onError(error,context){
     console.error("Neighbour home preparation failed",context,error);
-    if(!context.obsolete)notify("The neighbouring homes could not load; the previous outside view stays. "+error.message,15000);
+    if(context.recoveryExhausted)notify("The neighbouring homes could not load; the previous outside view stays. Use Go to to try again.",15000);
   },
 });
 let neighbourShown=false,neighbourMove=0,neighbourCover=null,neighbourCovered=false;
@@ -4227,14 +4258,16 @@ document.addEventListener("keydown",event=>{
 async function withNeighbourCover(place,move){
   const ticket=++neighbourMove,floor=floorOf(place.position[2]);
   void neighbourViews.request(floor);
-  coverNeighbourMove(place.label);
+  coverNeighbourMove(place.label);nativeCoverFloor=floor;refreshNativeAtlasRetention();
   await nextFrame();
   try{
     await move();
     if(ticket!==neighbourMove)return;
+    const duplexReady=floorOf(state.position[2])==="F4"?await awaitDuplexLighting():true;
+    if(ticket!==neighbourMove)return;
     neighbourViews.covered(floorOf(state.position[2]));neighbourRevision();
     const room=environmentFor(...state.position),deadline=performance.now()+10000;
-    while(room?.loaded&&state.position[2]>-10.5&&room.environmentPreset!==environmentKey(room)){
+    while(duplexReady&&room?.loaded&&state.position[2]>-10.5&&room.environmentPreset!==environmentKey(room)){
       if(ticket!==neighbourMove)return;
       if(performance.now()>deadline)throw Error("The destination reflection did not become ready");
       await nextFrame();
@@ -4242,32 +4275,98 @@ async function withNeighbourCover(place,move){
     await nextFrame();
   }finally{
     if(ticket===neighbourMove){
-      neighbourCovered=false;neighbourCover.hidden=true;neighbourCover.style.display="none";
+      neighbourCovered=false;nativeCoverFloor=null;refreshNativeAtlasRetention();neighbourCover.hidden=true;neighbourCover.style.display="none";
     }
   }
 }
 
 
+function parkNativeAtlasSource(texture){
+  if(texture.image&&uploadedTextures.has(texture)){
+    texture.userData.residentWidth=texture.image.width;
+    texture.userData.residentHeight=texture.image.height;
+    texture.image.close();texture.image=null;
+  }
+}
 let nativeAtlasSources,nativeAtlasSourceLoading;
 function loadNativeAtlasSources(){
   return nativeAtlasSourceLoading??=import("./finished/atlas-sources.mjs").then(({createAtlasSources})=>{
     nativeAtlasSources=createAtlasSources({
-      park(texture){
-        // A picture that was overtaken by a newer light setting before its upload keeps its data, or the room stays black.
-        if(texture.image&&uploadedTextures.has(texture)){
-          texture.userData.residentWidth=texture.image.width;
-          texture.userData.residentHeight=texture.image.height;
-          texture.image.close();texture.image=null;
-        }
-      },
+      park:parkNativeAtlasSource,
       dispose:texture=>{texture.image?.close?.();texture.dispose();},
     });
     nativeAtlasSources.retain(retainedNativeRooms);return nativeAtlasSources;
   }).catch(error=>{nativeAtlasSourceLoading=null;throw error;});
 }
+
+const nativeOpenZones=new Set(["F4-Living","F4-Dining","F4-Kitchen","F4-Landing","F4-Hall","F4-Open-lounge","F4-shell"]);
+const nativeOpenLighting=createAtlasBatch();
+let nativeOpenPins=0,nativeOpenRequest=null,nativeStairApproach=false,nativeCoverFloor=null,nativeLiftPreparations=0;
+function approachingDuplexStairs(){
+  return state.position[2]>=-3.1&&state.position[2]<0&&Boolean(core?.onStairs());
+}
+function prewarmDuplexStairs(){
+  const approach=state.entered&&state.homeOpen&&approachingDuplexStairs();
+  if(approach&&!nativeStairApproach)void prepareDuplexLighting().catch(error=>{
+    if(!pageLifecycle.leaving)console.error("Duplex stair arrival lighting could not prepare",error);
+  });
+  nativeStairApproach=approach;
+}
+function updateNativeOpenLighting(){
+  const entries=[...nativeOpenZones].map(id=>packs.find(pack=>pack.name===id&&pack.active&&pack.streamed)).filter(Boolean)
+    .map(pack=>{
+      const definition=roomModels.get(pack.name).definition,front=pack.blend.uniforms.doorRect?doorwayRoom(definition):null;
+      return {atlas:pack.streamed,value:atlasSettings(definition,pack,front)};
+    });
+  if(!entries.length)return Promise.resolve(false);
+  const job=nativeOpenLighting.update(entries);
+  if(nativeOpenRequest!==job){
+    nativeOpenRequest=job;
+    job.then(()=>{if(nativeOpenRequest===job)nativeOpenRequest=null;},error=>{
+      if(nativeOpenRequest===job)nativeOpenRequest=null;
+      if(!pageLifecycle.leaving&&!nativeLiftPreparations){
+        console.error("Connected duplex lighting update failed",error);
+        notify("Lighting could not change. Choose the light setting again to retry. "+error.message,15000);
+      }
+    });
+  }
+  return job;
+}
+async function prepareDuplexLighting(lift=false){
+  nativeOpenPins++;if(lift)nativeLiftPreparations++;refreshNativeAtlasRetention();
+  try{
+    await homeOpened;
+    const definitions=[...nativeOpenZones].map(id=>metadata.pack_manifest.find(definition=>definition.id===id));
+    if(definitions.some(definition=>!definition))throw Error("The duplex open-zone manifest is incomplete");
+    await prepareRooms(definitions);
+    while(!nativeOpenLighting.ready)if(!await updateNativeOpenLighting())
+      throw Error("The duplex lighting preparation was cancelled");
+    return true;
+  }finally{nativeOpenPins--;if(lift)nativeLiftPreparations--;refreshNativeAtlasRetention();}
+}
+async function awaitDuplexLighting(arrive=null){
+  if(arrive&&!nativeOpenLighting.ready)notify("Preparing the next person's lighting...",1000);
+  const ready=prepareDuplexLighting().catch(error=>{
+    if(!pageLifecycle.leaving){
+      console.error("Duplex arrival lighting could not prepare",error);
+      notify("Lighting could not finish; the previous lighting stays. Choose the light setting again to retry. "+error.message,15000);
+    }
+    return false;
+  });
+  let timer;
+  try{
+    const prepared=await Promise.race([ready,new Promise(resolve=>{timer=setTimeout(()=>resolve(false),800);})]);
+    if(arrive)arrive();
+    return prepared;
+  }finally{clearTimeout(timer);}
+}
+
 let nativeRetentionKey,retainedNativeRooms=new Set();
 function refreshNativeAtlasRetention(){
-  const floor=floorOf(state.position[2]),room=roomAt(state.position),key=floor+"/"+room;
+  const floor=floorOf(state.position[2]),room=roomAt(state.position),ride=core?.ride;
+  const open=nativeOpenPins>0||(!neighbourCovered||nativeCoverFloor==="F4")&&
+    (floor==="F4"||approachingDuplexStairs()||Boolean(ride?.inside&&ride.moving&&(ride.to==="4"||ride.next==="4")));
+  const key=floor+"/"+room+"/"+open;
   if(key===nativeRetentionKey)return;
   nativeRetentionKey=key;
   const definitions=metadata.pack_manifest.filter(definition=>!definition.template_id&&definition.floor===floor);
@@ -4277,6 +4376,8 @@ function refreshNativeAtlasRetention(){
     const a=here.rect,b=definition.rect;
     return Math.max(a[0]-b[2],b[0]-a[2],0)<=.3&&Math.max(a[1]-b[3],b[1]-a[3],0)<=.3;
   }).map(definition=>definition.id):[]);
+  if(open)for(const id of nativeOpenZones)retainedNativeRooms.add(id);
+  else nativeOpenLighting.cancel();
   nativeAtlasSources?.retain(retainedNativeRooms);
   const refresh=new Set();
   for(const pack of packs)if(pack.sourceScope&&retainedNativeRooms.has(pack.name)&&!previous.has(pack.name)){
@@ -4351,7 +4452,7 @@ async function performNativeTransientPack(definition,preview=false,entry=false){
         texture.minFilter=THREE.NearestFilter;texture.magFilter=THREE.NearestFilter;
         texture.generateMipmaps=false;return texture;
       }),
-      upload:uploadTexture,
+      upload:async texture=>{await uploadTexture(texture);parkNativeAtlasSource(texture);},
       render(textures,settings){
         const u=blend.uniforms,previous=renderer.getRenderTarget();
         const face=renderer.getActiveCubeFace(),mip=renderer.getActiveMipmapLevel();

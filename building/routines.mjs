@@ -100,10 +100,11 @@ export function createRoutines({away=()=>false,bring=()=>{},state,scene,metadata
   }
 
   // ---- Walking -------------------------------------------------------------------------------------------------------
-  // Somebody who stands or walks right ahead.
+  // Somebody who stands or walks right ahead. A little nearer than a way may pass them (see obstacles), or she would plan
+  // the way past them and stop on it again and again.
   const ahead=(person,point)=>others(person).some(one=>{
     const {position,sitting}=own(one);
-    return !sitting&&Math.abs(position[2]-point[2])<1.2&&gap(position,point)<.62&&gap(position,point)<gap(position,state.position)+.01;
+    return !sitting&&Math.abs(position[2]-point[2])<1.2&&gap(position,point)<(one===current()?.54:.48)&&gap(position,point)<gap(position,state.position)+.01;
   });
   // The whole way of a leaf, in steps of at most 6 degrees: some open 170 degrees.
   const sweeps=(leaf,at,radius)=>{const n=Math.max(4,Math.ceil(Math.abs(leaf.angle||0)/.1));for(let i=0;i<=n;i++)if(interactionCollision(at,leaf,i/n,radius))return true;return false;};
@@ -188,6 +189,7 @@ export function createRoutines({away=()=>false,bring=()=>{},state,scene,metadata
       if((yield* follow(person,line))==="there")return true;
       yield* leaveSwing(person);yield* rest(random(.3,.8));
     }
+    person.gave=person.clock;
     return false;
   }
   function* follow(person,line){
