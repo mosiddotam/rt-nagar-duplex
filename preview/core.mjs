@@ -453,14 +453,26 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
     u.coreNear.value=sunHeld.near;u.coreFar.value=sunHeld.far;u.coreBody.value=sunHeld.body;u.coreNearM.value=sunHeld.nearMatrix;u.coreFarM.value=sunHeld.farMatrix;u.coreBodyM.value=sunHeld.bodyMatrix;
     u.coreSunDir.value.copy(sunHeld.direction);u.coreSun.value.setRGB(sunHeld.colour.x,sunHeld.colour.y,sunHeld.colour.z);
   }
+  async function compiled(objects){
+    const small=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType}),waiting=[];
+    for(const target of [null,small]){
+      const before=renderer.getRenderTarget();renderer.setRenderTarget(target);
+      try{for(const object of objects)waiting.push(renderer.compileAsync(object,camera,scene));}finally{renderer.setRenderTarget(before);}
+    }
+    try{await Promise.all(waiting);}finally{small.dispose();}
+  }
   let detailed=null;
   // Car interiors, the cars close up, bicycles and the watchman's room: fetched when he is on the ground floor or on his way there.
   function details(){
     return detailed??=Promise.all(detailFiles.map(name=>indianPack.loader.loadAsync(url+name+(version?"?v="+version:"")))).then(async loaded=>{
-      const before=placed.length;place_(loaded);shownPreset=null;lights();
-      for(const q of placed.slice(before))q.object.visible=false;
+      // They are shown only once the graphics card has their shaders, for the picture and for reflections. Otherwise the first picture with them waits for it.
+      const before=placed.length,due=stale;place_(loaded);const fresh=placed.slice(before);for(const q of fresh){q.wait=true;q.object.visible=false;}
+      shownPreset=null;lights();stale=due;
       const target=environments.get("core-ground");if(target)for(const [key,m] of indianMaterials.materials)if(/^core-(ground|rooms)\|/.test(key)){m.envMap=target.texture;m.needsUpdate=true;}
-      await renderer.compileAsync(group,camera,scene);return true;
+      await compiled(fresh.map(q=>q.object));
+      for(const q of fresh)q.wait=false;
+      if(!stale.includes("core-ground"))stale.push("core-ground");
+      return true;
     }).catch(error=>{detailed=null;console.error("The details of the ground floor could not load yet",error);return false;});
   }
   // The front door of floor 4 belongs to the home. For those who arrive from the street the home comes after the lobby.
@@ -495,8 +507,15 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
     if(!findFront()&&homeReady())throw Error("The front door is missing");
     metadata.colliders=metadata.colliders.flatMap(c=>c.z0>1.5||!typicalHomes&&c.z1<-.5?[c]:without(c.rect,BOX).map(rect=>({...c,rect}))).concat(walls(),groundWalls(CARS.map(q=>q.rect)));
     hookRendering();
-    ready=true;lights();
-    group.visible=true;for(const room of rooms)reflect(room);
+    // He may be at home already, so nothing here may hold up the picture: all shaders first, then the reflections of one room at a time.
+    // An empty reflection stands in until the real one is there; to the graphics card it is the same shader.
+    if(!blank){const cube=new THREE.WebGLCubeRenderTarget(128,{type:THREE.HalfFloatType,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter});maker??=new THREE.PMREMGenerator(renderer);blank=maker.fromCubemap(cube.texture);cube.dispose();}
+    for(const [key,m] of indianMaterials.materials)if(rooms.includes(key.split("|")[0])&&!m.envMap){m.envMap=blank.texture;m.needsUpdate=true;}
+    await compiled([group]);
+    ready=true;lights();stale=[];
+    for(const room of rooms){group.visible=true;reflect(room);group.visible=false;await new Promise(resolve=>requestAnimationFrame(resolve));}
+    group.visible=true;
+    stale=["core-ground"];      // the street may have come after it; the others are right
     // Every material once in front of the camera, so that opening the door never waits for the graphics card.
     const shown=placed.map(q=>q.object.visible);for(const q of placed)q.object.visible=true;
     await renderer.compileAsync(group,camera,scene);
@@ -598,10 +617,10 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
         const glass=here&&!park&&!shut&&at===BOTTOM&&(!stair||seesInto(BOTTOM)),shown=park||street||glass;let on=shown;
         if(shown&&q.middle){
           const far=spot.copy(v(q.middle[0],q.middle[1],BOTTOM+.8)).distanceTo(camera.position),near=far<NEAR;
-          on=/_inside$/.test(q.kind)?far<NEAR+1.5:q.far?!near||!placed.some(o=>o.kind+"_far"===q.kind):near;
+          on=/_inside$/.test(q.kind)?far<NEAR+1.5:q.far?!near||!placed.some(o=>!o.wait&&o.kind+"_far"===q.kind):near;
         }else if(q.kind==="ground_bikes"||q.kind==="ground_bike_room")on=park&&(camera.position.x>3.5||p[0]>12.4);
         else if(q.kind==="ground_watch")on=park||street&&false;
-        q.object.visible=on;continue;
+        q.object.visible=on&&!q.wait;continue;
       }
       if(park||street){q.object.visible=at===BOTTOM&&/^core_(lobby_ground|number|picture|landing|stair_ground)/.test(q.kind)&&Math.abs(q.at-BOTTOM)<.1;if(!q.object.visible)continue;}
       // A lobby on another floor whose doorway is behind a landing or a flight keeps only its bare walls and floor.
@@ -717,20 +736,20 @@ export function createCore({scene,camera,renderer,state,metadata,doorItems,solid
     stale=[...rooms];
   }
   const PROBE={core:[13.29,4.25,-6+1.35],"core-stair":[14.6,4.6,-3-.1+1.35],"core-car":[13.29,5.85,1.35],"core-ground":[6.6,5.6,BOTTOM+1.35]};
-  let maker=null;
+  let maker=null,blank=null;
   function reflect(room){
     const at=PROBE[room];if(!at)return;
     const cube=new THREE.WebGLCubeRenderTarget(128,{type:THREE.HalfFloatType,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter});
     const view=new THREE.CubeCamera(.05,120,cube),inTheCar=room==="core-car",shown=placed.map(q=>q.object.visible),carShown=car.visible,groupShown=group.visible,z=car.position.y;
     view.position.copy(v(at[0],at[1],at[2]));group.visible=true;car.visible=inTheCar;car.position.y=inTheCar?0:lift.z;
-    for(const q of placed)if(!q.car)q.object.visible=!inTheCar&&(room==="core-ground"?q.at===BOTTOM&&!q.far&&!/stair|_inside$/.test(q.kind):/stair(_high|_top)?$/.test(q.kind)?true:q.at===levelAt(at[2]-1.35).z);
+    for(const q of placed)if(!q.car)q.object.visible=!inTheCar&&!q.wait&&(room==="core-ground"?q.at===BOTTOM&&!q.far&&!/stair|_inside$/.test(q.kind):/stair(_high|_top)?$/.test(q.kind)?true:q.at===levelAt(at[2]-1.35).z);
     mirror.visible=false;dummy.visible=true;for(const q of placed)if(q.open!==undefined){q.object.position.x=q.rest;if(q.car)q.object.visible=inTheCar;}
     const all=[...indianMaterials.materials].filter(([key])=>key.startsWith(room+"|")||room==="core-ground"&&key.startsWith("core-rooms|")).map(([,m])=>m);
     maker??=new THREE.PMREMGenerator(renderer);
     // Twice: the second time brass and glass already reflect something, so that brass seen in brass is not black.
-    let target=null;
+    let target=null;const last=environments.get(room)?.texture??blank?.texture??null;
     for(const turn of [0,1]){
-      for(const m of all){m.envMap=target?.texture??null;m.needsUpdate=true;}
+      for(const m of all){m.envMap=target?.texture??last;m.needsUpdate=true;}
       probing=room;
       try{view.update(renderer,scene);}finally{probing=null;}
       target?.dispose();target=maker.fromCubemap(cube.texture);

@@ -72,7 +72,7 @@ void main(){
   float dust=0.;
 #ifdef DUSTY
   // Vehicles stand here for days: dust lies on what looks up and is thrown up from below.
-  {float a=soft(vPos.xz*2.3)*.6+soft(vPos.xz*9.7)*.4;dust=clamp(.05+smoothstep(.45,.95,g.y)*(.10+.30*a)+(1.-smoothstep(-12.02,-11.50,vPos.y))*(.20+.55*a),0.,.8)*(1.-.42*uEve);c=mix(c,mix(DUST*.95,vec3(.235,.232,.225),uEve),dust);rough=mix(rough,.92,dust);}
+  {float a=soft(vPos.xz*2.3)*.6+soft(vPos.xz*9.7)*.4;dust=clamp(.05+smoothstep(.45,.95,g.y)*(.10+.30*a)+(1.-smoothstep(-12.02,-11.50,vPos.y))*(.20+.55*a),0.,.8)*(1.-.42*uEve)*mix(.60,1.,smoothstep(.02,.09,dot(c,vec3(.2126,.7152,.0722))));c=mix(c,mix(DUST*.95,vec3(.235,.232,.225),uEve),dust);rough=mix(rough,.92,dust);}
 #else
   if(vPos.y<-11.85&&vPos.x<-.93&&g.y>.6){
     // plan metres; side: distance from the nearest kerb or wall, where sand gathers; swept: in front of the gate somebody sweeps
@@ -89,7 +89,11 @@ void main(){
       vec3 leaf=mix(vec3(.17,.10,.040),vec3(.27,.21,.065),r.y);if(r.y<.86*blue)leaf=vec3(.30,.21,.44);if(r.y<.86*red)leaf=vec3(.50,.115,.030);c=mix(c,leaf,(1.-smoothstep(.80,1.15,length(w)))*(1.-smoothstep(.015,.05,pix)));}
   }
 #endif
-  vec3 E=vDay*uDay+vDusk*uDusk*uDuskCol+vLamp*uLamp;vec3 open=normalize(g+vec3(0.,.55,0.));E*=clamp(1.+.75*(dot(n,open)-dot(g,open)),.35,1.6);
+  vec3 E=vDay*uDay+vDusk*uDusk*uDuskCol+vLamp*uLamp;
+#ifdef DUSTY
+  E*=1.+.55*uEve*(1.-smoothstep(.06,.14,uDusk))*(1.-smoothstep(3.2,3.8,distance(vPos.xz,vec2(-7.58,10.4))));     // the sedan stands between two lamps: a little more light at night
+#endif
+  vec3 open=normalize(g+vec3(0.,.55,0.));E*=clamp(1.+.75*(dot(n,open)-dot(g,open)),.35,1.6);
   float lit=0.,nl=max(dot(n,uSunDir),0.);if(uSun.r>0.&&dot(g,uSunDir)>0.)lit=sunlight(vPos,g)*nl;
   if(k.x>1.5&&k.x<2.5&&uSun.r>0.&&dot(g,uSunDir)<=0.)E+=.35*uSun*sunlight(vPos,-g)*-dot(g,uSunDir)*vec3(1.1,1.15,.5);
   float metal=m.y,nv=max(dot(n,v),.02);vec3 f0=mix(vec3(.04),c,metal),r=reflect(-v,n),h=normalize(uSunDir+v);
@@ -112,22 +116,60 @@ void main(){
   float dark=k.x>5.5?(k.x>6.5?.12:.55):.035,over=film.a*(1.-f);gl_FragColor=vec4(gl_FragColor.rgb*f+film.rgb*over,1.-(1.-f)*(1.-dark)*(1.-film.a));
 }`;
 const LEAF_V=/* glsl */`
-uniform vec4 uRange;uniform float uTop,uTime,uShade;attribute vec4 _tint,_l0,_l1;varying vec2 vUv;varying vec3 vTint,vN,vPos,vE;varying float vDeep;uniform float uDay,uDusk,uLamp;uniform vec3 uDuskCol;
-void main(){vUv=uv;vTint=_tint.rgb*_tint.rgb*1.6;vec4 a=_l0/uTop,b=_l1/uTop;a*=a;vE=a.rgb*uRange.x*uDay+a.a*uRange.y*uDusk*uDuskCol+b.rgb*b.rgb*uRange.z*uLamp;vN=normal;vec4 p=modelMatrix*vec4(position,1.);vE+=a.rgb*uRange.x*uDay*uShade*(1.-smoothstep(-3.2,-1.2,p.x));float mark=floor(_tint.a*255.+.5),w=mark<128.?_tint.a*40.:0.;vDeep=max(0.,mark-128.)/127.;vec3 q=p.xyz*.9+w;
+uniform vec4 uRange;uniform float uTop,uTime,uShade;attribute vec4 _tint,_l0,_l1;varying vec2 vUv;varying vec3 vTint,vN,vPos,vE;varying float vDeep;
+#ifdef CROWN
+// Sun and shade per corner, not per pixel: a piece is 12 cm wide, one cannot tell, and the crowns cost a third less.
+flat varying float vWood;varying float vSun;precision highp sampler2DShadow;uniform sampler2DShadow uNear,uFar;uniform mat4 uNearM,uFarM;uniform vec3 uSunDir,uSun;
+float sunAt(vec3 p){if(uSun.r<=0.)return 0.;vec3 q=(uNearM*vec4(p,1.)).xyz;if(all(greaterThan(q,vec3(.003)))&&all(lessThan(q,vec3(.997))))return texture(uNear,vec3(q.xy,q.z-.00016));
+  q=(uFarM*vec4(p,1.)).xyz;return all(greaterThan(q,vec3(.002)))&&all(lessThan(q,vec3(.998)))?texture(uFar,vec3(q.xy,q.z-.0004)):1.;}
+#endif
+uniform float uDay,uDusk,uLamp;uniform vec3 uDuskCol;
+void main(){vUv=uv;vTint=_tint.rgb*_tint.rgb*1.6;vec4 a=_l0/uTop,b=_l1/uTop;a*=a;vE=a.rgb*uRange.x*uDay+a.a*uRange.y*uDusk*uDuskCol+b.rgb*b.rgb*uRange.z*uLamp;vN=normal;vec4 p=modelMatrix*vec4(position,1.);vE+=a.rgb*uRange.x*uDay*uShade*(1.-smoothstep(-3.2,-1.2,p.x));float mark=floor(_tint.a*255.+.5),w=mark<128.?_tint.a*40.:0.;vDeep=max(0.,mark-128.)/127.;
+#ifdef CROWN
+  w=0.;vSun=sunAt(p.xyz+uSunDir*.036);vWood=mark<128.?1.:0.;if(vWood>.5)vDeep=mark/127.;
+#endif
+  vec3 q=p.xyz*.9+w;
   p.xyz+=b.a*vec3(sin(uTime*1.1+q.y+q.x*.6),.5*sin(uTime*1.7+q.x+q.z),sin(uTime*.9+q.y*.8+q.z*.7))*.028;vPos=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`;
 const LEAF_F=/* glsl */`
+#ifdef CROWN
+#define LOWEST .08
+#else
+#define LOWEST .28
+#endif
 uniform sampler2D uLeaves;varying vec2 vUv;varying vec3 vTint,vN,vPos,vE;varying float vDeep;
+#ifdef CROWN
+flat varying float vWood;varying float vSun;
+#endif
 void main(){
-  vec2 q=vUv*float(textureSize(uLeaves,0).x),dx=dFdx(q),dy=dFdy(q);float m=max(0.,.5*log2(max(dot(dx,dx),dot(dy,dy))));vec4 t=texture2D(uLeaves,vUv);float a=t.a*(1.+min(m,5.)*.28);a=clamp((a-.5)/max(fwidth(a),.02)+.5,0.,1.);
-  vec3 v=normalize(cameraPosition-vPos),flat_=normalize(cross(dFdx(vPos),dFdy(vPos)));a*=smoothstep(.17,.22,abs(dot(flat_,v)));if(a<.06)discard;     // a card seen from its edge would be a streak
-  vec3 n=normalize(vN);float l=dot(n,uSunDir),s=uSun.r>0.?sunlight(vPos,uSunDir*3.):0.,through=pow(max(dot(-v,uSunDir),0.),3.);
+  vec2 q=vUv*vec2(textureSize(uLeaves,0)),dx=dFdx(q),dy=dFdy(q);float m=max(0.,.5*log2(max(dot(dx,dx),dot(dy,dy))));vec4 t=texture2D(uLeaves,vUv);float a=t.a*(1.+min(m,5.)*(vUv.y<.2?LOWEST:.28));a=clamp((a-.5)/max(fwidth(a),.02)+.5,0.,1.);
+  vec3 v=normalize(cameraPosition-vPos),flat_=normalize(cross(dFdx(vPos),dFdy(vPos)));
+#ifdef CROWN
+  a=max(a*smoothstep(.10,.18,abs(dot(flat_,v))),vWood);
+#else
+  a*=smoothstep(.17,.22,abs(dot(flat_,v)));
+#endif
+  if(a<.06)discard;     // a card seen from its edge would be a streak
+  vec3 n=normalize(vN);float l=dot(n,uSunDir),through=pow(max(dot(-v,uSunDir),0.),3.);
+#ifdef CROWN
+  float s=vSun;
+#else
+  float s=uSun.r>0.?sunlight(vPos,uSunDir*3.):0.;
+#endif
+#ifdef CROWN
+  vec3 own=t.rgb*vTint;float wide=dot(own,vec3(.2126,.7152,.0722)),leafy=smoothstep(.0,.12,(own.g-max(own.b,own.r*.97))/max(own.g,1e-3));own=mix(own,mix(mix(vec3(wide),own,.9)*.95,mix(own,wide*vec3(.86,1.03,.50),mix(.30,.62,uCalm)),leafy)*mix(1.,.74,uCalm*leafy),1.-vWood);if(vWood>.5)own=vTint;
+  {float violet=smoothstep(.10,.35,(own.b-own.g)/max(own.b,1e-3))*(1.-vWood)*(1.-uEve)*uCalm,w=dot(own,vec3(.2126,.7152,.0722));own=mix(own,max(vec3(0.),w+(own-w)*1.45)*vec3(1.,.97,1.06),violet);}      // jacaranda by day
+  own*=1.-.55*vDeep*(1.-.45*uEve);vec3 pass=vec3(1.1,1.15,.45)*(1.-.35*uCalm)*(.22+.5*through)*(1.-vWood);
+  // evening and night: light of street and city scattered inside the crown, which the bake with its few rays between small leaves loses
+  vec3 scattered=uEve*(vE*.55+vec3(.034,.042,.026));
+  gl_FragColor=vec4(own*(vE*1.12+scattered+uSun*s*(clamp(l*.75+.25,0.,1.)*.85+pass)),a);${TAIL}return;
+#endif
   gl_FragColor=vec4(calmed(t.rgb*vTint,uCalm*(1.-.40*uEve))*(1.-.62*vDeep*uCalm*(1.-.50*uEve))*(vE*1.12+uSun*s*(clamp(l*.75+.25,0.,1.)*.85+vec3(1.1,1.15,.45)*(1.-.35*uCalm)*(.22+.5*through))),a);${TAIL}
 }`;
 
 export function createStreet({THREE,loader,renderer,scene,camera,state=null,outside=()=>null,casters=()=>[],people=()=>[],notify=()=>{},play=()=>{},free=()=>true,base="./assets/street/",leaves="./assets/outside/",version=""}){
   const group=new THREE.Group();group.name="street front";group.visible=false;
   const gate=createGate({say:notify,play,free}),v=version?`?v=${version}`:"",nodes=new Map(),trash=[],keep=o=>(trash.push(o),o),at=(x,y,z)=>new THREE.Vector3(x,z,-y);
-  let ready=false,loading=null,info=null,shared=null,solid,facing,clear,green,glow=null,lift=0,dirty=true,stale=2,other=false,drawn={},time=null,clock=0,pivots=null;
+  let ready=false,loading=null,info=null,shared=null,solid,facing,clear,green,crown,twigs,glow=null,lift=0,dirty=true,stale=2,other=false,drawn={},time=null,clock=0,pivots=null;
   const L=Math.PI/180,flat=Math.cos(SUN.elevation*L),sunDir=at(Math.sin(SUN.azimuth*L)*flat,Math.cos(SUN.azimuth*L)*flat,Math.sin(SUN.elevation*L));
 
   // ---- Shadows of the sun: two still pictures from the sun (near the walk, and the whole street) and a small one of the person --------
@@ -146,19 +188,47 @@ export function createStreet({THREE,loader,renderer,scene,camera,state=null,outs
 
   // ---- Loading --------------------------------------------------------------------------------------------------------------------------
   async function bitmap(url,flip=false){const r=await fetch(url);if(!r.ok)throw Error(`street: ${url} HTTP ${r.status}`);return createImageBitmap(await r.blob(),{imageOrientation:flip?"flipY":"none",premultiplyAlpha:"none",colorSpaceConversion:"none"});}
-  function pixels(i,size){const c=document.createElement("canvas");c.width=c.height=size;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(i,0,0,size,size);i.close?.();return x.getImageData(0,0,size,size).data;}
+  function pixels(i,size,high=size){const c=document.createElement("canvas");c.width=size;c.height=high;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(i,0,0,size,high);i.close?.();return x.getImageData(0,0,size,high).data;}
   async function surfaces(names){
     const s=1024,n=names.length,colour=new Uint8Array(s*s*4*n),bump=new Uint8Array(s*s*2*n);
     for(let k=0;k<n;k++){const [a,b]=await Promise.all([bitmap(base+names[k]+"_c.jpg"+v,true),bitmap(base+names[k]+"_n.jpg"+v,true)]),c=pixels(a,s),d=pixels(b,s);for(let i=0,j=k*s*s;i<s*s;i++,j++){colour[j*4]=c[i*4];colour[j*4+1]=c[i*4+1];colour[j*4+2]=c[i*4+2];colour[j*4+3]=d[i*4+2];bump[j*2]=d[i*4];bump[j*2+1]=d[i*4+1];}await new Promise(r=>setTimeout(r));}
     const make=(data,format,space)=>{const t=keep(new THREE.DataArrayTexture(data,s,s,n));t.format=format;t.type=THREE.UnsignedByteType;t.colorSpace=space;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());t.needsUpdate=true;return t;};
     return [make(colour,THREE.RGBAFormat,THREE.SRGBColorSpace),make(bump,THREE.RGFormat,THREE.NoColorSpace)];
   }
-  async function leafPicture(){const [a,b]=await Promise.all([bitmap(leaves+"outside-leaves.jpg"),bitmap(leaves+"outside-leaves-shape.jpg")]),s=a.width,c=pixels(a,s),d=pixels(b,s),o=new Uint8Array(s*s*4),row=s*4;for(let y=0;y<s;y++){const f=(s-1-y)*row,t=y*row;o.set(c.subarray(f,f+row),t);for(let x=3;x<row;x+=4)o[t+x]=d[f+x-3];}
-    const t=keep(new THREE.DataTexture(o,s,s,THREE.RGBAFormat,THREE.UnsignedByteType));Object.assign(t,{colorSpace:THREE.SRGBColorSpace,magFilter:THREE.LinearFilter,minFilter:THREE.LinearMipmapLinearFilter,generateMipmaps:true,anisotropy:4,needsUpdate:true});return t;}
+  async function leafPicture(colour,shape){const [a,b]=await Promise.all([bitmap(colour),bitmap(shape)]),s=a.width,h=a.height,c=pixels(a,s,h),d=pixels(b,s,h),o=new Uint8Array(s*h*4),row=s*4;for(let y=0;y<h;y++){const f=(h-1-y)*row,t=y*row;o.set(c.subarray(f,f+row),t);for(let x=3;x<row;x+=4)o[t+x]=d[f+x-3];}
+    const t=keep(new THREE.DataTexture(o,s,h,THREE.RGBAFormat,THREE.UnsignedByteType));Object.assign(t,{colorSpace:THREE.SRGBColorSpace,magFilter:THREE.LinearFilter,minFilter:THREE.LinearMipmapLinearFilter,generateMipmaps:true,anisotropy:4,needsUpdate:true});return t;}
+  async function unpacked(url){const r=await fetch(url);if(!r.ok)throw Error(`street: ${url} HTTP ${r.status}`);const b=new Uint8Array(await r.arrayBuffer());return b[0]===31&&b[1]===139?new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer():b.buffer;}
+  // The street trees: crowns.bin holds one record for each leaf piece (foot, direction, turn, size, picture, tint, light), each thin stick and each strip of a palm leaf.
+  // Every tree becomes one mesh; the faces are the same ones crowns.py gave to the bake.
+  async function crowns(data){
+    const I=info.crowns,n=I.trees.reduce((a,b)=>a+b),m=I.sticks.reduce((a,b)=>a+b),k=I.quads.reduce((a,b)=>a+b);let o=0;if(data.byteLength!==I.bytes)throw Error("street: crowns.bin does not belong to street.json");
+    const u8=c=>{const a=new Uint8Array(data,o,c);o+=c;return a;},u16=c=>{const a=new Uint16Array(data.slice(o,o+c*2));o+=c*2;return a;},P={F:u16(n*3),V:u8(n*2),A:u8(n),Z:u8(n),C:u8(n),T:u8(n*2),S:u8(n),D:u8(n),L:u8(n*7)},K={A:u16(m*3),B:u16(m*3),R:u8(m*2),S:u8(m*2),K:u8(m),L:u8(m*7)},Q={P:u16(k*12),U:u16(k*8),N:u8(k*3),S:u8(k*4),L:u8(k*7)};
+    const [b0,b1]=I.box,at=(a,i,j)=>b0[j]+a[i*3+j]/65535*(b1[j]-b0[j]),root=v=>Math.round(Math.sqrt(Math.min(1,Math.max(0,v/1.6)))*255),foot=I.foot,cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>{const l=Math.hypot(...a)||1;return [a[0]/l,a[1]/l,a[2]/l];};
+    const frame=v=>{const a=unit(Math.abs(v[2])<.9?cross(v,[0,0,1]):cross(v,[1,0,0]));return [a,cross(v,a)];};let p0=0,k0=0,q0=0;
+    for(let t=0;t<I.trees.length;t++){
+      const np=I.trees[t],nk=I.sticks[t],nq=I.quads[t],nv=np*4+nk*6+nq*4,mid=I.mids[t],X=new Float32Array(nv*3),U=new Uint16Array(nv*2),N=new Int8Array(nv*4),T=new Uint8Array(nv*4),A=new Uint8Array(nv*4),B=new Uint8Array(nv*4),E=new Uint32Array(np*6+nk*18+nq*6);let c=0,e=0;
+      const put=(x,y,z,u,w,d,tr,tg,tb,mark,L,i,s)=>{X[c*3]=x;X[c*3+1]=z;X[c*3+2]=-y;U[c*2]=u;U[c*2+1]=w;N[c*4]=d[0]*127;N[c*4+1]=d[2]*127;N[c*4+2]=-d[1]*127;T[c*4]=tr;T[c*4+1]=tg;T[c*4+2]=tb;T[c*4+3]=mark;for(let j=0;j<4;j++)A[c*4+j]=L[i*7+j];for(let j=0;j<3;j++)B[c*4+j]=L[i*7+4+j];B[c*4+3]=s;c++;};
+      for(let i=p0;i<p0+np;i++){
+        const ex=P.V[i*2]/127.5-1,ey=P.V[i*2+1]/127.5-1,ez=1-Math.abs(ex)-Math.abs(ey),f=Math.max(-ez,0),V=unit([ex-(ex<0?-f:f),ey-(ey<0?-f:f),ez]),[a,b]=frame(V),an=P.A[i]/128*Math.PI,cs=Math.cos(an),sn=Math.sin(an),R=[a[0]*cs+b[0]*sn,a[1]*cs+b[1]*sn,a[2]*cs+b[2]*sn],z=P.Z[i]/255*I.size,x=at(P.F,i,0),y=at(P.F,i,1),h=at(P.F,i,2),out=unit([x-mid[0],y-mid[1],h-mid[2]]),n0=cross(R,V),d=unit([.55*out[0]+.35*n0[0],.55*out[1]+.35*n0[1],.55*out[2]+.35*n0[2]+.25]);
+        const cell=I.cells[P.C[i]&127],turn=P.C[i]>127,u0=(cell[0]+cell[2])/I.width*65535,u1=(cell[0]+cell[4])/I.width*65535,w0=(1-(cell[1]+cell[5])/I.height)*65535,w1=(1-(cell[1]+cell[3])/I.height)*65535,left=(turn?.5-cell[4]/256:cell[2]/256-.5)*z,right=(turn?.5-cell[2]/256:cell[4]/256-.5)*z,tone=P.T[i*2]/127.5,warm=P.T[i*2+1]/255-.5,r=root(tone*(1+warm)),g=root(tone),l=root(tone*(1-warm)),mark=128+Math.round(P.D[i]/255*127),lo=(1-cell[5]/256-foot)*z,hi=(1-cell[3]/256-foot)*z,s=P.S[i];
+        E.set([c,c+1,c+2,c,c+2,c+3],e);e+=6;for(const [q,j] of [[left,lo],[right,lo],[right,hi],[left,hi]])put(x+V[0]*j+R[0]*q,y+V[1]*j+R[1]*q,h+V[2]*j+R[2]*q,(q===left)!==turn?u0:u1,j===lo?w0:w1,d,r,g,l,mark,P.L,i,s);
+      }
+      const spot=[30/I.width*65535,(1-1152/I.height)*65535];
+      for(let i=k0;i<k0+nk;i++){
+        const a0=[0,1,2].map(j=>at(K.A,i,j)),b2=[0,1,2].map(j=>at(K.B,i,j)),[a,b]=frame(unit([b2[0]-a0[0],b2[1]-a0[1],b2[2]-a0[2]])),bark=I.bark[K.K[i]].map(root);
+        for(let j=0;j<3;j++)E.set([c+j,c+(j+1)%3,c+3+(j+1)%3,c+j,c+3+(j+1)%3,c+3+j],e+j*6);e+=18;
+        for(let end=0;end<2;end++){const o=end?b2:a0,r=K.R[i*2+end]/255*I.radius;for(let j=0;j<3;j++){const cs=Math.cos(j*2.0943951),sn=Math.sin(j*2.0943951),d=[a[0]*cs+b[0]*sn,a[1]*cs+b[1]*sn,a[2]*cs+b[2]*sn];put(o[0]+d[0]*r,o[1]+d[1]*r,o[2]+d[2]*r,...spot,d,...bark,40,K.L,i,K.S[i*2+end]);}}
+      }
+      const sign=v=>(v>127?v-256:v)/127;
+      for(let i=q0;i<q0+nq;i++){const d=[0,1,2].map(j=>sign(Q.N[i*3+j]));E.set([c,c+1,c+2,c,c+2,c+3],e);e+=6;for(let j=0;j<4;j++)put(at(Q.P,i*4+j,0),at(Q.P,i*4+j,1),at(Q.P,i*4+j,2),Q.U[(i*4+j)*2],Q.U[(i*4+j)*2+1],d,176,180,168,128,Q.L,i,Q.S[i*4+j]);}
+      p0+=np;k0+=nk;q0+=nq;const g=keep(new THREE.BufferGeometry()),set=(name,a,s,norm)=>g.setAttribute(name,new THREE.BufferAttribute(a,s,norm));set("position",X,3,false);set("uv",U,2,true);set("normal",N,4,true);set("_tint",T,4,true);set("_l0",A,4,true);set("_l1",B,4,true);g.setIndex(new THREE.BufferAttribute(E,1));g.computeBoundingSphere();g.boundingSphere.radius+=.05;
+      const mesh=new THREE.Mesh(g,crown);mesh.name="crown "+t;mesh.renderOrder=1;mesh.raycast=()=>{};group.add(mesh);nodes.set(mesh.name,mesh);caster(mesh,twigs);await new Promise(r=>setTimeout(r));
+    }
+  }
   const cube=()=>keep(new THREE.WebGLCubeRenderTarget(256,{type:THREE.HalfFloatType,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter}));
   function take(file){
     for(const o of [...file.scene.children]){
-      const name=o.name.replaceAll("_"," ");o.material?.dispose?.();o.material=name==="leaves"?green:name.endsWith("clear")?clear:name==="vehicles"?facing:solid;keep(o.geometry);nodes.set(name,o);o.renderOrder=/shade/.test(name)?2:name.endsWith("clear")?3:name==="leaves"?1:0;o.raycast=()=>{};
+      const name=o.name.replaceAll("_"," ");o.material?.dispose?.();o.material=name==="leaves"?green:name.endsWith("clear")?clear:name==="vehicles"||name==="scooter"?facing:solid;keep(o.geometry);nodes.set(name,o);o.renderOrder=/shade/.test(name)?2:name.endsWith("clear")?3:name==="leaves"?1:0;o.raycast=()=>{};
       if(name==="gate small"){o.position.copy(pivots.small.position).negate();pivots.small.add(o);}else (name==="gate south"?pivots.south:name==="gate north"?pivots.north:group).add(o);
       if(name==="leaves")caster(o,cut);else if(!name.endsWith("clear"))caster(o);
     }
@@ -166,7 +236,7 @@ export function createStreet({THREE,loader,renderer,scene,camera,state=null,outs
   async function load(){return loading??=build().catch(e=>{loading=null;throw e;});}
   async function build(){
     const r=await fetch(base+"street.json"+v);if(!r.ok)throw Error("street: manifest HTTP "+r.status);info=await r.json();
-    const [file,[surf,bump],leaf]=await Promise.all([loader.loadAsync(base+"street.glb"+v),surfaces(info.layers),leafPicture()]),n=info.materials.length,K={solid:0,glow:1,leaf:2,paint:3,glass:4,sheer:5,carglass:6,lamp:7,shade:8};
+    const [file,[surf,bump],leaf,twig,grown,near_]=await Promise.all([loader.loadAsync(base+"street.glb"+v),surfaces(info.layers),leafPicture(leaves+"outside-leaves.jpg",leaves+"outside-leaves-shape.jpg"),leafPicture(base+"crowns_c.jpg"+v,base+"crowns_a.jpg"+v),unpacked(base+"crowns.bin"+v),loader.loadAsync(base+"scooter.glb"+v).catch(e=>{console.error("The parked scooter could not load.",e);return null;})]),n=info.materials.length,K={solid:0,glow:1,leaf:2,paint:3,glass:4,sheer:5,carglass:6,lamp:7,shade:8};
     near.target=depth(near.size);far.target=depth(far.size);body.target=depth(body.size);aim(near,30);aim(far,85);aim(body,4);const nothing=new THREE.Scene();for(const q of [near,far,body])drawDepth(q,nothing,q.camera);
     const high=cube(),low=cube(),R=info.light,vec=a=>new THREE.Vector3(...a);
     shared={uNear:{value:near.target.depthTexture},uFar:{value:far.target.depthTexture},uBody:{value:body.target.depthTexture},uNearM:{value:near.matrix},uFarM:{value:far.matrix},uBodyM:{value:body.matrix},uBodyOn:{value:0},uSunDir:{value:sunDir},uSun:{value:vec([0,0,0])},uDay:{value:0},uDusk:{value:0},uLamp:{value:0},uDuskCol:{value:vec(R.duskcol)},uEnvHigh:{value:high.texture},uEnvLow:{value:low.texture},uLowAt:{value:at(-2.3,4.6,-10.75)},uRange:{value:new THREE.Vector4(R.day,R.dusk,R.lamp,0)},uTop:{value:R.top},uTime:{value:0},uGlow:{value:0},uShade:{value:0},uCalm:{value:1},uEve:{value:0},
@@ -178,9 +248,11 @@ export function createStreet({THREE,loader,renderer,scene,camera,state=null,outs
     green=keep(new THREE.ShaderMaterial({name:"street leaves",vertexShader:LEAF_V,fragmentShader:OWN+LEAFY+LEAF_F,uniforms:{...u,uLeaves:{value:leaf}},side:THREE.DoubleSide,alphaToCoverage:true}));
     cut=keep(new THREE.MeshBasicMaterial({map:leaf,alphaTest:.45,side:THREE.DoubleSide,colorWrite:false}));
     pivots={south:new THREE.Group(),north:new THREE.Group(),small:new THREE.Group()};pivots.small.position.copy(at(HINGE[0],HINGE[1],0));pivots.south.add(pivots.small);group.add(pivots.south,pivots.north);
-    take(file);
+    crown=keep(new THREE.ShaderMaterial({name:"street crowns",vertexShader:LEAF_V,fragmentShader:OWN+LEAFY+LEAF_F,uniforms:{...u,uLeaves:{value:twig},uTop:{value:1}},defines:{CROWN:1},side:THREE.DoubleSide,alphaToCoverage:true}));
+    twigs=keep(new THREE.MeshBasicMaterial({map:twig,alphaTest:.45,side:THREE.DoubleSide,colorWrite:false}));
+    take(file);if(near_)take(near_);await crowns(grown);     // the scooter stands beside the start, so it is there from the first picture
     halos();scene.add(group);ready=true;lights();
-    // Car and scooter come by themselves, behind the visitor's back; the street works without them.
+    // Cars and motorcycle come by themselves after the start; the street works without them.
     api.extras=loader.loadAsync(base+"vehicles.glb"+v).then(f=>{take(f);dirty=true;stale=2;return true;}).catch(e=>{console.error("The parked vehicles could not load.",e);return false;});
     return api;
   }
@@ -199,6 +271,12 @@ export function createStreet({THREE,loader,renderer,scene,camera,state=null,outs
     for(const o of root.children){const m=o.material;if(!/^outside (far|sky)$/.test(o.name)||!m?.isShaderMaterial||m.uniforms.uVeil)continue;
       const tail="#include <tonemapping_fragment>",head="void main() {";if(!m.fragmentShader.includes(tail)||!m.vertexShader.includes(head)){m.uniforms.uVeil=veil;console.warn("street: the sky has changed, no haze over it");continue;}
       m.uniforms.uVeil=veil;m.fragmentShader=HAZE+m.fragmentShader.replace(tail,"gl_FragColor.rgb=hazy(gl_FragColor.rgb);\n"+tail);m.vertexShader="varying vec3 vWay;"+m.vertexShader.replace(head,head+"vWay=(modelMatrix*vec4(position,1.)).xyz-cameraPosition;");m.needsUpdate=true;stale=2;}
+  }
+  // Three houses opposite are ours while the street is shown; the ones of outside.mjs come back when it is not. An outside.glb without these separate nodes keeps its own houses.
+  const THEIRS=["front A","front B","front C","house A","house C","leaves front C"].map(n=>"outside_"+n.replaceAll(" ","_"));let theirs=null,swapped=false;
+  function houses(){
+    const root=outside()?.group,mine=["fronts","fronts clear"].map(n=>nodes.get(n)).filter(Boolean);if(!theirs?.length&&root){const all=new Map();root.traverse(o=>all.set(o.name.replaceAll(" ","_"),o));theirs=THEIRS.map(n=>all.get(n)).filter(Boolean);if(theirs.length&&theirs.length!==THEIRS.length)theirs=[];if(theirs.length)dirty=true,stale=2;}
+    const on=group.visible&&!!theirs?.length;for(const o of mine)o.visible=on||!root;if(on!==swapped){for(const o of theirs)o.visible=!on;swapped=on;dirty=true;stale=2;}
   }
   // The houses and trees of outside.mjs get the same calm leaves and the same lighter shade.
   function groomOn(){
@@ -225,7 +303,7 @@ export function createStreet({THREE,loader,renderer,scene,camera,state=null,outs
     try{c.update(renderer,scene);}finally{if(lift){daylight(lift);outside()?.setDayLift?.(lift);}shared[slot].value=old;for(const o of hide)o.visible=!drawn[o.name];for(const o of others)o.visible=true;group.visible=shown;}
   }
   function update(dt){
-    if(!ready)return;hazeOn();groomOn();clock+=dt;shared.uTime.value=clock;const p=state?.position,was=gate.moving()||gate.small.want!==gate.small.at;
+    if(!ready)return;hazeOn();groomOn();houses();clock+=dt;shared.uTime.value=clock;const p=state?.position,was=gate.moving()||gate.small.want!==gate.small.at;
     gate.update(dt,p,p?t=>{const q=[p[0]+.9*t,p[1],p[2]];if(gate.stands(q)){p[0]=q[0];}}:null);
     const g=gate.pose();pivots.south.position.z=-g.south;pivots.north.position.z=-g.north;pivots.small.rotation.y=g.small;
     if(!group.visible){if(was||gate.moving())dirty=true;return;}      // a gate that moved unseen gets its shadow when the street is shown again
@@ -262,6 +340,6 @@ export function createStreet({THREE,loader,renderer,scene,camera,state=null,outs
     // for others who want the same sun: depth pictures, matrices, direction and strength
     get sun(){return ready?{near:near.target.depthTexture,nearMatrix:near.matrix,far:far.target.depthTexture,farMatrix:far.matrix,body:shared.uBody.value,bodyMatrix:body.matrix,bodyOn:shared.uBodyOn,direction:sunDir,colour:shared.uSun.value,glsl:COMMON}:null;},
     get status(){return {ready,time,visible:group.visible,...gate.status};},
-    dispose(){veil.value=0;group.removeFromParent();for(const o of trash)o.dispose?.();trash.length=0;}};
+    dispose(){veil.value=0;for(const o of theirs||[])o.visible=true;group.removeFromParent();for(const o of trash)o.dispose?.();trash.length=0;}};
   return api;
 }

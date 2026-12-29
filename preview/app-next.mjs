@@ -100,22 +100,22 @@ const RELEASE_ASSET_HASHES=Object.freeze({
   "assets/family/son.glb": "3984ae36c26f854d5ae6a411fb401aa700e34549a8fe45c347bae71676306d02",
   "assets/indian-parts.json": "11fbe6d1019c12e95f63f4641875ad8b72a53890fb43b1fb3ab76ed6b0ebf54e",
   "assets/metadata.json": "ad2147646bfea23eb045b774157003bec75b222b707d966776205d91222815ae",
-  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-day-band.jpg": "afcb7392dcd724c0872a8b0e9983a505eaf9e0d3c4109452b1ae81c70c56310d",
-  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-day-top.jpg": "d99d4b65b3382203106d6f4fef17949245bd167e6cdaf26b721757016d365594",
-  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-evening-band.jpg": "30f92070783b85f9f3da3adc418f13a2f9c3c454df7989580aff1ad9d9bb2998",
-  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-evening-top.jpg": "ada3106fe0f30216460a4c9948f7b9e03cde17b446c96692b1c60318140b75c2",
-  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-leaves-shape.jpg": "4010b809bce1bc93f07535c701be9a65f899d16ae0c8a58531f298332db836c1",
-  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-leaves.jpg": "cdda37b2db9e6cf93a0201aaf8d34ebe4408266c8183241a40083b10a3a80863",
-  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-light-day.jpg": "294754c5a6862ee640e0ab692da4f7870d2a4ad22cf725e1284f8e939842c28f",
-  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-light-night.jpg": "c92d0791a0498731c40dc8a72afd95447fd45b416ac3c9a913698c4001405092",
-  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-night-band.jpg": "8ec79a699ff1ba8c40e1f2c6439e7a1e74dd9bec2cfa590b7656824309f41854",
-  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-night-top.jpg": "f338e5a2c82957aeee1e45494dce09a036cd159f224e590aeb619aeb9f1efa92",
-  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-surfaces.jpg": "cf1a3755541f1330d4bc99ccbca39ec73866b6f0157211a46bdcea3bdd676faf",
-  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-windows-glass.jpg": "9fbf77b77258de9839fb4dd4f80abbdbf46c143223e88d31ff67375fd8adc112",
-  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-windows-lit.jpg": "18942485bcfba3bbf798f753f05cf6b02017c670ab88da7641e2fe722e684966",
-  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside-windows.jpg": "dc96b9446a091cff55f0f44e97d7466e070f681c0ddb574d2fa3e4f03088b55b",
-  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside.glb": "eb14b55aa5f2bbe289efeb140121136e1849e3e670f5b6693441ca86d088e140",
-  "assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/outside.json": "a5559649a587af5269520c53b1ebd93f3a980f440f2dc2a106d53a9818c8024c",
+  "assets/outside/adbd67e61f4c57f1ab0acfa783e4d79b775864dabb9d41e7c130fe4356aca373/outside-day-band.jpg": "afcb7392dcd724c0872a8b0e9983a505eaf9e0d3c4109452b1ae81c70c56310d",
+  "assets/outside/adbd67e61f4c57f1ab0acfa783e4d79b775864dabb9d41e7c130fe4356aca373/outside-day-top.jpg": "d99d4b65b3382203106d6f4fef17949245bd167e6cdaf26b721757016d365594",
+  "assets/outside/adbd67e61f4c57f1ab0acfa783e4d79b775864dabb9d41e7c130fe4356aca373/outside-evening-band.jpg": "30f92070783b85f9f3da3adc418f13a2f9c3c454df7989580aff1ad9d9bb2998",
+  "assets/outside/adbd67e61f4c57f1ab0acfa783e4d79b775864dabb9d41e7c130fe4356aca373/outside-evening-top.jpg": "ada3106fe0f30216460a4c9948f7b9e03cde17b446c96692b1c60318140b75c2",
+  "assets/outside/adbd67e61f4c57f1ab0acfa783e4d79b775864dabb9d41e7c130fe4356aca373/outside-leaves-shape.jpg": "4010b809bce1bc93f07535c701be9a65f899d16ae0c8a58531f298332db836c1",
+  "assets/outside/adbd67e61f4c57f1ab0acfa783e4d79b775864dabb9d41e7c130fe4356aca373/outside-leaves.jpg": "cdda37b2db9e6cf93a0201aaf8d34ebe4408266c8183241a40083b10a3a80863",
+  "assets/outside/adbd67e61f4c57f1ab0acfa783e4d79b775864dabb9d41e7c130fe4356aca373/outside-light-day.jpg": "294754c5a6862ee640e0ab692da4f7870d2a4ad22cf725e1284f8e939842c28f",
+  "assets/outside/adbd67e61f4c57f1ab0acfa783e4d79b775864dabb9d41e7c130fe4356aca373/outside-light-night.jpg": "c92d0791a0498731c40dc8a72afd95447fd45b416ac3c9a913698c4001405092",
+  "assets/outside/adbd67e61f4c57f1ab0acfa783e4d79b775864dabb9d41e7c130fe4356aca373/outside-night-band.jpg": "8ec79a699ff1ba8c40e1f2c6439e7a1e74dd9bec2cfa590b7656824309f41854",
+  "assets/outside/adbd67e61f4c57f1ab0acfa783e4d79b775864dabb9d41e7c130fe4356aca373/outside-night-top.jpg": "f338e5a2c82957aeee1e45494dce09a036cd159f224e590aeb619aeb9f1efa92",
+  "assets/outside/adbd67e61f4c57f1ab0acfa783e4d79b775864dabb9d41e7c130fe4356aca373/outside-surfaces.jpg": "cf1a3755541f1330d4bc99ccbca39ec73866b6f0157211a46bdcea3bdd676faf",
+  "assets/outside/adbd67e61f4c57f1ab0acfa783e4d79b775864dabb9d41e7c130fe4356aca373/outside-windows-glass.jpg": "9fbf77b77258de9839fb4dd4f80abbdbf46c143223e88d31ff67375fd8adc112",
+  "assets/outside/adbd67e61f4c57f1ab0acfa783e4d79b775864dabb9d41e7c130fe4356aca373/outside-windows-lit.jpg": "18942485bcfba3bbf798f753f05cf6b02017c670ab88da7641e2fe722e684966",
+  "assets/outside/adbd67e61f4c57f1ab0acfa783e4d79b775864dabb9d41e7c130fe4356aca373/outside-windows.jpg": "dc96b9446a091cff55f0f44e97d7466e070f681c0ddb574d2fa3e4f03088b55b",
+  "assets/outside/adbd67e61f4c57f1ab0acfa783e4d79b775864dabb9d41e7c130fe4356aca373/outside.glb": "0ca435b7b584614e14f38f46945cd2a4089833908796a9aa9d674eb248ab8965",
+  "assets/outside/adbd67e61f4c57f1ab0acfa783e4d79b775864dabb9d41e7c130fe4356aca373/outside.json": "a5559649a587af5269520c53b1ebd93f3a980f440f2dc2a106d53a9818c8024c",
   "assets/people-probes.json": "440a6989aa6933cd217f16d19e24226ff42120d889d69aa174d18747f976f808",
   "assets/previews/F4-Bath-2-day.png": "ae443daf37c07137969389bf308539d2a9996e403e547853f51134eb64414854",
   "assets/previews/F4-Bed-2-day.png": "0662f25eeb476e4db1458e8fad81f5461704f474af83314d9549b249d6cdefd9",
@@ -1230,7 +1230,7 @@ function sceneLightCount(){
 }
 async function backdrop(){
   await backgroundLoadBudget();
-  const prepared=await createOutside({THREE,loader,renderer,base:"./assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/",time:state.preset});
+  const prepared=await createOutside({THREE,loader,renderer,base:"./assets/outside/adbd67e61f4c57f1ab0acfa783e4d79b775864dabb9d41e7c130fe4356aca373/",time:state.preset});
   const maps=new Set();
   prepared.group.traverse(object=>{
     if(!object.isMesh)return;
@@ -1258,7 +1258,7 @@ function fadeOutside(to,duration){
 function tickOutside(now){
   outside?.tick(now*.001);
   if(!outsideFade)return;
-  const fade=outsideFade,t=Math.min(1,(now-fade.start)/fade.duration);
+  const fade=outsideFade,t=THREE.MathUtils.clamp((now-fade.start)/fade.duration,0,1);
   outsideReveal=THREE.MathUtils.lerp(fade.from,fade.to,t*t*(3-2*t));
   outside.reveal(outsideReveal);
   if(t===1){outsideFade=null;fade.resolve();}
@@ -1276,7 +1276,7 @@ async function updateOutside(){
       await outside.set(time);
       if(request!==outsideRequest)return;
     }
-    await fadeOutside(1,650);
+    await fadeOutside(1,state.entered?650:1);
     if(request===outsideRequest)environmentRevision++;
   }catch(error){
     if(request===outsideRequest){
@@ -1394,24 +1394,101 @@ function createBuilding(){
     version:"059f11408ecbe657",liftWaits:arriving?"G":"4",homeReady:()=>state.homeOpen,gateSolids:streetSolids,
     sun:()=>street?.status.visible?street.sun:null,casters:list=>street?.addCasters(list),
     audio(){ensureAudio();return audio;},culling:()=>roomCulling,solidDistance(from,direction,far){cast.set(from,direction);return solidDistance(.025,far);}});
-  street=createStreet({THREE,loader,renderer,scene,camera,state,notify,play:streetSound,version:"307ad2fcbd61634d",leaves:"./assets/outside/1e3758adf418c2a2d757944303996989aee1266b5ae7a807f8a8045061a4753f/",
-    free:p=>core.ready&&!blocked(p,metadata.colliders,WALK_RADIUS)&&!core.blocks(p),people:()=>state.avatar?[state.avatar]:[],outside:()=>outside});
+  street=createStreet({THREE,loader:streetLoader,renderer,scene,camera,state,notify,play:streetSound,version:"0040b565d0a446ee",leaves:"./assets/outside/adbd67e61f4c57f1ab0acfa783e4d79b775864dabb9d41e7c130fe4356aca373/",
+    free:p=>core.ready&&!blocked(p,metadata.colliders,WALK_RADIUS)&&!core.blocks(p),people:()=>state.avatar?[state.avatar]:[],outside:()=>outsideTwin||outside});
   addFloors((x,y,z)=>core.height(x,y,z)??street.height(x,y,z),{bounds:(p,r)=>p[2]<-10.5?true:homes?.bounds(p,r),floorAt:p=>homes?.floorAt(p)??null});
   return typicalHomes;
 }
-let sliding=null,streetSeen=null,streetBoxes={frame:-1,list:[]},streetLoading=null;
+let outsideTwin=null,sliding=null,streetSeen=null,streetBoxes={frame:-1,list:[]},streetLoading=null;
 function streetSound(name,options={}){
   if(name==="gate-start"){sliding??=core.sounds.loop("gate",{at:options.at});sliding.level(.8);return;}
   if(name==="gate-open"||name==="gate-shut"){sliding?.stop();sliding=null;core.sounds.play("gate stop",options);return;}
   core.sounds.play(name==="bell"?"doorbell":name,options);
 }
+// The four parked vehicles further away are the heaviest thing that is not in the first picture (the scooter beside him comes with the street). They are fetched right after the start and appear only
+// when they are complete and the graphics card is ready: at once while he looks elsewhere, otherwise they fade in.
+let fetchVehicles,vehiclesHere,vehiclesLook=null,vehiclesFade=null;
+const vehiclesWanted=new Promise(resolve=>{fetchVehicles=resolve;}),vehiclesFetched=new Promise(resolve=>{vehiclesHere=resolve;});
+const streetLoader={async loadAsync(url){
+  if(!arriving||!url.includes("/vehicles.glb"))return loader.loadAsync(url);
+  await vehiclesWanted;
+  try{
+    const file=await retryRoomAsset(()=>loader.loadAsync(url),url);vehiclesHere();
+    await readyVehicles(file);return file;
+  }finally{vehiclesHere();}
+}};
+// Their shaders are compiled behind the cover: afterwards that would hold up the picture. Stand-ins with the same shaders as the street
+// gives them, and one of each that can fade.
+async function warmVehicles(){
+  const known={};street.group.traverse(({material})=>{if(material?.isShaderMaterial)known[material.name]=material;});
+  const shown={value:0},copy=({name,vertexShader,fragmentShader,uniforms,defines,side,transparent,depthWrite,blending,blendSrc,blendDst},more={})=>{
+    return new THREE.ShaderMaterial({name,vertexShader,fragmentShader,uniforms,defines:{...defines},side,transparent,depthWrite,blending,blendSrc,blendDst,...more});};
+  const fading=(material,main)=>copy(material,{uniforms:{...material.uniforms,uShown:shown},fragmentShader:"uniform float uShown;"+material.fragmentShader.replace("void main(){","void whole(){")+"\nvoid main(){"+main+"}"});
+  const paint=known["street vehicles"]||copy(known["street solid"],{name:"street vehicles",defines:{DUSTY:1},side:THREE.FrontSide}),glass=known["street clear"];
+  vehiclesLook={shown,keep:paint,paint:fading(paint,"if(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))>=uShown)discard;whole();"),glass:fading(glass,"whole();gl_FragColor*=uShown;")};
+  const stand=new THREE.Group(),shape=new THREE.PlaneGeometry(),small=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType}),waiting=[];
+  for(const material of [paint,vehiclesLook.paint,vehiclesLook.glass])stand.add(new THREE.Mesh(shape,material));
+  for(const target of [null,small]){
+    const before=renderer.getRenderTarget();renderer.setRenderTarget(target);
+    try{waiting.push(renderer.compileAsync(stand,camera,scene));}finally{renderer.setRenderTarget(before);}
+  }
+  try{await Promise.all(waiting);}finally{small.dispose();}
+}
+async function readyVehicles(file){
+  const points=[],spot=new THREE.Vector3(),fade=vehiclesLook;
+  file.scene.updateMatrixWorld(true);
+  file.scene.traverse(({isMesh,geometry,matrixWorld})=>{
+    if(!isMesh)return;
+    const {position}=geometry.attributes,step=Math.max(1,Math.floor(position.count/500));
+    for(let i=0;i<position.count;i+=step)points.push(new THREE.Vector3().fromBufferAttribute(position,i).applyMatrix4(matrixWorld));
+  });
+  const seen=()=>street.group.visible&&points.some(point=>{spot.copy(point).project(camera);return spot.z<1&&Math.abs(spot.x)<1.04&&Math.abs(spot.y)<1.04;});
+  for(const since=performance.now();seen()&&performance.now()-since<1000;)await nextFrame();
+  fade.on=seen();vehiclesFade=fade;
+}
+// Runs before the first picture with them: "extras" ends right after the street has put them in their places.
+async function showVehicles(there){
+  const fade=vehiclesFade;vehiclesFade=null;if(!there||!fade)return;
+  if(fade.on){
+    const worn=[];street.group.traverse(object=>{if(/^vehicles/.test(object.name)){worn.push([object,object.material]);object.material=object.name.endsWith("clear")?fade.glass:fade.paint;}});
+    for(const since=performance.now();fade.shown.value<1;){await nextFrame();fade.shown.value=Math.min(1,(performance.now()-since)/700);}
+    for(const [object,material] of worn)object.material=material;
+  }
+  fade.paint.dispose();fade.glass.dispose();      // "keep" stays: its shaders are for vehicles he has not seen yet
+}
 function loadStreet(){
-  return streetLoading??=street.load().then(()=>{metadata.colliders=metadata.colliders.concat(street.colliders);showStreet();return street;})
+  return streetLoading??=street.load().then(warmStreet).then(()=>{metadata.colliders=metadata.colliders.concat(street.colliders);showStreet();return street;})
     .catch(error=>{streetLoading=null;throw error;});
 }
-// The street is drawn only from the ground floor. From the home the neighbourhood shows its own street, as before.
+// The street's shaders, for the picture and for reflections, before it is seen. It also gives the neighbourhood new ones, and at home
+// that is in the windows already: a stand-in with the same shaders gets them first, so that the real one finds them finished.
+async function warmStreet(){
+  const roots=[street.group],small=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType}),waiting=[];
+  if(!arriving&&outside){
+    const twin=new THREE.Group(),known=new Set();
+    outside.group.traverse(({isMesh,name,geometry,material:m})=>{
+      if(!isMesh||!m.isShaderMaterial||known.has(m))return;
+      known.add(m);const {vertexShader,fragmentShader,side,transparent,depthWrite,alphaToCoverage}=m;
+      const part=new THREE.Mesh(geometry,new THREE.ShaderMaterial({name:m.name,vertexShader,fragmentShader,uniforms:{...m.uniforms},side,transparent,depthWrite,alphaToCoverage}));
+      part.name=/^outside (far|sky)$/.test(name)?name:"";twin.add(part);      // the street changes these two by name; it must not take a stand-in for one of its houses
+    });
+    outsideTwin={group:twin,setDayLift(){}};street.update(0);roots.push(twin);      // at once: the next picture already asks for them
+    await street.extras;
+    // Its pictures, one at a time: all of them together would come with its first picture.
+    const pictures=new Set();
+    street.group.traverse(({material})=>{for(const {value} of Object.values(material?.uniforms||{}))if(value?.isTexture&&!value.isRenderTargetTexture&&!value.isDepthTexture&&!value.isCubeTexture)pictures.add(value);});
+    for(const picture of pictures)await uploadTexture(picture);
+  }
+  for(const target of [null,small]){
+    const before=renderer.getRenderTarget();renderer.setRenderTarget(target);
+    try{for(const root of roots)waiting.push(renderer.compileAsync(root,camera,scene));}finally{renderer.setRenderTarget(before);}
+  }
+  try{await Promise.all(waiting);}finally{small.dispose();outsideTwin=null;}
+}
+// The street is drawn only from the ground floor, by the same height as in core.mjs (down): above it the home is no longer hidden, and the
+// street's reflections would take in all of it. From the home the neighbourhood shows its own street, as before.
 function showStreet(){
-  const low=Boolean(street?.ready)&&state.position[2]<-8.5,seen=low+"/"+(outside?outside.group.id:"");
+  const low=Boolean(street?.ready)&&state.position[2]<-10.5,seen=low+"/"+(outside?outside.group.id:"");
   if(seen===streetSeen)return;
   streetSeen=seen;street?.shown(low);outside?.setNearStreetVisible?.(!low);outside?.setOwnPlotVisible?.(!low);outside?.setDayLift?.(low?0:1);
   if(low&&outside){const west=[];outside.group.traverse(o=>{if(/^outside west/.test(o.name.replaceAll("_"," "))&&o.visible)west.push(o);});street.addCasters(west);}
@@ -1432,7 +1509,7 @@ function streetSolids(){
 const nextFrame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
 async function warmHome(){
   const parts=scene.children.flatMap(object=>object===street.group||/^(Shared core|outside)/.test(object.name)?[]:object.children.length>1&&!object.isMesh?[...object.children]:[object]);
-  const known=new Set(),small=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType}),reflected=core.room([6.6,4.4,-12])?.environment,stage=new THREE.Scene(),waiting=[],drawing=[];
+  const known=new Set(),small=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType}),reflected=core.room([6.6,4.4,-12])?.environment,stage=new THREE.Scene(),waiting=new Set(),drawing=[];
   for(const part of parts){
     const fresh=new Map(),meshes=[];
     part.traverse(object=>{if(!object.isMesh)return;meshes.push(object);for(const material of materialList(object.material))if(!known.has(material)){known.add(material);fresh.set(material,material.envMap);}});
@@ -1441,14 +1518,16 @@ async function warmHome(){
       const before=renderer.getRenderTarget();
       try{
         for(const material of fresh.keys()){if(environment)material.envMap=environment;material.needsUpdate=true;}
-        renderer.setRenderTarget(target);waiting.push(renderer.compileAsync(part,camera,scene));
+        renderer.setRenderTarget(target);const job=renderer.compileAsync(part,camera,scene).finally(()=>waiting.delete(job));waiting.add(job);
       }finally{for(const [material,own] of fresh){material.envMap=own;material.needsUpdate=true;}renderer.setRenderTarget(before);}
       await nextFrame();
+      // Never a long queue at the graphics card: whatever the picture itself needs would have to wait behind it.
+      while(waiting.size>3)await Promise.race(waiting);
     }
     for(const material of fresh.keys())for(const key of ["map","normalMap","roughnessMap","metalnessMap","aoMap","emissiveMap","alphaMap","bumpMap"])if(material[key])await uploadTexture(material[key]);
     drawing.push([part,meshes]);
   }
-  await Promise.all(waiting);      // the graphics card compiles them side by side
+  await Promise.all(waiting);
   for(const [part,meshes] of drawing){
     // Drawn once, far too small to matter, so that its shapes are on the graphics card.
     const drawn=meshes.filter(object=>!object.isReflector&&!object.isSkinnedMesh),state_=drawn.map(object=>[object,object.frustumCulled,object.visible]),shown=part.visible,before=renderer.getRenderTarget();
@@ -1461,23 +1540,60 @@ async function warmHome(){
   small.dispose();
   for(let left=solidMeshes.length;left>0;left--){if(!solidMeshes.some(({geometry})=>geometry&&!geometry.boundsTree&&(geometry.index??geometry.attributes.position).count>=300))break;indexSolids(1);await nextFrame();}
 }
+// He looks different to the graphics card in the parking (other reflections) and in the lift's mirror: both ready before he gets there.
+async function warmVisitor(){
+  const own=new Map(),small=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType}),waiting=[];
+  state.avatar.traverse(object=>{if(object.isMesh)for(const material of materialList(object.material))own.set(material,material.envMap);});
+  for(const [place,target] of [[STREET_START.position,null],[[6.6,4.4,-12],null],[[13.3,5.9,-12],small]]){
+    const environment=(core.room(place)||street.room(place))?.environment,before=renderer.getRenderTarget();if(!environment)continue;
+    try{for(const material of own.keys()){material.envMap=environment;material.needsUpdate=true;}renderer.setRenderTarget(target);waiting.push(renderer.compileAsync(state.avatar,camera,scene));}
+    finally{for(const [material,environment] of own){material.envMap=environment;material.needsUpdate=true;}renderer.setRenderTarget(before);}
+  }
+  try{await Promise.all(waiting);}finally{small.dispose();}
+}
+// The theater gives his clothes new shaders, for the light of the film. He keeps the old ones until the new ones are compiled.
+const lookOf=({onBeforeCompile,customProgramCacheKey})=>({onBeforeCompile,customProgramCacheKey}),visitorTwins=[];
+function visitorLooks(){
+  const looks=new Map();
+  state.avatar.traverse(object=>{if(object.isMesh)for(const material of materialList(object.material))looks.set(material,lookOf(material));});
+  return looks;
+}
+async function changeLooks(before){
+  const after=new Map([...before.keys()].map(material=>[material,lookOf(material)])),twins=new Map(),worn=[];
+  for(const [material,look] of after)twins.set(material,Object.assign(material.clone(),look));
+  visitorTwins.push(...twins.values());      // kept: they hold the shaders for places he has not been to yet
+  for(const [material,look] of before){Object.assign(material,look);material.needsUpdate=true;}
+  state.avatar.traverse(object=>{if(!object.isMesh)return;worn.push([object,object.material]);object.material=Array.isArray(object.material)?object.material.map(material=>twins.get(material)):twins.get(object.material);});
+  let ready;try{ready=warmVisitor();}finally{for(const [object,material] of worn)object.material=material;}
+  await ready;
+  for(const [material,look] of after){Object.assign(material,look);material.needsUpdate=true;}
+}
 const onStreet=()=>state.position[2]<-10&&state.position[0]<.35&&Boolean(street?.status.visible);
 async function arrive(){
   let done=0;const step=job=>job.then(value=>{progress(20+25*++done,"Opening the street...");return value;});
   progress(12,"Opening the street...");
   setupPlaces();createBuilding();
   Object.assign(state,{position:[...STREET_START.position],yaw:STREET_START.yaw,avatarYaw:STREET_START.yaw,pitch:STREET_START.pitch});
-  await Promise.all([step(core.load()),step(loadStreet().then(()=>street.extras)),step(loadFamily(0,1))]);
+  await Promise.all([step(core.load()),step(loadStreet()),step(loadFamily(0,1))]);
   Object.assign(state,{position:[...STREET_START.position],yaw:STREET_START.yaw,avatarYaw:STREET_START.yaw,pitch:STREET_START.pitch});
   blendLights();showStreet();street.update(0);core.update(0);updateCamera();applyEnvironment();
+  // Sky and neighbours belong to the first picture, and unpacking them would hold it up later. Nobody waits longer than three seconds for them.
+  const around=backdrop().catch(error=>console.error("The outside view could not load; keeping the sky.",error));
+  await Promise.all([renderer.compileAsync(scene,camera),warmVisitor(),warmVehicles()]);
+  await Promise.race([around,new Promise(resolve=>setTimeout(resolve,3000))]);
+  showStreet();
+  // The street fits their shaders to its own light and takes its two reflections again, one each time.
+  for(let turn=0;turn<2;turn++){street.update(0);await nextFrame();}
   await renderer.compileAsync(scene,camera);
   renderer.render(scene,camera);
   const entered=new Promise(resolve=>$("enter").addEventListener("click",resolve,{once:true}));
   state.ready=true;state.loadMs=performance.now()-startedAt;
   state.entryBytes=performance.getEntriesByType("resource").reduce((s,r)=>s+r.encodedBodySize,0);
   progress(100,"The street is ready.");$("enter").disabled=false;
-  backdrop().catch(error=>console.error("The outside view could not load; keeping the sky.",error));
   await entered;
+  // First the vehicles behind him, then the home: on a slow connection they would share it.
+  fetchVehicles();street.extras.then(showVehicles).catch(error=>console.error("The parked vehicles could not appear softly.",error));
+  await Promise.race([vehiclesFetched,new Promise(resolve=>setTimeout(resolve,2500))]);
 }
 async function load(){
   try{
@@ -1597,12 +1713,14 @@ async function load(){
     blendLights();
     if(!arriving){updateCamera();for(const definition of heroes)bakeReflection(definition);}
     applyEnvironment();
+    const looks=arriving?visitorLooks():null;
     theater=createTheater({layout:indian.recliners.status.length?LAYOUTS.recliners:indian.covers("F5")?LAYOUTS.indian:LAYOUTS.enlarged,scene,camera,renderer,state,keys,metadata,packs,roomModels,solidMeshes,bones,
       furnish:indianMaterials.setWeights,doors:doorItems,surfaces:surfaceMaps,notify,audio(){ensureAudio();return audio;},
       clear:(x,y,z)=>!blocked([x,y,z],metadata.colliders,WALK_RADIUS)&&!doorsBlock([x,y,z]),others:()=>family.others()});
     const hand=list=>list.find(b=>b.obj.name.replaceAll("_"," ")==="Bip01 R Finger1").obj.position.length();
     for(const {body} of family.people.slice(1))theater.join(body.state.avatar,body.bones,hand(body.bones)/hand(bones));
     theater.update(0);applyEnvironment();
+    if(looks)await changeLooks(looks);
     if(arriving){
       // He is outside: get everything ready without holding up the picture.
       await warmHome();
