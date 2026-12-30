@@ -8,6 +8,8 @@ parking doorway; walking through the parking is outside this tour.
 Use the menu to change the lighting or visit a room, including Master balcony and
 Utility balcony. The terrace door is identified separately from balcony doors.
 
+Hold Shift or R to run, on the stairs too. In a theater seat R reclines and T folds its tray.
+
 ## Previous versions
 
 - [Previous main-address version](versions/family/)

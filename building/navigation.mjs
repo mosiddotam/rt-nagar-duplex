@@ -2,8 +2,12 @@ import {floorOf} from "./storeys.mjs";
 
 export const LOOK_LIMIT = 77 * Math.PI / 180;
 export const TURN_SPEED = 1.8;
-export const WALK_SPEED = 1.3;
-export const RUN_SPEED = 2.75;
+export const WALK_SPEED = 1.56;
+export const RUN_SPEED = 3.3;
+// Along the floor, on the building's stairs and the duplex's.
+export const STAIR_SPEED = .66;
+export const STAIR_RUN_SPEED = 1.1;
+export const runs = keys => ["ShiftLeft", "ShiftRight", "KeyR"].some(key => keys.has(key));
 
 export function placeName(layout, position) {
   if (!layout) return "Loading";

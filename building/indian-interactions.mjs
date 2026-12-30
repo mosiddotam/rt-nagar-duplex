@@ -54,7 +54,8 @@ export async function loadIndianParts(url,metadata,floors=["F4","F5"]){
 function prepareItem(item,metadata){
   if(item.kind==="door"&&!item.subtype&&!item.label)item.label=doorName(item,metadata);
   // How fast it goes at most, as a share of its whole way per second.
-  item.top=item.subtype==="chair"?.55/Math.hypot(...item.delta):item.kind==="drawer"?2.2:item.kind==="tv"?9:item.kind==="blind"?.31:item.rack?.95:1.7;
+  item.top=item.subtype==="chair"?.9/Math.hypot(...item.delta):item.kind==="drawer"?2.2:item.kind==="tv"?9:item.kind==="blind"?.31:item.rack?.95:1.7;
+  if(item.subtype==="chair")item.rate=Math.max(8,item.rate||0);
   if(item.kind!=="swing")return;
   const [ax,ay]=item.axis,reach=Math.sin(item.angle)*(item.pivot[2]-item.z0),r=item.rect;
   item.sweep=[r[0]-Math.abs(ay)*reach,r[1]-Math.abs(ax)*reach,r[2]+Math.abs(ay)*reach,r[3]+Math.abs(ax)*reach];
@@ -381,9 +382,9 @@ export function createIndianInteractions({parts,scene,state,doorItems,packs,room
   // A chair at a table: he sits down from its side, turns to the table and moves the chair in; and all of it the
   // other way round before he stands up.
   let turn=0,used=null;
-  const feet=new Map(),RING_HEEL=.035;
+  const feet=new Map(),RING_HEEL=.035,TURN=.6;
   const aside=()=>state.sitting?.entry==="side"?state.sitting:null;
-  const sitting=()=>{const m=motion();return m.name==="sit"&&m.elapsed<m.actions.get("sit").getClip().duration;};
+  const sitting=()=>{const m=motion();return m.name==="sit"&&m.through<1;};
   function settle(dt){
     followFilm();
     const rolling=[...blinds.keys()].map(node=>itemOf(node)).map(item=>Math.abs(item.v||0)/item.top*.75);
@@ -399,12 +400,12 @@ export function createIndianInteractions({parts,scene,state,doorItems,packs,room
       used=null;turn=0;feet.clear();return;
     }
     used=itemOf(seat.carrier);seat.home??={position:seat.position,front:seat.front};
-    const {name,elapsed,actions}=motion();
+    const {name,through}=motion();
     if(state.seatStandPending){
       if([...feet.values()].every(foot=>foot.t>=1&&!foot.up))used.target=1;
-      if(used.progress>.995)turn=Math.max(0,turn-dt/.9);
-    }else if(name==="seated"||name==="sit"&&elapsed>.85*actions.get("sit").getClip().duration){
-      turn=Math.min(1,turn+dt/.9);if(turn>.65)used.target=used.seated;
+      if(used.progress>.995)turn=Math.max(0,turn-dt/TURN);
+    }else if(name==="seated"||name==="sit"&&through>.8){
+      turn=Math.min(1,turn+dt/TURN);if(turn>.65)used.target=used.seated;
     }
     const shift=used.progress-1,moved=p=>[p[0]+used.delta[0]*shift,p[1]+used.delta[1]*shift,p[2]];
     seat.position=moved(seat.home.position);seat.front=moved(seat.home.front);state.position=[...seat.position];
@@ -446,12 +447,12 @@ export function createIndianInteractions({parts,scene,state,doorItems,packs,room
     const hip=leg.hip.getWorldPosition(new THREE.Vector3()),way=wrap(seat.yaw-seat.approachYaw)*(state.seatStandPending?-1:1);
     foot.first=((hip.x-state.position[0])*Math.cos(yaw)+(hip.z+state.position[1])*Math.sin(yaw))*way>0;
     if(foot.due&&(!other||other.t>=1)&&(foot.first||!other?.due)){
-      foot.from.copy(foot.at);foot.start=foot.yaw;foot.t=0;foot.time=ring||foot.up?.42:.24;foot.up=ring;
+      foot.from.copy(foot.at);foot.start=foot.yaw;foot.t=0;foot.time=ring||foot.up?.32:.18;foot.up=ring;
     }
     let lift=0;
     if(foot.t<1){
       foot.t=Math.min(1,foot.t+dt/foot.time);const k=smooth(foot.t);
-      foot.at.lerpVectors(foot.from,target,k);foot.yaw=foot.start+wrap(yaw-foot.start)*k;lift=(foot.time>.3?.07:.05)*Math.sin(Math.PI*foot.t);
+      foot.at.lerpVectors(foot.from,target,k);foot.yaw=foot.start+wrap(yaw-foot.start)*k;lift=(foot.time>.2?.07:.05)*Math.sin(Math.PI*foot.t);
     }
     target.copy(foot.at);target.y+=lift;
     return foot.yaw;

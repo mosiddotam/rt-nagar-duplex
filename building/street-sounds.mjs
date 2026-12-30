@@ -14,7 +14,7 @@ const INDOORS={Lift:[0,300],Lobby:[.05,600],Stairs:[.04,500],"Watchman's room":[
 const OUTSIDE=[
   {name:"balcony",rects:[[.06,4.17,3.18,6.6]],from:-9.1,to:.6,loud:(x,z)=>.42-.0178*(z+9),pitch:(x,z)=>8000-250*(z+9),doors:[{at:[1.05,4.07],room:[.2,.2,5,4.17]},{at:[1.05,6.70],room:[.2,6.6,6.2,10.45]}]},
   {name:"utility balcony",rects:[[15.15,.06,16.69,3.43]],from:-9.1,to:.6,loud:()=>.12,pitch:()=>1800,doors:[]},
-  {name:"terrace",rects:[[0,0,10.65,5.95],[0,5.88,7.88,10.65]],from:2.6,to:4.4,loud:x=>.28-.010*x,pitch:()=>5000,doors:[{at:[8.78,6.01],room:[7.88,5.95,12.6,10.45]}]}];
+  {name:"terrace",rects:[[0,0,10.65,5.95],[0,5.88,7.88,10.65]],from:2.6,to:4.4,loud:x=>.28-.010*x,pitch:()=>5000,doors:[{at:[9.92,6.01],room:[7.88,5.95,12.6,10.45]}]}];
 const THROUGH=.55,NEAR=1.4;
 const MOTOR=[-.45,5.33,-11.7],PIN=[-.70,4.85,-11],LOCK=[-.76,3.87,-10.9],TOP=.75;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),pick=l=>l[Math.floor(Math.random()*l.length)],between=(a,b)=>a+Math.random()*(b-a),pause=()=>new Promise(r=>setTimeout(r));

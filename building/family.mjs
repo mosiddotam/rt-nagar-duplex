@@ -427,7 +427,7 @@ function createSeatShades(surface,partOf){
     shade.hip.copy(hip).applyMatrix4(inverse);shade.yaw=avatarYaw;return true;
   }
   return {update(person,state,dt){
-    const {motion,bones}=person.body,rests=Boolean(state.sitting)&&!state.seatStandPending&&(motion.name==="seated"||motion.name==="sit"&&motion.elapsed>1.5);
+    const {motion,bones}=person.body,rests=Boolean(state.sitting)&&!state.seatStandPending&&(motion.name==="seated"||motion.name==="sit"&&motion.through>.6);
     let shade=shades.get(person);
     if(!shade){if(!rests)return;shades.set(person,shade=create());shade.pelvis=boneOf(bones,"Pelvis");}
     const {mesh}=shade;shade.wait-=dt;

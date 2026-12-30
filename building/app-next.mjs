@@ -31,7 +31,7 @@ import {twoBoneKnee} from "./ik.mjs";
 import {roomMirror,trimMirrorBackings} from "./mirror.mjs";
 import {loadWallArt} from "./wall-art.mjs";
 import {lowerFacingCeilings,moveHingePivot} from "./scene-repairs.mjs";
-import {heldLook,lookDelta,jumpStep,placeName,placeLabel,WALK_SPEED,RUN_SPEED} from "./navigation.mjs";
+import {heldLook,lookDelta,jumpStep,placeName,placeLabel,runs,WALK_SPEED,RUN_SPEED,STAIR_SPEED,STAIR_RUN_SPEED} from "./navigation.mjs";
 import {RecordedMotion} from "./motion.mjs";
 import {SeatedGaze} from "./gaze.mjs";
 import {seatFrame,seatApproach,seatedFootTarget} from "./seating.mjs";
@@ -93,10 +93,10 @@ const RELEASE_ASSET_HASHES=Object.freeze({
   "assets/F4-shell-fire.png": "1ef18590ca94b76a2c62b21044258f668867799bb019a52279506b7377a99112",
   "assets/F4-shell-lower.png": "1ca84d528ce33defb541602b230fe0fd3b28aa52560f14a57c3c247fec9c9aeb",
   "assets/F4-shell-upper.png": "de6123e019bcff57f0b7e2404b61d90186e99675e77c88cb7eeb3ca2d9119006",
-  "assets/F5-Arrival-landing-day.png": "aed32d91529c1ff228b1775bc0e6d5c3b45caf01bed2355d668845cf75620f30",
+  "assets/F5-Arrival-landing-day.png": "74ff615f7deb94607bf5431b5d8c1196687146e5fcbca5f0878e343032739247",
   "assets/F5-Arrival-landing-fire.png": "f6ae0c10851ca38180de28232792a2f46b6acc894dd9ec5bbefca1e12f02aeb3",
   "assets/F5-Arrival-landing-lower.png": "650c9eded4563d0ca8c7326c4e1419ccf44198d8b96e8e3187a39084a9fcd3f6",
-  "assets/F5-Arrival-landing-upper.png": "ddd0d9e63a39b5571c99b2e1f93bcccf276a9744210cd278c60c0338529fcc08",
+  "assets/F5-Arrival-landing-upper.png": "b16d5a06c80f5570b50419d2f7e7246addd4d6f4cee1fcd936b11bb25c50df1c",
   "assets/F5-Bathroom-day.png": "eb5eee6f2df0637cb3f7ab96925979f0e53b67ea0fa6898e879121e0a68d6021",
   "assets/F5-Home-theater-day.png": "9d00e10b9a7b20270af5c66be0cc6ab98dfeaddec6ea8f9aca129b3944f08658",
   "assets/F5-Home-theater-upper.png": "5b7dc5cceda5bc3ed35303169b8b393348ddb8432e582529b30c7cb7d17cb4d9",
@@ -127,7 +127,7 @@ const RELEASE_ASSET_HASHES=Object.freeze({
   "assets/family/mother.glb": "a104febabb1668c9e8d48394da27817e170690fe3f184f4d4f6e0f20303b3e9c",
   "assets/family/son.glb": "b59396449647af853da5c60a279029a98dbef4ac839654b431c0e0ffce72edd8",
   "assets/indian-parts.json": "238a11196b749958bcf482f2c12eea5cfac05ccf5337cffb70b8a865b78f2c25",
-  "assets/metadata.json": "d0bf8a2073fc6270fd4dacbf6862ccd47bfd64f3f8ea4d5725c0c71c7b324679",
+  "assets/metadata.json": "94b9246d546b259c11cab15ccbf4fd3fce4935cd3bfdf967a9b9030f9aa38440",
   "assets/outside/adbd67e61f4c57f1ab0acfa783e4d79b775864dabb9d41e7c130fe4356aca373/outside-day-band.jpg": "afcb7392dcd724c0872a8b0e9983a505eaf9e0d3c4109452b1ae81c70c56310d",
   "assets/outside/adbd67e61f4c57f1ab0acfa783e4d79b775864dabb9d41e7c130fe4356aca373/outside-day-top.jpg": "d99d4b65b3382203106d6f4fef17949245bd167e6cdaf26b721757016d365594",
   "assets/outside/adbd67e61f4c57f1ab0acfa783e4d79b775864dabb9d41e7c130fe4356aca373/outside-evening-band.jpg": "30f92070783b85f9f3da3adc418f13a2f9c3c454df7989580aff1ad9d9bb2998",
@@ -196,10 +196,10 @@ const RELEASE_ASSET_HASHES=Object.freeze({
   "assets/previews/F4-shell-lower.png": "1c4e266b2ba569d35d4e2dffc4f6d725118a4b9528fd06c5686570216d76c5d1",
   "assets/previews/F4-shell-upper-entry.png": "de050e0c8fe418a712b604f12d58e00dc70f7955b784ed255bcff3c9b30748eb",
   "assets/previews/F4-shell-upper.png": "b8251a21be52a8474a0eaa84dc9106ad5d51350f3c34091b1a71fd9fdb441f50",
-  "assets/previews/F5-Arrival-landing-day.png": "b778ca8f201c60e9afd8009a5927659e911924f738affd070d214a4679e4a8dc",
+  "assets/previews/F5-Arrival-landing-day.png": "0ef2b59c762b32e81e51e0e7396ea5718466a9448106648bc1f5fe45de6671f7",
   "assets/previews/F5-Arrival-landing-fire.png": "b996d3b70fb591baa6cc245a0f797f19e6ed7323f7617c29139060f8042f818a",
   "assets/previews/F5-Arrival-landing-lower.png": "ed7a386b00da02fb81b58d3065a07f28f53b0e9261387105ffc15c5e1b300c87",
-  "assets/previews/F5-Arrival-landing-upper.png": "bcccfdbdc66e7147b82c18286ed8a9cb2ce16a32b6cb7c14fe431e687474ca21",
+  "assets/previews/F5-Arrival-landing-upper.png": "162b29a4820e995947436ddb6b58ebf3fb7e9a9a2ed2db87dc2eb930d07798bd",
   "assets/previews/F5-Bathroom-day.png": "c6ca2c921356e126630cd9501ceb540d120ce59ab062b0a320b27929c6dc41f4",
   "assets/previews/F5-Home-theater-day.png": "f695fd1864890100b8ca88cd890d4e4c9d4672d926f30116e0789669806dd0da",
   "assets/previews/F5-Home-theater-upper.png": "eb3653ba0adecd7f7156ce21d16657fc0c34c31b0a31da40e4c0cbfe41e819af",
@@ -211,11 +211,11 @@ const RELEASE_ASSET_HASHES=Object.freeze({
   "assets/previews/terrace-day.png": "8f574e93f0eb055240c9b844df703ce28f6fa517b4da79e9a9eba995ebd63c44",
   "assets/previews/terrace-fire.png": "b45890952c96ec4526241f8b59c46af596406f8bdfd645c47237ec3110aff05d",
   "assets/previews/terrace-lower.png": "50ea17d4ccbe598f0b36561c21625e380367988d93bfdf35d791d165e439c332",
-  "assets/previews/terrace-upper.png": "6d86405d393371e2d19d043459be722dbc5844e685b1192cceae2d3fa6bd2c0a",
+  "assets/previews/terrace-upper.png": "eea89f0083a7a7095778d569e5f867002b9953e6184fd476197b3bff4da5a473",
   "assets/terrace-day.png": "89d2a73256343f79757eedaa6dcdc3306da8ef9f52d5864b3a74d1a58c93f4f1",
   "assets/terrace-fire.png": "caef840d5b030368dd5f2c7311181e043924b17bf1de5022ade24c88f3d3e2b8",
   "assets/terrace-lower.png": "d6b55e335cc9870f0a3c2f051fbcfe4a38ce0673628462c179bdde929c34609e",
-  "assets/terrace-upper.png": "3fa447244a5e05b7b0d3197f4e20c71cca477979669ecb1c6d3901ff546a20c3",
+  "assets/terrace-upper.png": "b629e864bdb78c68fffdf228e7d1865aea06cd922eefff7812508efb2e763647",
   "assets/visitor.glb": "189d34b91b6d9029beb8ff54c55eeb5023a797d7d03bf051c5df304d86ea5691",
   "typical/indian-pack/rooms/T-Master-bed-shell.glb": "0bfd5922541b5e54cf5170cc2e44a3cb9821beabd912823857a29b4bce598cbe",
   "typical/indian-pack/rooms/T-Master-bed-indian.glb": "0e821b252cb6699470eafb8a05504f208a739491bf8e8f48334f0a8b28e27af6",
@@ -339,6 +339,8 @@ const RELEASE_ASSET_HASHES=Object.freeze({
   "indian-pack/rooms/F4-Hall-shell.glb": "3fdae5f26bfc566d702bf7a12c64b4901a85981259e84e66c719afc62d382e62",
   "indian-pack/rooms/F4-Hall-indian.glb": "535eab5a1eb6aee24c93b3e4c93fde42d3c1f0a7a757315b8c3322d2423b753e",
   "indian-pack/rooms/F4-indian-moving.glb": "9be978e5f0b28f6de1f9bd7c8eeae56da2fe67ccd71482b9aca821b33d1073c2",
+  "indian-pack/rooms/F5-indian-moving.glb": "b1999001eb1bfcb98a3f3fc4739b7f9352d1601d1724a99c48c1da2be2066843",
+  "indian-pack/rooms/F5-Arrival-landing-indian.glb": "f9405e993032b19c63e8e5d022458504026f2b4c7be9dbdc64fbe22777850044",
   "indian-pack/rooms/F4-Living-indian.glb": "d8b4156f4fe80bfd8db872bad406945c0c653dafa17c76848d3be42fde632f96",
   "indian-pack/rooms/F4-shell-indian.glb": "4dd9d257cfd75a79e9d8cb48f81f692d03b6763ee38658f4ff84ae05d0e18ece",
   "assets/previews/F4-Bed-2-lower.png": "f0d0e88e1f8695232448ed44a737968bc89754af9ffd3b061b456f28291a30a8",
@@ -607,8 +609,8 @@ const SHARED_LIGHTMAPS=Object.freeze({
   },
   "assets/F5-Arrival-landing-day.png": {
     "path": "../versions/final/assets/F5-Arrival-landing-day.png",
-    "sha256": "aed32d91529c1ff228b1775bc0e6d5c3b45caf01bed2355d668845cf75620f30",
-    "bytes": 380357
+    "sha256": "74ff615f7deb94607bf5431b5d8c1196687146e5fcbca5f0878e343032739247",
+    "bytes": 376151
   },
   "assets/F5-Arrival-landing-fire.png": {
     "path": "../versions/final/assets/F5-Arrival-landing-fire.png",
@@ -622,8 +624,8 @@ const SHARED_LIGHTMAPS=Object.freeze({
   },
   "assets/F5-Arrival-landing-upper.png": {
     "path": "../versions/final/assets/F5-Arrival-landing-upper.png",
-    "sha256": "ddd0d9e63a39b5571c99b2e1f93bcccf276a9744210cd278c60c0338529fcc08",
-    "bytes": 581243
+    "sha256": "b16d5a06c80f5570b50419d2f7e7246addd4d6f4cee1fcd936b11bb25c50df1c",
+    "bytes": 578166
   },
   "assets/F5-Bathroom-day.png": {
     "path": "../versions/final/assets/F5-Bathroom-day.png",
@@ -722,8 +724,8 @@ const SHARED_LIGHTMAPS=Object.freeze({
   },
   "assets/terrace-upper.png": {
     "path": "../versions/final/assets/terrace-upper.png",
-    "sha256": "3fa447244a5e05b7b0d3197f4e20c71cca477979669ecb1c6d3901ff546a20c3",
-    "bytes": 4267683
+    "sha256": "b629e864bdb78c68fffdf228e7d1865aea06cd922eefff7812508efb2e763647",
+    "bytes": 4269759
   }
 });
 function releaseAssetURL(path){
@@ -2540,7 +2542,7 @@ function firstPersonPitch(){
 const places=[];
 function addNativeFurnitureBounds(){
   // The terrace door's fixed pane, beside its sliding leaf.
-  if(!metadata.colliders.some(c=>c.name==="Terrace door pane"))metadata.colliders.push({name:"Terrace door pane",rect:[9.385,5.95,10.55,5.98],z0:3,z1:5.25});
+  if(!metadata.colliders.some(c=>c.name==="Terrace door pane"))metadata.colliders.push({name:"Terrace door pane",rect:[8.15,5.95,9.315,5.98],z0:3,z1:5.25});
   for(const level of metadata.layout.levels)for(const [index,item] of level.furniture.entries()){
     if(item.type==="shower"){
       const r=item.rect;
@@ -3076,7 +3078,7 @@ function turnToSeat(dt){
     let angle=to(seat.yaw,state.yaw);
     // Half a turn goes the way his body goes.
     if(Math.abs(angle)>2.6&&Math.abs(body)>.3&&angle*body<0)angle-=2*Math.PI*Math.sign(angle);
-    seatTurn={seat,way:angle,left:angle,time:0,long:.5+.35*Math.abs(angle),yaw:state.yaw,hand:0};
+    seatTurn={seat,way:angle,left:angle,time:0,long:.45+.32*Math.abs(angle),yaw:state.yaw,hand:0};
   }
   const own=to(state.yaw,seatTurn.yaw);
   seatTurn.way-=own;seatTurn.left=THREE.MathUtils.clamp(seatTurn.way,Math.min(0,seatTurn.left),Math.max(0,seatTurn.left));
@@ -3281,8 +3283,8 @@ function correctRecordedFeet(dt){
       leg.sway=(leg.sway??legs.indexOf(leg)*2.6)+dt;
       const hanging=hangingFoot(leg,hip,seat,legs.indexOf(leg)?1:-1);
       if(hanging){
-        const up=state.sitting&&(recordedMotion.name==="seated"||recordedMotion.elapsed>1.7);
-        leg.hang=leg.hang==null?+(recordedMotion.name==="seated"):THREE.MathUtils.clamp(leg.hang+(up?dt/.7:-dt/.35),0,1);
+        const up=state.sitting&&(recordedMotion.name==="seated"||recordedMotion.through>.6);
+        leg.hang=leg.hang==null?+(recordedMotion.name==="seated"):THREE.MathUtils.clamp(leg.hang+(up?dt/.45:-dt/.25),0,1);
         const share=leg.hang*leg.hang*(3-2*leg.hang);
         target.lerp(hanging,share);
         rotation.premultiply(new THREE.Quaternion().setFromAxisAngle(facing.clone().cross(new THREE.Vector3(0,-1,0)).normalize(),share*.24));
@@ -3372,13 +3374,13 @@ function animateAvatar(moving,dt,distance,direction,other=null){
   const standingYaw=standingAvatarHeading(dt,moving,other);
   if(state.sitting){
     const seat=state.sitting;
-    const t=recordedMotion.name==="sit"?Math.min(1,recordedMotion.elapsed/recordedMotion.actions.get("sit").getClip().duration):1;
+    const t=recordedMotion.name==="sit"?recordedMotion.through:1;
     state.avatarYaw=indian.facing(seat,t);
   }
   else if(state.seatApproach?.stage==="turn"){
     const target=state.seatApproach.seat.approachYaw;
     const difference=Math.atan2(Math.sin(target-state.avatarYaw),Math.cos(target-state.avatarYaw));
-    state.avatarYaw+=difference*(1-Math.exp(-8*dt));
+    state.avatarYaw+=difference*(1-Math.exp(-12*dt));
     if(Math.abs(difference)<.035)settleSeat(state.seatApproach.seat);
   }
   else if(moving&&stepAway?.back&&!other);
@@ -3402,8 +3404,7 @@ function animateAvatar(moving,dt,distance,direction,other=null){
       recordedMotion.actions.get("stand").getEffectiveWeight()>.001;
     if(moving||recordedMotion.name!==transition.kind&&!tail)state.avatarTransition=null;
     else{
-      const duration=recordedMotion.actions.get(transition.kind).getClip().duration;
-      const t=tail?1:Math.min(1,recordedMotion.elapsed/duration),blend=t*t*(3-2*t);
+      const blend=tail?1:recordedMotion.carried;
       state.avatar.position.copy(v(...transition.from).lerp(v(...state.position),blend));
     }
   }
@@ -3420,8 +3421,7 @@ function animateAvatar(moving,dt,distance,direction,other=null){
       const pelvis=bones.find(b=>b.obj.name.replaceAll("_"," ")==="Bip01 Pelvis").obj;
       const actual=pelvis.getWorldPosition(new THREE.Vector3());
       const transition=state.avatarTransition;
-      const duration=transition?recordedMotion.actions.get(transition.kind).getClip().duration:1;
-      const t=transition&&recordedMotion.name===transition.kind?Math.min(1,recordedMotion.elapsed/duration):1,blend=t*t*(3-2*t);
+      const blend=transition&&recordedMotion.name===transition.kind?recordedMotion.carried:1;
       const desired=v(...state.position);
       desired.y+=transition?.kind==="stand"?state.idlePelvisHeight:state.sitting.height+.10*state.size;
       if(transition?.kind==="stand")desired.add(state.idlePelvisOffset.clone().applyQuaternion(state.avatar.quaternion));
@@ -3433,7 +3433,7 @@ function animateAvatar(moving,dt,distance,direction,other=null){
   correctRecordedFeet(dt);
   const seated=recordedMotion.name==="seated",free=Boolean(state.sitting)&&(Boolean(other)||!theater?.handling);
   const target=other?theater?.shows(state.position)||other.target:theater?.watching;
-  const up=free&&(seated||recordedMotion.name==="sit"&&recordedMotion.elapsed>1.5),recliner=Boolean(state.sitting?.recliner);
+  const up=free&&(seated||recordedMotion.name==="sit"&&recordedMotion.through>.6),recliner=Boolean(state.sitting?.recliner);
   indian.recliners.follow(dt,{settled:seated,up,target});
   seatedGaze.update(dt,{yaw:state.avatarYaw,shown,target,seat:free&&seated&&!recliner?state.sitting:null,
     up:up&&!recliner,
@@ -3798,6 +3798,10 @@ function jump(){
   state.jump={height:0,velocity:Math.min(3.2,Math.sqrt(2*9.81*clearance)),active:true};
 }
 let coverDrawn=0,last=performance.now(),stepClock=0,frames=0,fpsStart=last;
+// gait: how fast he goes. He starts and walks at once, but takes a fifth of a second to get into a run and out of it.
+let gait=0;
+// The keys that are down, also while he sits: "keys" forgets them when he takes a seat.
+const held=new Set();
 // He walks off when he is up; a walking key that is already held takes effect then.
 const rising=()=>state.avatarTransition?.kind==="stand"&&recordedMotion.name!=="idle";
 function frame(now){
@@ -3813,17 +3817,20 @@ function frame(now){
       const previous=state.position;
       distance=stepOut(dt,pace,p=>doorsBlock(p)||family.blocks(p));moving=distance>.0001;
       if(moving)direction.set(state.position[0]-previous[0],0,previous[1]-state.position[1]).normalize();
-      if(moving&&(stepClock+=dt)>.42){tone("step");stepClock=0;}
+      if(moving&&(stepClock+=dt)>recordedMotion.stepTime){tone("step");stepClock=0;}
     }
     if(!state.sitting&&!state.seatApproach&&!stepAway&&!rising()){
       const side=(keys.has("KeyD")?1:0)-(keys.has("KeyA")?1:0)+state.touchWalk[0];
       const forward=(keys.has("KeyW")?1:0)-(keys.has("KeyS")?1:0)+state.touchWalk[1];
-      const length=Math.hypot(side,forward)||1,speed=onStairs()?(keys.has("ShiftLeft")?.8:.55):
-        keys.has("ShiftLeft")||keys.has("ShiftRight")?RUN_SPEED:WALK_SPEED;
-      const delta=[(forward*Math.sin(state.yaw)+side*Math.cos(state.yaw))*dt*pace*speed/length,
-        (forward*Math.cos(state.yaw)-side*Math.sin(state.yaw))*dt*pace*speed/length];
-      const previous=state.position;
-      state.position=(previous[2]<-10?street?.walk(previous,delta):null)||core?.walk(previous,delta)||move(previous,delta,metadata.colliders,wayBlocked,WALK_RADIUS);
+      const length=Math.hypot(side,forward)||1,fast=runs(keys),wanted=!side&&!forward?0:onStairs()?(fast?STAIR_RUN_SPEED:STAIR_SPEED):fast?RUN_SPEED:WALK_SPEED;
+      gait=wanted>gait?Math.min(wanted,Math.max(gait,Math.min(wanted,WALK_SPEED))+9*dt):wanted?Math.max(wanted,gait-14*dt):0;
+      const previous=state.position,far=dt*pace*gait/length,parts=Math.max(1,Math.ceil(far*length/.06));
+      const delta=[(forward*Math.sin(state.yaw)+side*Math.cos(state.yaw))*far/parts,(forward*Math.cos(state.yaw)-side*Math.sin(state.yaw))*far/parts];
+      // Never more than 6 cm at once, so that a slow picture rate takes him neither past a tread nor through anything.
+      for(let i=0;i<parts;i++){
+        const from=state.position;
+        state.position=(from[2]<-10?street?.walk(from,delta):null)||core?.walk(from,delta)||move(from,delta,metadata.colliders,wayBlocked,WALK_RADIUS);
+      }
       const level=metadata.layout.levels.find(l=>l.id===floorOf(state.position[2]));
       const tray=level?.furniture.find(f=>f.type==="shower"&&state.position[0]>f.rect[0]&&
         state.position[0]<f.rect[2]&&state.position[1]>f.rect[1]&&state.position[1]<f.rect[3]);
@@ -3831,10 +3838,11 @@ function frame(now){
       distance=Math.hypot(previous[0]-state.position[0],previous[1]-state.position[1]);
       moving=distance>.0001;
       if(moving)direction.set(state.position[0]-previous[0],0,previous[1]-state.position[1]).normalize();
-      if(moving){stepClock+=dt;if(stepClock>.42){
+      if(moving){stepClock+=dt;if(stepClock>recordedMotion.stepTime){
         const ground=core?.surface(state.position)||streetHeard?.surface(state.position)||street?.surface(state.position);
         if(ground)core.sounds.step(ground,{size:state.size,run:distance/dt>1.9});else tone("step");stepClock=0;}}
     }
+    if(state.sitting||state.seatApproach||stepAway)gait=0;
     if(state.seatApproach?.stage==="walk"){
       const seat=state.seatApproach.seat,point=seat.standPoint;
       const dx=point[0]-state.position[0],dy=point[1]-state.position[1],remaining=Math.hypot(dx,dy);
@@ -3898,7 +3906,7 @@ function frame(now){
 }
 $("enter").addEventListener("click",()=>{
   state.entered=true;state.enteredAt=performance.now();$("title").hidden=true;$("hud").hidden=false;$("help").hidden=false;$("crosshair").hidden=false;
-  $("touch").hidden=!matchMedia("(pointer:coarse)").matches;notify("WASD walks; arrows or drag look. Click for mouse look, Esc releases. Shift runs, Space jumps.");
+  $("touch").hidden=!matchMedia("(pointer:coarse)").matches;notify("WASD walks; arrows or drag look. Click for mouse look, Esc releases. Shift or R runs, Space jumps.");
 });
 $("enter").firstChild.textContent=(arriving?"Arrive from the street":"Start in the duplex")+" ";
 $("other-start").textContent=arriving?"Start in the duplex":"Arrive from the street";
@@ -3911,23 +3919,23 @@ document.addEventListener("keydown",event=>{
   if(event.code==="Tab"&&!event.repeat){setMenu(!state.menu);return;}
   if(event.code==="Escape"){document.exitPointerLock?.();setMenu(false);return;}
   if(state.menu||core?.key(event))return;
-  keys.add(event.code);
+  keys.add(event.code);held.add(event.code);
   if(!event.repeat&&["KeyE","Enter"].includes(event.code))interact();
   if(!event.repeat&&event.code==="Space")jump();
   if(!event.repeat&&event.code==="KeyF")sit();
   if(!event.repeat&&event.code==="KeyP")theater?.pause();
-  if(!event.repeat&&event.code==="KeyR")recline();
+  if(!event.repeat&&event.code==="KeyR"&&!["KeyW","KeyA","KeyS","KeyD"].some(key=>held.has(key)))recline();
   if(!event.repeat&&event.code==="KeyT")foldTray();
   if(!event.repeat&&event.code==="KeyV"){state.mode=state.mode==="third"?"first":"third";if(state.mode==="first")state.pitch=firstPersonPitch();$("camera-mode").value=state.mode;}
 });
-document.addEventListener("keyup",event=>keys.delete(event.code));
+document.addEventListener("keyup",event=>{keys.delete(event.code);held.delete(event.code);});
 function releaseScenePointer(event){
   const pointer=drag.get(event.pointerId);
   drag.delete(event.pointerId);
   if(pointer?.walk)state.touchWalk=[0,0];
   return pointer;
 }
-window.addEventListener("blur",()=>{keys.clear();state.touchWalk=[0,0];drag.clear();});
+window.addEventListener("blur",()=>{keys.clear();held.clear();state.touchWalk=[0,0];drag.clear();});
 $("scene").addEventListener("pointerdown",event=>{
   if(!state.entered||state.menu||document.pointerLockElement===$("scene"))return;
   const touch=event.pointerType==="touch",walk=touch&&event.clientX<innerWidth*.45;

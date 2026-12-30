@@ -90,7 +90,7 @@ class SeatedBack {
   // Radians the chest is turned back now.
   update(dt,seat,shown,clear) {
     if(seat&&!this.ramp)this.turns=SOFT.test(seat.id)?this.recline(clear):this.upright;
-    this.ramp=THREE.MathUtils.clamp(this.ramp+(seat?dt/1.8:-dt/.9),0,1);
+    this.ramp=THREE.MathUtils.clamp(this.ramp+(seat?dt/1.2:-dt/.5),0,1);
     this.shift.set(0,0,0);this.weight=0;
     if(!this.ramp||!shown)return 0;
     const weight=this.weight=ease(this.ramp),around=rotation(this.avatar),sideways=V(-1).applyQuaternion(around);
